@@ -259,3 +259,25 @@ Pasos en Sandbox:
 Pendiente de Simón: ¿la Oportunidad se mueve **sola** cuando la
 Cotización pasa a "Actualización de oferta" (agregar a la lógica de "SB
 Actualizar Fase de Oportunidad según Cotización") o solo a mano?
+
+## 2026-12-01: volver la Oportunidad a "Cotización Enviada" al enviar la clonada
+Pedido: con la Oportunidad en "Actualización de oferta", al clonar la
+cotización original y **enviar la clonada**, la Oportunidad debe volver a
+"Cotización Enviada".
+
+- Ya debería pasar solo: la clonada conserva la misma Oportunidad, y al
+  ejecutar "Confirmar Envío de Cotización" (→ Enviada) corre la regla de
+  Cotizaciones **"SB Actualizar Fase de Oportunidad según Cotización"**
+  (actualización de campo "Act. Fase a Cotización enviada"), que pone la
+  Oportunidad en Cotización Enviada.
+- Probar en Sandbox: Oportunidad en Actualización de oferta → clonar →
+  clonada Creada → Confirmar Envío → Oportunidad debe quedar en
+  Cotización Enviada.
+- Si no se mueve, revisar en la regla: que la condición sea solo
+  "Fase de Cotización = Enviada" (sin exigir una fase previa de la
+  Oportunidad) y que esté marcado "repetir cada vez que se edite".
+- Complemento opcional (pendiente decisión de Simón): que la Oportunidad
+  pase sola a "Actualización de oferta" cuando la Cotización entra en esa
+  fase → en el Blueprint de Cotizaciones, transición "Actualización de
+  oferta", pestaña Después → Actualización de campo sobre Oportunidades:
+  Fase = Actualización de oferta.

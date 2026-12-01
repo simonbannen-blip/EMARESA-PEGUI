@@ -2655,3 +2655,13 @@ ver regla de sincronización en `CLAUDE.md`.
   direcciones → Cerrada Ganada + OV al ERP. Ejemplo: cotiza 10, stock 5.
 - Los nombres exactos de los botones después de Lista para Confirmar no
   salían en las capturas; se describieron de forma genérica.
+
+## 2026-12-01 — Oportunidad vuelve a "Cotización Enviada" al enviar la clonada
+
+- Pedido: con la Oportunidad en "Actualización de oferta", al enviar la
+  cotización clonada la Oportunidad debe volver a "Cotización Enviada".
+- Respuesta: ya lo hace la regla "SB Actualizar Fase de Oportunidad según
+  Cotización" (la clonada mantiene la Oportunidad). Indicado cómo probar
+  en Sandbox y qué revisar si no se mueve. Opcional propuesto: mover la
+  Oportunidad a "Actualización de oferta" desde el "Después" de la
+  transición de Cotizaciones. Detalle en la guía de la fase.
