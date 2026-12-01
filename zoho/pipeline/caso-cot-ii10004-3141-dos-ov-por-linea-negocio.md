@@ -75,3 +75,35 @@ mezcladas y una sola OV:
 
 Conclusión: la división por línea es **exclusiva de Inamar Izaje** (la función
 del Blueprint "Confirmar Cotización Izaje").
+
+## "Las OV no llegan" (2026-12-01)
+
+Simón reporta que las 2 OV de esta cotización no llegan (al ERP).
+
+Lo que muestra el CRM:
+- Ambas OV (5404724000641277637 y 5404724000641241488) se enviaron al ERP el
+  30-11 a las 10:55 y el ERP respondió **OK** en las dos:
+  `{"result":true,"message":"Order added successfully.","status":200}`.
+- Ninguna tiene Nro Pedido ERP y ambas siguen en estado "Creada".
+- No existe ningún pedido de vuelta desde el ERP para el cliente MANUEL MERINO
+  GAMONAL (las únicas OV de esa cuenta son estas dos).
+
+Contexto general de Inamar (clave para leer el caso):
+- **Las 851 OV de Inamar creadas desde cotizaciones están todas en "Creada" y
+  sin Nro Pedido ERP**, aunque el ERP haya respondido OK. En Inamar el ERP
+  nunca actualiza la OV del CRM.
+- Los pedidos reales de Inamar vuelven al CRM como **OV nuevas** con asunto
+  "CLIENTE", Origen = ERP y número `IZ000xxxxx`, sin enlace a la cotización.
+- En cambio, Construcción/AyF/IyF sí ven el avance en la misma OV (Facturado,
+  En ruta, Entregado, etc.).
+- Además, entre el 23-11 y el 01-12 hubo 5 OV Inamar con error real de envío
+  ("Object reference not set..." / "function error"): 3059, 3086, 3196, 3209, 3204.
+  Esta cotización **no** está entre ellas.
+
+Conclusión: desde el CRM el envío salió bien. Si no aparecen en el ERP de
+Inamar, hay que revisarlo del lado del ERP / integración (proveedor), con los
+datos: OV-20261124-COT-II10004-3141, SO_Number 5404724000641277639 ($76.450,
+línea 0002) y 5404724000641241490 ($113.726, línea 0003), enviadas
+30-11-2026 10:55. Hipótesis a confirmar con el proveedor: que el ERP rechace
+o no procese el segundo pedido por venir con el mismo número/asunto de OV
+(ambas se llaman igual).

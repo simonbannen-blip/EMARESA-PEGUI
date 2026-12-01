@@ -2636,3 +2636,8 @@ ver regla de sincronización en `CLAUDE.md`.
   una sola línea hoy se explican por productos nuevos que al confirmar tenían
   línea 0004/S/I y después se corrigieron. Reporte en
   `zoho/reportes/historial-cotizaciones-inamar-varias-ov.md`.
+- Simón: "las OV de la 3141 no llegan". Ambas OV recibieron respuesta OK del
+  ERP. Pero en Inamar las 851 OV desde cotización están en "Creada" sin Nro
+  ERP (el ERP nunca actualiza la OV; los pedidos vuelven como OV "CLIENTE"
+  aparte). No hay pedido de vuelta para este cliente. Hay que revisarlo del
+  lado ERP/proveedor; hipótesis: mismo nombre de OV en las dos. Detalle en el caso.
