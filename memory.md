@@ -2688,3 +2688,7 @@ ver regla de sincronización en `CLAUDE.md`.
   tampoco permite cambiar la Fase de un registro en Blueprint. No se cambió nada.
 - Camino real: agregar en Producción la transición "Actualización oferta →
   Cotización Enviada" (criterio UN = Inamar Vapor). Pendiente OK de Simón.
+- 01-12 (cont.): Simón pidió una "transición maestra" para volver a Creada
+  solo para administradores. Propuesta + pasos en
+  `zoho/pipeline/propuesta-transicion-maestra-volver-a-creada.md`
+  (transición común, propietarios = perfil Administrador, nota obligatoria).
