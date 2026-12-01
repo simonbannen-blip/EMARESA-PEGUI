@@ -281,3 +281,20 @@ cotización original y **enviar la clonada**, la Oportunidad debe volver a
   fase → en el Blueprint de Cotizaciones, transición "Actualización de
   oferta", pestaña Después → Actualización de campo sobre Oportunidades:
   Fase = Actualización de oferta.
+
+## 2026-12-01: guion de prueba completa en Sandbox (entregado a Simón)
+0. Preparar: Oportunidad Inamar Vapor de prueba con una Cotización en
+   Enviada (Oportunidad en Cotización Enviada); ventana Ctrl+F5.
+1. Cotización original → transición "Actualización de oferta" + nota.
+   Esperado: Cotización en Actualización de oferta.
+2. Oportunidad → transición "Actualización de oferta" (a mano).
+   Esperado: Oportunidad en Actualización de oferta.
+3. Original → "…" → Clonar → Guardar. Esperado: copia en Creada (regla
+   "Clonada actualizacion oferta a creada"), misma Oportunidad; original
+   sigue en Actualización de oferta.
+4. Copia → "Confirmar Envío de Cotización". Esperado: copia Enviada y
+   Oportunidad vuelve a Cotización Enviada.
+5. Controles: otra UN no ve los botones; Cerrada Ganada/Perdida no los
+   muestran; clonar una cotización en Enviada (sin Administrator en la
+   lista) bloquea.
+Si un paso falla: pantallazo + Cronología (historial) del registro.
