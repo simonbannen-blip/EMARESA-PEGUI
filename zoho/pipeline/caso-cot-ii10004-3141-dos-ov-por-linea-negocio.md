@@ -27,3 +27,27 @@ así que se partió en dos OV (una por línea). No hay nada que corregir ni borr
 Las dos OV tienen el mismo nombre (`OV-20261124-COT-II10004-3141`), lo que
 confunde. Posible mejora (no aplicada): agregar la línea de negocio al nombre
 de la OV en la función (ej. `OV-...-3141-L0002`).
+
+## Verificación: ¿por qué "no siempre pasa"? (2026-12-01)
+
+Simón comentó que no siempre se generan varias OV. Revisé todas las OV
+creadas desde una cotización desde 2026-09-01 (983 cotizaciones):
+
+| UN | Cotizaciones con 1 OV | con 2 OV | con 3 OV |
+|---|---|---|---|
+| Construcción | 631 | 0 | 0 |
+| Inamar Izaje | 293 | 23 | 1 |
+| Agroforestal y Jardines | 29 | 0 | 0 |
+| Industria y Ferretería | 6 | 0 | 0 |
+
+- **Solo Inamar Izaje se divide.** Las otras UN siempre generan una OV.
+- En Inamar, revisé las 14 cotizaciones recientes (5–25 nov) que tenían varios
+  productos y generaron **una sola** OV: en todas, los productos eran de la
+  **misma** Línea de Negocio (todos 0001, todos 0002 o todos 0003). El resto de
+  esa muestra eran cotizaciones de un solo producto.
+- Es decir, la regla se cumple siempre: **Inamar + productos de líneas distintas
+  → una OV por línea**. Si todos los productos son de la misma línea, queda una
+  sola OV, y por eso parece que "a veces sí y a veces no".
+- Líneas de Inamar vistas: 0001 (eslingas, grilletes, cáncamos, arneses,
+  imanes, cables), 0002 (portacables, conductores, alimentación Metreel/Conductix),
+  0003 (repuestos de tecles/puentes: ABUS, Kito, botoneras, relés).

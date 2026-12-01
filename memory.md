@@ -2623,3 +2623,8 @@ ver regla de sincronización en `CLAUDE.md`.
   exacto y ambas llegaron OK al ERP. No es duplicado, no hay que tocar nada.
 - Detalle en `zoho/pipeline/caso-cot-ii10004-3141-dos-ov-por-linea-negocio.md`
   (incluye idea de mejora: poner la línea en el nombre de la OV).
+- Seguimiento: Simón preguntó por qué "no siempre" pasa. Verifiqué 983
+  cotizaciones con OV desde sep-2026: solo **Inamar Izaje** se divide en
+  varias OV (24 casos); las demás UN siempre generan 1. En Inamar, las
+  cotizaciones con varios productos y una sola OV tenían todos los productos
+  de la misma línea. Regla confirmada: Inamar + líneas distintas → 1 OV por línea.
