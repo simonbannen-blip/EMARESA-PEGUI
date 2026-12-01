@@ -2611,3 +2611,15 @@ ver regla de sincronización en `CLAUDE.md`.
   ya que Teobaldo Díaz tiene el mismo rol). Doc:
   zoho/config/propuesta-nestor-ver-posibles-clientes-iyf.md. Lo aplica Simón;
   no se tocó el CRM.
+
+## 2026-12-01 — Por qué COT-II10004-3141 generó dos OV
+
+- Simón preguntó por qué la cotización 20261124-COT-II10004-3141 (Inamar
+  Izaje) creó dos Órdenes de Venta.
+- Revisé historial: una sola transición "Confirmar Cotización Izaje" y una
+  sola ejecución de "SB Convertir Orden de Venta x Linea Negocio". La función
+  crea **una OV por Línea de Negocio**: el carro portacable es línea 0002 y el
+  transformador línea 0003 → 2 OV, cada una con su producto, suman el total
+  exacto y ambas llegaron OK al ERP. No es duplicado, no hay que tocar nada.
+- Detalle en `zoho/pipeline/caso-cot-ii10004-3141-dos-ov-por-linea-negocio.md`
+  (incluye idea de mejora: poner la línea en el nombre de la OV).
