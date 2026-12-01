@@ -51,3 +51,27 @@ creadas desde una cotización desde 2026-09-01 (983 cotizaciones):
 - Líneas de Inamar vistas: 0001 (eslingas, grilletes, cáncamos, arneses,
   imanes, cables), 0002 (portacables, conductores, alimentación Metreel/Conductix),
   0003 (repuestos de tecles/puentes: ABUS, Kito, botoneras, relés).
+
+## Verificación completa: ¿líneas distintas = siempre varias OV? (2026-12-01)
+
+**Inamar Izaje — 317 cotizaciones con OV desde sep-2026, revisadas todas**
+(líneas distintas de productos vs. cantidad de OV):
+
+| Líneas distintas en la cotización | Cotizaciones | OV generadas |
+|---|---|---|
+| 1 | 293 | 1 OV (todas) |
+| 2 | 23 | 2 OV (todas) |
+| 3 | 1 | 3 OV |
+
+Cero excepciones: en Inamar, **N líneas distintas = N OV, siempre**.
+
+**Otras UN — no se dividen aunque mezclen líneas.** Ejemplos con líneas
+mezcladas y una sola OV:
+- Industria y Ferretería: COT-IND-0233 (390-1 + 390-2), COT-IND-0244 (390-1 + 390-3).
+- Agroforestal y Jardines: COT-AyF-0108, 0109, 0110, 0111, 0114, 0116 (110-3 + 110-22).
+- Construcción: en la muestra revisada (16 cotizaciones recientes) todas tenían
+  una sola línea, así que no hay ejemplo de mezcla; en todo caso nunca generó
+  más de 1 OV (631 de 631).
+
+Conclusión: la división por línea es **exclusiva de Inamar Izaje** (la función
+del Blueprint "Confirmar Cotización Izaje").

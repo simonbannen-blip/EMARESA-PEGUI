@@ -2628,3 +2628,6 @@ ver regla de sincronización en `CLAUDE.md`.
   varias OV (24 casos); las demás UN siempre generan 1. En Inamar, las
   cotizaciones con varios productos y una sola OV tenían todos los productos
   de la misma línea. Regla confirmada: Inamar + líneas distintas → 1 OV por línea.
+- Verificación completa: en Inamar, 317/317 cotizaciones cumplen N líneas
+  distintas = N OV (sin excepciones). En otras UN (IyF, AyF) hay cotizaciones
+  con líneas mezcladas que generaron 1 sola OV → la división es solo de Inamar.
