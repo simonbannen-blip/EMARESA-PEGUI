@@ -2665,3 +2665,5 @@ ver regla de sincronización en `CLAUDE.md`.
   en Sandbox y qué revisar si no se mueve. Opcional propuesto: mover la
   Oportunidad a "Actualización de oferta" desde el "Después" de la
   transición de Cotizaciones. Detalle en la guía de la fase.
+- 01-12: Simón pidió hacer la prueba completa; entregado guion de 5 pasos
+  (en la guía de la fase). Pendiente resultado.
