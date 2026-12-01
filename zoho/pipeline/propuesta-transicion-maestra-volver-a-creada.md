@@ -47,3 +47,10 @@ Desde "Creada" la oportunidad sigue el camino normal del proceso
 - La Probabilidad baja a la de "Creada".
 - Si se incluyen las fases cerradas en "Desde", también sirve para reabrir
   ganadas/perdidas — decidir si se quiere.
+
+## Nota 01-12 (captura del Blueprint real)
+
+- En el editor, la "C" junto al nombre de una transición indica que es común.
+  Ya existen varias (Actualización oferta, Generar Cotización, Ganar/Perder/Declinar).
+- "Generar Cotización" (común) lleva a **Cotización Enviada**: para el caso
+  MIV-000285 basta con usar ese botón, no hace falta retroceder a Creada.
