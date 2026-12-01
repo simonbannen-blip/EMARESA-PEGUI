@@ -2692,3 +2692,11 @@ ver regla de sincronización en `CLAUDE.md`.
   solo para administradores. Propuesta + pasos en
   `zoho/pipeline/propuesta-transicion-maestra-volver-a-creada.md`
   (transición común, propietarios = perfil Administrador, nota obligatoria).
+- 01-12 (cont.): Captura del Blueprint de Oportunidades en Producción
+  ("Gestión de Oportunidades"). La "C" en una transición = **transición
+  común**. Comunes hoy: Actualización oferta, Generar Cotización, Ganar
+  Oportunidad, Ganar Oportunidad F…, Perder Oportunidad, Declinar
+  Oportunidad. **Corrección**: "Generar Cotización" va de Necesita Análisis
+  → **Cotización Enviada** (no Creada → Necesita Análisis; esa es la
+  transición "Necesita Análisis"). Por ser común aparece en "Actualización
+  oferta" y sirve para devolver la Oportunidad a Cotización Enviada.
