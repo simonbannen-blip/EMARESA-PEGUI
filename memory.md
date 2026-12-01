@@ -2676,3 +2676,15 @@ ver regla de sincronización en `CLAUDE.md`.
   Actualización de oferta (no había regla). Simón lo quiere automático:
   entregada regla de flujo en Cotizaciones con actualización de campo en
   Oportunidades (Fase = Actualización de oferta).
+
+## 2026-12-01 — Oportunidad 260908-OP-MIV-000285 atrapada en "Actualización oferta"
+
+- Simón pidió pasar la Oportunidad 5404724000605489103 (Codelco, MIV) de
+  "Actualización oferta" a "Cotización Enviada".
+- En Producción el Blueprint, desde "Actualización oferta", solo ofrece
+  Ganar / Perder / Generar Cotización / Declinar: **falta la salida a
+  Cotización Enviada** (sí estaba prevista en la guía de Sandbox).
+- Intento por API (updateRecord Stage) → `RECORD_IN_BLUEPRINT`: la API
+  tampoco permite cambiar la Fase de un registro en Blueprint. No se cambió nada.
+- Camino real: agregar en Producción la transición "Actualización oferta →
+  Cotización Enviada" (criterio UN = Inamar Vapor). Pendiente OK de Simón.
