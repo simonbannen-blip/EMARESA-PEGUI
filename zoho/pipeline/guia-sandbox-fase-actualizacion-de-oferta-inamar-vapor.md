@@ -298,3 +298,17 @@ cotización original y **enviar la clonada**, la Oportunidad debe volver a
    muestran; clonar una cotización en Enviada (sin Administrator en la
    lista) bloquea.
 Si un paso falla: pantallazo + Cronología (historial) del registro.
+
+## 2026-12-01: resultado prueba paso 1
+- Al poner la original en "Actualización de oferta", la Oportunidad
+  sigue en Cotización Enviada → esperado, no había automatización (el
+  guion lo hacía a mano en el paso 2). Simón quiere que sea automático.
+- Indicado: regla de flujo en **Cotizaciones** (mismo mecanismo que "SB
+  Actualizar Fase de Oportunidad según Cotización"):
+  - Nombre: "SB Oportunidad a Actualización de oferta".
+  - Cuándo: Editar, al modificar el campo Fase de Cotización (o editar
+    general + "repetir" si Fase no aparece).
+  - Condición: Fase de Cotización = Actualización de oferta.
+  - Acción: Actualización de campo → módulo **Oportunidades** (vía
+    búsqueda de la cotización) → Fase = Actualización de oferta.
+- Con esto el paso 2 del guion pasa a ser automático.

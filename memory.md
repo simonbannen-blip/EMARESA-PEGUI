@@ -2672,3 +2672,7 @@ ver regla de sincronización en `CLAUDE.md`.
   pasos con 1-2 líneas cada uno + tabla corta de las dos opciones. Botón
   confirmado en Lista para Confirmar: **Validar Dirección de Facturación**.
   Capturas viejas reemplazadas por `zoho/tutoriales/img/expedidos-{1..4}-*.png`.
+- 01-12: Prueba: la Oportunidad no se movió al pasar la original a
+  Actualización de oferta (no había regla). Simón lo quiere automático:
+  entregada regla de flujo en Cotizaciones con actualización de campo en
+  Oportunidades (Fase = Actualización de oferta).
