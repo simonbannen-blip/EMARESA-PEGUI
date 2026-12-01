@@ -2641,3 +2641,17 @@ ver regla de sincronización en `CLAUDE.md`.
   ERP (el ERP nunca actualiza la OV; los pedidos vuelven como OV "CLIENTE"
   aparte). No hay pedido de vuelta para este cliente. Hay que revisarlo del
   lado ERP/proveedor; hipótesis: mismo nombre de OV en las dos. Detalle en el caso.
+
+## 2026-12-01 — Tutorial PDF: flujo de expedidos en Cotizaciones
+- Simón pidió un paso a paso en PDF para terminar el flujo de expedidos.
+- Creado `zoho/tutoriales/Tutorial-Flujo-Expedidos-Cotizaciones.pdf` (5 págs.)
+  con sus 3 capturas (COT-CONST-1111-5155 Creada/Enviada y COT-CONST-1111-5150
+  Sin Stock suficiente), guardadas en `zoho/tutoriales/img/expedidos-*.png`.
+- Flujo documentado: Creada (Confirmar Envío de Cotización) → Enviada (Validar
+  Cotización) → Pendiente de revisión / Sin Stock suficiente → elegir
+  "Enviar diferencia por Expedido" (pedido por lo disponible + faltante al ERP
+  como expedido) o "No Enviar diferencia por Expedido" (se edita a lo
+  disponible y sale normal) → Lista para Confirmar → confirmar y validar
+  direcciones → Cerrada Ganada + OV al ERP. Ejemplo: cotiza 10, stock 5.
+- Los nombres exactos de los botones después de Lista para Confirmar no
+  salían en las capturas; se describieron de forma genérica.
