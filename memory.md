@@ -2667,3 +2667,8 @@ ver regla de sincronización en `CLAUDE.md`.
   transición de Cotizaciones. Detalle en la guía de la fase.
 - 01-12: Simón pidió hacer la prueba completa; entregado guion de 5 pasos
   (en la guía de la fase). Pendiente resultado.
+- 01-12 (cont.): Simón pidió usar capturas nuevas (COT-CONST-1111-5161, con
+  recuadros/flechas rojas) y acortar el texto. PDF rehecho en 3 páginas: 4
+  pasos con 1-2 líneas cada uno + tabla corta de las dos opciones. Botón
+  confirmado en Lista para Confirmar: **Validar Dirección de Facturación**.
+  Capturas viejas reemplazadas por `zoho/tutoriales/img/expedidos-{1..4}-*.png`.
