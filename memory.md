@@ -2631,3 +2631,8 @@ ver regla de sincronización en `CLAUDE.md`.
 - Verificación completa: en Inamar, 317/317 cotizaciones cumplen N líneas
   distintas = N OV (sin excepciones). En otras UN (IyF, AyF) hay cotizaciones
   con líneas mezcladas que generaron 1 sola OV → la división es solo de Inamar.
+- Historial completo (todo el CRM): solo Inamar se divide; 53 de 797
+  cotizaciones Inamar con OV generaron varias OV (desde ene-2026). 3 casos con
+  una sola línea hoy se explican por productos nuevos que al confirmar tenían
+  línea 0004/S/I y después se corrigieron. Reporte en
+  `zoho/reportes/historial-cotizaciones-inamar-varias-ov.md`.
