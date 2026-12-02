@@ -2715,3 +2715,8 @@ ver regla de sincronización en `CLAUDE.md`.
   ("Agregar opciones en masa") en `zoho/config/listas-comunas-ciudades/`.
   Pendiente: Simón las carga en Zoho. Limpieza de duplicados sin tilde y
   "Opción 1/2" propuesta, no aplicada.
+- 02-12 (cont.): Consulta por "Bulnes" (comuna/ciudad de Ñuble): ya está en
+  Comunas, faltaba en Ciudad (incluida en la lista a agregar). Simón pidió
+  listas completas para copiar/pegar: `TODAS-las-comunas.txt` (346
+  oficiales) y `TODAS-las-ciudades.txt` (347 = actuales válidas + 246
+  nuevas), en la misma carpeta.
