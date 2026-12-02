@@ -21,11 +21,16 @@ Posibles clientes con UN = Industria y Ferretería (id 5404724000032587507):
 
 - **Origen**: todos llegan de la web (WooCommerce **Krafter** y **Luster**),
   creados por el usuario de integración "Emaresa". Unos **200 por mes**.
-- **Propietario**: los Estado Inicial se reparten entre vendedores IyF
-  (Leon Gomez 29, Garcia 12, Castillo 11, Torres 10, Villalobos 10,
-  Cartagena 10, Lagos 8, Vergara 7, Emaresa 5) y **29 quedan asignados
-  al usuario "Maktotal"** (Asistente Ecommerce). Las tareas de la
-  cadencia le llegarían a ese usuario, no a un vendedor IyF.
+- **Asignación**: Simón confirma que hay un **flujo que asigna los
+  posibles clientes a los usuarios**, que luego los trabajan. (No es una
+  "Regla de asignación" de Zoho — la única en Leads es la de Inamar Vapor —
+  así que es una regla de flujo/función.) En noviembre: usuario
+  **"Maktotal"** (Asistente Ecommerce) recibió ~137 leads IyF (108 ya en
+  Cotización Enviada), y el resto se reparte entre Torres, Castillo,
+  Cartagena, Lagos, Garcia, Villalobos, Vergara. Unos pocos quedan con
+  propietario "Emaresa" (usuario de integración, sin asignar).
+- **La cadencia se monta encima de esa asignación**: las tareas van al
+  propietario del lead, o sea, al usuario que el flujo ya asignó.
 - Hay **duplicados** (misma persona envía el formulario 2 veces el mismo
   día) → generarían tareas dobles.
 - Como no hay correos al cliente, el permiso de info comercial (~47 % no
@@ -44,8 +49,10 @@ Una regla también puede crear tareas, pero la cadencia:
 ### Cadencia 1 — "IyF · Primer contacto web" (Estado Inicial)
 
 **Vista de origen** `CAD IyF - Estado Inicial`: UN = Industria y
-Ferretería **Y** Estado = Estado Inicial **Y** Hora de creación ≥ fecha
-de activación.
+Ferretería **Y** Estado = Estado Inicial **Y** Propietario ≠ Emaresa
+(así solo entran leads **ya asignados** por el flujo; si se inscribieran
+antes, la primera tarea le llegaría al usuario de integración) **Y** Hora
+de creación ≥ fecha de activación.
 
 | Cuándo | Tipo (al propietario) | Texto |
 |---|---|---|
@@ -77,8 +84,8 @@ días, condición Estado = Estado Inicial → alerta de correo al jefe).
 ## Decisiones pendientes (Simón)
 
 1. ¿Partimos solo con la Cadencia 1? (recomendado: ~4 leads/día).
-2. Leads asignados a "Maktotal" (29): ¿reasignar a un vendedor IyF o
-   excluirlos de la vista (Propietario ≠ Maktotal)?
+2. ¿El usuario "Maktotal" (Asistente Ecommerce) también debe recibir las
+   tareas? Hoy es quien más leads IyF recibe del flujo de asignación.
 3. ¿Se agrega el escalamiento al jefe? ¿Quién es y a los cuántos días?
 4. Días/plazos de la tabla: ¿te sirven así?
 

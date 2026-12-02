@@ -2747,3 +2747,8 @@ ver regla de sincronización en `CLAUDE.md`.
   0/1/3/5) y opcional Cadencia 2 (Cotización Enviada). Escalamiento al jefe
   vía regla aparte. En `zoho/pipeline/propuesta-cadencia-posibles-clientes-iyf.md`.
   Pendiente OK y decisiones (Maktotal, jefe, plazos). No se tocó el CRM.
+- 02-12 (cont.): Simón aclara que un flujo ya asigna los leads a usuarios
+  y ellos los trabajan; la cadencia va encima (tareas al propietario
+  asignado). No es Regla de asignación de Zoho (solo existe la de Inamar
+  Vapor). Vista con Propietario ≠ Emaresa para inscribir solo asignados.
+  Usuario "Maktotal" recibió ~137 leads IyF en noviembre.
