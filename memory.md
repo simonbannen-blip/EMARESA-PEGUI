@@ -2718,5 +2718,5 @@ ver regla de sincronización en `CLAUDE.md`.
 - 02-12 (cont.): Consulta por "Bulnes" (comuna/ciudad de Ñuble): ya está en
   Comunas, faltaba en Ciudad (incluida en la lista a agregar). Simón pidió
   listas completas para copiar/pegar: `TODAS-las-comunas.txt` (346
-  oficiales) y `TODAS-las-ciudades.txt` (348 = 101 actuales válidas + 246
+  oficiales) y `TODAS-las-ciudades.txt` (347 = actuales válidas + 246
   nuevas), en la misma carpeta.
