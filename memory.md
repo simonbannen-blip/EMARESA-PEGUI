@@ -2721,3 +2721,15 @@ ver regla de sincronización en `CLAUDE.md`.
   oficiales) y `TODAS-las-ciudades.txt` (347 = actuales válidas + 246
   nuevas), en la misma carpeta.
 - 02-12 (cont.): Entregado paso a paso de carga; ruta correcta es Módulos y campos → Conjuntos globales (corregido en README).
+
+## 2026-12-02 — Cadencias: explicación y dónde usarlas
+
+- Simón pidió explicar la configuración de Cadencias, cómo usarlas y qué
+  de lo ya hecho sirve. Guía en `zoho/pipeline/guia-cadencias-zoho-crm.md`:
+  qué son vs. reglas de flujo, las 4 partes (vista de origen, pasos según
+  apertura/respuesta, des-inscripción, horario), y mapeo con lo existente
+  (fases de Opps, Actualización de oferta, Probabilidad de Cierre,
+  Segmentos, Motivo de Pérdida, Leads en Estado Inicial, Rental).
+- Cuidado clave: no apuntar a vistas con miles de registros vencidos;
+  piloto con una UN y registros desde la fecha de activación. Cotizaciones
+  no admite cadencias → se sigue vía Oportunidad. No se tocó el CRM.
