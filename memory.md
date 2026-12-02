@@ -2733,3 +2733,17 @@ ver regla de sincronización en `CLAUDE.md`.
 - Cuidado clave: no apuntar a vistas con miles de registros vencidos;
   piloto con una UN y registros desde la fecha de activación. Cotizaciones
   no admite cadencias → se sigue vía Oportunidad. No se tocó el CRM.
+
+## 2026-12-02 — Cadencia para Posibles clientes IyF (propuesta)
+
+- Simón quiere partir con cadencias en Posibles clientes de Industria y
+  Ferretería, **solo como aviso a los usuarios (vendedores), no a clientes**
+  → solo pasos de Tarea/Llamada al propietario, sin correos.
+- Datos (solo lectura): 685 leads IyF, todos de WooCommerce Krafter/Luster,
+  ~200/mes; 539 en Cotización Enviada, 131 en Estado Inicial. 29 de los
+  Estado Inicial asignados al usuario "Maktotal" (Asistente Ecommerce).
+  Hay duplicados por doble envío de formulario.
+- Propuesta: Cadencia 1 "Primer contacto web" (Estado Inicial: tareas día
+  0/1/3/5) y opcional Cadencia 2 (Cotización Enviada). Escalamiento al jefe
+  vía regla aparte. En `zoho/pipeline/propuesta-cadencia-posibles-clientes-iyf.md`.
+  Pendiente OK y decisiones (Maktotal, jefe, plazos). No se tocó el CRM.
