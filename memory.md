@@ -2720,3 +2720,4 @@ ver regla de sincronización en `CLAUDE.md`.
   listas completas para copiar/pegar: `TODAS-las-comunas.txt` (346
   oficiales) y `TODAS-las-ciudades.txt` (347 = actuales válidas + 246
   nuevas), en la misma carpeta.
+- 02-12 (cont.): Entregado paso a paso de carga; ruta correcta es Módulos y campos → Conjuntos globales (corregido en README).
