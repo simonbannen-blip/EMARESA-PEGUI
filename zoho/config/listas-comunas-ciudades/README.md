@@ -28,13 +28,15 @@ Santiago (→ "Santiago de Chile"), Aysén (→ "Puerto Aysén"), Natales
 - `comunas-chile-oficial-por-region.csv` — referencia: 346 comunas por región.
 
 ## Cómo aplicarlo (la API/MCP no permite editar listas globales)
-1. Configuración → Personalización → **Listas de selección globales**.
-2. Abrir **Comunas** → Editar → *Agregar opciones en masa* → pegar el
-   contenido de `agregar-a-lista-Comunas.txt` → Guardar.
-3. Abrir **Ciudad** → Editar → *Agregar opciones en masa* → pegar el
-   contenido de `agregar-a-lista-Ciudad.txt` → Guardar.
-4. Verificar en una Cuenta que aparezcan, p. ej., "Ñuñoa" en Ciudad y
-   "Paihuano" en Comuna.
+1. Engranaje (Configuración) → Personalización → **Módulos y campos** →
+   pestaña **Conjuntos globales** (Global Sets).
+2. Clic en **Comunas** → Editar → **Agregar opciones en masa** → pegar
+   `agregar-a-lista-Comunas.txt` → Agregar → Guardar.
+3. Lo mismo en **Ciudad** con `agregar-a-lista-Ciudad.txt`.
+4. (Opcional) "Ordenar alfabéticamente" antes de Guardar.
+5. Verificar en una Cuenta (Editar → Ciudad de Facturac.) que aparezca
+   p. ej. "Bulnes"; refrescar la página (F5) si no aparece.
+Si Zoho marca valores repetidos, borrarlos del cuadro y continuar.
 
 ## Limpieza opcional (no aplicada, pedir OK)
 - Valores basura: "Opción 1" / "Opción 2" en Comunas y "Opción 2" en Ciudad.
