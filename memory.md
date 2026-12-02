@@ -2700,3 +2700,18 @@ ver regla de sincronización en `CLAUDE.md`.
   → **Cotización Enviada** (no Creada → Necesita Análisis; esa es la
   transición "Necesita Análisis"). Por ser común aparece en "Actualización
   oferta" y sirve para devolver la Oportunidad a Cotización Enviada.
+
+## 2026-12-02 — Comunas y Ciudades faltantes en listas
+
+- Reporte: faltan comunas y ciudades en las listas. Todos los campos
+  Comuna/Ciudad (Accounts, Contacts, Leads, Deals, Quotes, Sales_Orders)
+  usan las listas globales `Comunas` (430 valores) y `Ciudad` (103).
+- Contra las 346 comunas oficiales: a Comunas le faltan 2 (Paihuano —
+  existe mal escrita "Paiguano" — y Ránquil con tilde); a Ciudad le faltan
+  246 (se agregan todas las comunas salvo 5 cuya ciudad ya existe con otro
+  nombre: Santiago de Chile, Puerto Aysén, Puerto Natales, Hanga Roa,
+  Puerto Williams).
+- El MCP no permite editar listas globales: se dejaron listas para pegar
+  ("Agregar opciones en masa") en `zoho/config/listas-comunas-ciudades/`.
+  Pendiente: Simón las carga en Zoho. Limpieza de duplicados sin tilde y
+  "Opción 1/2" propuesta, no aplicada.
