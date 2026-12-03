@@ -54,3 +54,15 @@ Desde "Creada" la oportunidad sigue el camino normal del proceso
   Ya existen varias (Actualización oferta, Generar Cotización, Ganar/Perder/Declinar).
 - "Generar Cotización" (común) lleva a **Cotización Enviada**: para el caso
   MIV-000285 basta con usar ese botón, no hace falta retroceder a Creada.
+
+## Nota 03-12 (panel real de una transición en el editor)
+
+Al hacer clic en la etiqueta de una transición, el panel derecho muestra:
+- Casilla **"Transición común"** + link **"Incluir todos los estados"**.
+- Pestañas **ANTES / DURANTE / DESPUÉS**.
+- ANTES → **Propietarios**: acepta usuarios, grupos, portales o **roles**
+  (no perfiles) — se eligen con el ícono de persona a la derecha del cuadro.
+  Para "solo administradores": elegir los usuarios admin uno por uno (o un
+  grupo "Administradores CRM" si existe).
+- Ejemplo: "Actualización oferta" es común, propietarios = Propietario del
+  registro, KAM, Rental - Coordinad…, sin criterios.
