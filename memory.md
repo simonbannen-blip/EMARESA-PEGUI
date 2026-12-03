@@ -2756,3 +2756,7 @@ ver regla de sincronización en `CLAUDE.md`.
   (casilla "Transición común", "Incluir todos los estados", propietarios =
   usuarios/grupos/portales/roles, sin perfiles). Guía de "Volver a Creada"
   actualizada con estos nombres reales.
+- 03-12: Simón pidió guion de prueba de "clonar desde Actualización de
+  oferta → enviar la copia → Oportunidad vuelve a Cotización Enviada".
+  Entregado (prerrequisitos + 4 pasos + qué revisar si falla). Aclarado
+  que el cambio ocurre al **enviar** la copia, no al crearla.
