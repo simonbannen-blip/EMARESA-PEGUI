@@ -2752,3 +2752,7 @@ ver regla de sincronización en `CLAUDE.md`.
   asignado). No es Regla de asignación de Zoho (solo existe la de Inamar
   Vapor). Vista con Propietario ≠ Emaresa para inscribir solo asignados.
   Usuario "Maktotal" recibió ~137 leads IyF en noviembre.
+- 03-12: Simón mostró el panel de una transición común en el editor
+  (casilla "Transición común", "Incluir todos los estados", propietarios =
+  usuarios/grupos/portales/roles, sin perfiles). Guía de "Volver a Creada"
+  actualizada con estos nombres reales.
