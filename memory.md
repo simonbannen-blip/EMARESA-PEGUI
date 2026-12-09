@@ -2788,3 +2788,12 @@ ver regla de sincronización en `CLAUDE.md`.
   7 Vendedores por LN, 3 Sucursales, 0 Listas de Precios, >200 Productos, >200 Stock.
   Plan concreto en `zoho/config/plan-nueva-un-clon-miv.md`. Estimación baja a
   ~3–4 días hábiles. Pendiente: nombre de la UN, vendedores, líneas, sucursales, perfiles.
+
+## 2026-12-09 — Contacto no aparece en el Cotizador (Ferretería Brasilia)
+- Simón preguntó por qué en el Cotizador solo salen 2 de 3 contactos de
+  FERRETERIA BRASILIA LIMITADA. Falta **Roger Lara Noguera**: contacto
+  antiguo sin Tipo de Contacto / Departamento / Cargo, y su último envío a
+  ERP/Creator salió con `isActive: false` y `typeContact: null` (aunque en
+  CRM figura Activo). Propuesto completar esos campos y guardar para
+  re-sincronizar. Pendiente OK. Detalle en
+  `zoho/config/caso-contacto-no-aparece-cotizador-ferreteria-brasilia.md`.
