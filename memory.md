@@ -2782,3 +2782,9 @@ ver regla de sincronización en `CLAUDE.md`.
   y estimación en `zoho/config/checklist-crear-nueva-un.md`: dificultad media,
   ~4–7 días hábiles de trabajo propio, 2–3 semanas de calendario si el
   proveedor (Creator/ERP) tiene que habilitarla. Nada se tocó en el CRM.
+- 09-12 (cont.): Simón aclaró que la UN nueva es **igual a MIV (Inamar Vapor)**, con otro
+  nombre, **no usa Creator** y Productos está por definir. Relevé lo que tiene MIV en
+  Producción: 7 Funcionalidades Cotizador, 4 Líneas por UN, 18 Vendedores por UN,
+  7 Vendedores por LN, 3 Sucursales, 0 Listas de Precios, >200 Productos, >200 Stock.
+  Plan concreto en `zoho/config/plan-nueva-un-clon-miv.md`. Estimación baja a
+  ~3–4 días hábiles. Pendiente: nombre de la UN, vendedores, líneas, sucursales, perfiles.
