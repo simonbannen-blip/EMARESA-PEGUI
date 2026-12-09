@@ -2770,3 +2770,15 @@ ver regla de sincronización en `CLAUDE.md`.
   contra CLP sin convertir. Mismo error en COT-II10022-2584. Documentado en
   `zoho/pipeline/caso-cot-ii10022-3291-aprobacion-precio-minimo-usd.md`
   (arreglo pendiente con proveedor del Cotizador). Sin cambios en el CRM.
+
+## 2026-12-09
+
+- Simón preguntó qué tan difícil es crear **una UN nueva con todos sus derivados**
+  (Sandbox primero, después Producción). Revisé en vivo: hoy hay 11 UN y **13 módulos**
+  que apuntan a Unidades de Negocio (Funcionalidades Cotizador por UN —entre 3 y 27
+  registros por UN—, Líneas por UN, Vendedores por UN/LN, Sucursales, Descuentos/Listas
+  de Precios, Productos↔UN, Stock, Líneas de Crédito, Cartera, Segmentos, Regiones
+  Woocommerce, más Oportunidades/Cotizaciones/OV/Posibles Clientes). Dejé checklist
+  y estimación en `zoho/config/checklist-crear-nueva-un.md`: dificultad media,
+  ~4–7 días hábiles de trabajo propio, 2–3 semanas de calendario si el
+  proveedor (Creator/ERP) tiene que habilitarla. Nada se tocó en el CRM.
