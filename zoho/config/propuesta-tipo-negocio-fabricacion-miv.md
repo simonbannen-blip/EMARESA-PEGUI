@@ -71,6 +71,20 @@ reales de Inamar Vapor (RUT 93751000-4, SKU `[VAP]…`):
 | Gravable | ☐ (los productos de Inamar Vapor y el genérico de Izaje van sin impuesto en el producto) |
 | Impuesto | Ninguno |
 
+## Lista definitiva de genéricos (Simón, 2026-12-10)
+
+| Código | SKU | Nombre |
+|---|---|---|
+| FABGEN-01 | [VAP]FABGEN-01 | Genérico Fabricación - Servicio mecanizados |
+| FABGEN-02 | [VAP]FABGEN-02 | Genérico Fabricación - Estructuras |
+| FABGEN-03 | [VAP]FABGEN-03 | Genérico Fabricación - Cilindrados |
+| FABGEN-04 | [VAP]FABGEN-04 | Genérico Fabricación - Corte plasma |
+| FABGEN-05 | [VAP]FABGEN-05 | Genérico Fabricación - Overhaul |
+
+Se crean clonando FABGEN-01. Al clonar, cambiar **Código, SKU y Nombre**, y revisar que
+**Unidades de Negocio** siga con Inamar Vapor y que **ID Creator** quede vacío (si se copia,
+la sincronización con Creator podría pisar el producto original).
+
 ## Paso a Producción
 Repetir 1 y 2 (los registros no viajan con el despliegue del Sandbox). El registro del Tipo de
 Negocio lo puedo crear yo con OK de Simón; los genéricos los crea Simón (o los cargo yo si pasa la lista).
