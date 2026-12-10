@@ -2828,3 +2828,5 @@ ver regla de sincronización en `CLAUDE.md`.
   `[VAP]FABGEN-01` (no `[FAB]`, prefijo = empresa Inamar Vapor), nombre "Genérico Fabricación -
   Servicio mecanizados", precio por unidad y moneda original CLP/1 (estaban vacíos), precio
   mínimo 0, Gravable desmarcado (productos MIV van sin impuesto). Ficha tipo en la propuesta.
+- 10-12 (cont.): Lista definitiva de genéricos: Servicio mecanizados (01), Estructuras (02),
+  Cilindrados (03), Corte plasma (04), Overhaul (05). Simón los crea clonando FABGEN-01 en Sandbox.
