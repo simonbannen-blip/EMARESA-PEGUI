@@ -2821,3 +2821,6 @@ ver regla de sincronización en `CLAUDE.md`.
   `zoho/config/propuesta-tipo-negocio-fabricacion-miv.md`. Nada aplicado en el CRM.
 - 10-12 (cont.): Códigos para los 5 genéricos de Fabricación: **MIVFAB-01 … MIVFAB-05**
   (prefijo libre, verificado). `FAB…`/`FABR…` ya están usados por productos ERP de fabricación.
+- 10-12 (cont.): Simón no quiere alusión a MIV. Cambiado a códigos **FABGEN-01 … FABGEN-05**
+  (libres) y nombres **"Genérico Fabricación - …"** (empezar por Genérico porque existen productos
+  ERP "FABRICACION …").
