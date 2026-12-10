@@ -49,6 +49,28 @@ Relevado en Producción (2026-12-10):
    - Confirmar que **no** se creó Orden de Venta.
 4. Revisar vistas/informes de MIV por Tipo de Negocio (si filtran por los 4 actuales, sumar Fabricación).
 
+## Ficha de cada genérico (revisada 2026-12-10 contra productos reales)
+
+Comparado con genéricos existentes (88888888 Inamar Izaje, 9999999 Maquinaria) y productos
+reales de Inamar Vapor (RUT 93751000-4, SKU `[VAP]…`):
+
+| Campo | Valor |
+|---|---|
+| Código de Producto | `FABGEN-01` … `FABGEN-05` |
+| Código Emaresa SKU | `[VAP]FABGEN-01` (prefijo = empresa, como todo Inamar Vapor; no `[FAB]`) |
+| Nombre | `Genérico Fabricación - <servicio>` |
+| RUT de Empresa | 93751000-4 |
+| Producto Activo | ✔ |
+| Línea de Negocio | FICTICIA |
+| Producto Ficticio | ✔ |
+| Precio Mínimo de Venta | 0 (como los otros genéricos) |
+| Unidades de Negocio | Inamar Vapor |
+| Moneda Original | CLP |
+| Precio en Moneda Original | 1 |
+| Precio por unidad | 1 |
+| Gravable | ☐ (los productos de Inamar Vapor y el genérico de Izaje van sin impuesto en el producto) |
+| Impuesto | Ninguno |
+
 ## Paso a Producción
 Repetir 1 y 2 (los registros no viajan con el despliegue del Sandbox). El registro del Tipo de
 Negocio lo puedo crear yo con OK de Simón; los genéricos los crea Simón (o los cargo yo si pasa la lista).
