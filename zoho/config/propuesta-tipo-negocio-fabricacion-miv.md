@@ -35,7 +35,10 @@ Relevado en Producción (2026-12-10):
    (Opcional: para seguir el estilo de los otros, `Vapor Fabricación`.)
 2. **Genéricos** (Simón): Productos → Nuevo, uno por genérico:
    - Nombre que empiece igual, ej. `MIV Fabricación - Genérico …` (así se buscan escribiendo "Fabricación").
-   - Código propio que no choque con el ERP, ej. `FAB-001`, `FAB-002`…
+   - Código: **`MIVFAB-01` a `MIVFAB-05`** (5 genéricos). Verificado en Producción 2026-12-10:
+     no existe ningún código que empiece con `MIVF`. **No usar `FAB…`/`FABR…`**: ya hay
+     productos del ERP con esos prefijos (ej. `FABR-00000001 FABRICACION DE GOLILLA…`,
+     `FAB04-0003831 FABRICACION EJE…`).
    - Precio 1 (el vendedor lo cambia en la línea), Activo = sí.
    - En la relación **UN** del producto, agregar **Inamar Vapor** (si no, puede no salir al cotizar MIV).
 3. **Prueba de punta a punta** con un usuario Vendedor MIV:
