@@ -2797,3 +2797,14 @@ ver regla de sincronización en `CLAUDE.md`.
   CRM figura Activo). Propuesto completar esos campos y guardar para
   re-sincronizar. Pendiente OK. Detalle en
   `zoho/config/caso-contacto-no-aparece-cotizador-ferreteria-brasilia.md`.
+
+## 2026-12-10
+
+- Simón planteó alternativa a la UN nueva: un **Tipo de Negocio "Fabricación" dentro de MIV**
+  con productos genéricos relacionados. Relevé: Tipos de Negocio por UN (`L_neas_porUN`) es
+  solo Nombre + UN; el lookup `L_nea` filtra por UN y el Client Script ya lo muestra para
+  Inamar Vapor → basta crear el registro. Genéricos ya existen como patrón (88888888 Inamar
+  Izaje, 77777777 Geosintéticos, 777777777 Rental, 9999999 Maquinaria). Los productos se
+  vinculan a la UN, **no** al Tipo de Negocio. Propuesta (opción A simple por nombre / B con
+  campo + validación) en `zoho/config/propuesta-tipo-negocio-fabricacion-miv.md`.
+  Esfuerzo ~1 día (A) vs 3–4 días de la UN nueva. Nada aplicado en el CRM.
