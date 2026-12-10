@@ -2808,3 +2808,8 @@ ver regla de sincronización en `CLAUDE.md`.
   vinculan a la UN, **no** al Tipo de Negocio. Propuesta (opción A simple por nombre / B con
   campo + validación) en `zoho/config/propuesta-tipo-negocio-fabricacion-miv.md`.
   Esfuerzo ~1 día (A) vs 3–4 días de la UN nueva. Nada aplicado en el CRM.
+- 10-12 (cont.): Simón confirmó que Fabricación **no pasa por el ERP**, todo nativo CRM.
+  Agregado a la propuesta: códigos de genéricos libres (prefijo propio) y **cortar el
+  envío al ERP**: "Confirmar la Cotización" llama "Crear Orden de Venta" (→ ERP), hay que
+  excluir Tipo de Negocio = Fabricación y darle un cierre sin ERP (patrón "Ganada por B2b").
+  Pendiente: si Fabricación necesita OV en el CRM.
