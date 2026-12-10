@@ -2824,3 +2824,7 @@ ver regla de sincronización en `CLAUDE.md`.
 - 10-12 (cont.): Simón no quiere alusión a MIV. Cambiado a códigos **FABGEN-01 … FABGEN-05**
   (libres) y nombres **"Genérico Fabricación - …"** (empezar por Genérico porque existen productos
   ERP "FABRICACION …").
+- 10-12 (cont.): Revisé la ficha del 1er genérico (captura de Simón, Sandbox). Ajustes: SKU
+  `[VAP]FABGEN-01` (no `[FAB]`, prefijo = empresa Inamar Vapor), nombre "Genérico Fabricación -
+  Servicio mecanizados", precio por unidad y moneda original CLP/1 (estaban vacíos), precio
+  mínimo 0, Gravable desmarcado (productos MIV van sin impuesto). Ficha tipo en la propuesta.
