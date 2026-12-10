@@ -2813,3 +2813,9 @@ ver regla de sincronización en `CLAUDE.md`.
   envío al ERP**: "Confirmar la Cotización" llama "Crear Orden de Venta" (→ ERP), hay que
   excluir Tipo de Negocio = Fabricación y darle un cierre sin ERP (patrón "Ganada por B2b").
   Pendiente: si Fabricación necesita OV en el CRM.
+- 10-12 (cont.): Definido: Tipo de Negocio **"Fabricación"** en MIV; genéricos los crea
+  Simón; al ganar basta **Cerrada Ganada**, sin OV ni ERP. Hallazgo: en Producción MIV tiene
+  **0 Cotizaciones Cerrada Ganada y 0 OV** — gana solo en la Oportunidad (34 Cerrada Ganada),
+  nunca pasa por "Confirmar la Cotización" (la que manda al ERP). Por eso **no hay que tocar
+  el Plan de acción**: basta crear el Tipo de Negocio + genéricos. Guía de Sandbox reescrita en
+  `zoho/config/propuesta-tipo-negocio-fabricacion-miv.md`. Nada aplicado en el CRM.
