@@ -2819,3 +2819,5 @@ ver regla de sincronización en `CLAUDE.md`.
   nunca pasa por "Confirmar la Cotización" (la que manda al ERP). Por eso **no hay que tocar
   el Plan de acción**: basta crear el Tipo de Negocio + genéricos. Guía de Sandbox reescrita en
   `zoho/config/propuesta-tipo-negocio-fabricacion-miv.md`. Nada aplicado en el CRM.
+- 10-12 (cont.): Códigos para los 5 genéricos de Fabricación: **MIVFAB-01 … MIVFAB-05**
+  (prefijo libre, verificado). `FAB…`/`FABR…` ya están usados por productos ERP de fabricación.
