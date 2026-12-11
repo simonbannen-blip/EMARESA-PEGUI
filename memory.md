@@ -2830,3 +2830,9 @@ ver regla de sincronización en `CLAUDE.md`.
   mínimo 0, Gravable desmarcado (productos MIV van sin impuesto). Ficha tipo en la propuesta.
 - 10-12 (cont.): Lista definitiva de genéricos: Servicio mecanizados (01), Estructuras (02),
   Cilindrados (03), Corte plasma (04), Overhaul (05). Simón los crea clonando FABGEN-01 en Sandbox.
+
+## 2026-12-11
+
+- Simón pidió cómo probar Fabricación en Sandbox. Dejé checklist de 15 pruebas (Tipo de Negocio
+  visible solo en MIV, cotización con los 5 genéricos, IVA/PDF, enviar, clonar, ganar sin OV,
+  perder, informes) en `zoho/pipeline/checklist-pruebas-fabricacion-miv-sandbox.md`.
