@@ -2836,3 +2836,8 @@ ver regla de sincronización en `CLAUDE.md`.
 - Simón pidió cómo probar Fabricación en Sandbox. Dejé checklist de 15 pruebas (Tipo de Negocio
   visible solo en MIV, cotización con los 5 genéricos, IVA/PDF, enviar, clonar, ganar sin OV,
   perder, informes) en `zoho/pipeline/checklist-pruebas-fabricacion-miv-sandbox.md`.
+- 11-12 (cont.): Simón no pudo "desplegar" Fabricación de Sandbox a Producción. Causa: lo
+  hecho son **registros** (1 Tipo de Negocio + 5 productos), y el despliegue del Sandbox solo
+  lleva configuración, no datos. Hay que crearlos en Producción. Verificado: en Producción aún
+  no existen (ni Tipo de Negocio "Fabricación" ni códigos FABG…). Ofrecí crearlos yo vía API
+  con su OK.
