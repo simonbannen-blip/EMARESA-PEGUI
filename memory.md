@@ -2856,3 +2856,9 @@ ver regla de sincronización en `CLAUDE.md`.
   la **Cantidad** (no en 0, que no existe en ninguna cotización): (A) pedir arreglo al proveedor
   del Cotizador y (B) función + regla de flujo en Cotizaciones al crear/editar que iguala
   Unit = Cantidad. En `zoho/config/propuesta-unit-igual-cantidad-al-clonar.md`. Sin aplicar.
+- 14-12 (cont.): Simón preguntó por qué el JSON de la OV 5426 al ERP trae "- null" y
+  "|| null ||". Causa: la función de integración concatena campos y, si están vacíos,
+  Deluge escribe la palabra "null" (descripción de línea vacía → "- null"; comentarios
+  vacíos → "|| null ||"; mismo origen del "null" en el asunto COT-CONST-null-5426).
+  Arreglo va en la función (usar ifnull), no en el CRM. Caso en
+  `zoho/pipeline/caso-json-erp-ov-texto-null.md`. Nada tocado en el CRM.

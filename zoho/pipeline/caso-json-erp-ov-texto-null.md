@@ -1,0 +1,52 @@
+# Caso: el JSON de la OV al ERP llega con textos "- null" / "|| null ||"
+
+**Fecha**: 2026-12-14 · **Estado**: diagnosticado — arreglo es del lado de la función de integración (no del CRM)
+
+## Síntoma
+
+JSON enviado al ERP por la OV **OV-COT-CONST-null-5426** (id 5404724000646998286,
+Minera Florida, vendedor Cesar Valladares, `Nro_Pedido_ERP` 5193848):
+
+- `details[].description`: `"BPM PP GEOTEXTIL FCN-400/R:4*50=200 M2 - null"`
+- `comments`: `" || null ||"`
+
+## Diagnóstico
+
+La función que arma el JSON (corre con el usuario *Infraestructura Emaresa*, no está
+en este repo) **pega varios campos con texto fijo** ("nombre - descripción",
+"a || b || c"). Cuando uno de esos campos está vacío en el CRM, Deluge lo convierte
+en la palabra literal `null` al concatenarlo.
+
+En el registro, los campos vacíos son justamente:
+
+| Parte del JSON | Se arma con | Valor en la OV |
+|---|---|---|
+| `description` | Nombre del producto + " - " + **Descripción de la línea** (`Ordered_Items.Description`) | Descripción = vacío → "- null" |
+| `comments` | 3 campos unidos con " \|\| " (probablemente Descripción / Indicaciones de Entrega / Información adicional del Despacho) | todos vacíos en la OV |
+
+Los otros `null` del JSON (`hes`, `city`, `postalCode`, `dpto_Office_Store`,
+`observations`) **no son error**: son campos vacíos enviados como nulo real, que es
+lo correcto.
+
+Bonus, mismo origen: el asunto `OV-COT-CONST-null-5426` / `COT-CONST-null-5426`
+también tiene un "null" en medio (una pieza del nombre de la cotización viene vacía).
+
+## Solución (para quien mantiene la función de integración)
+
+Reemplazar cada campo concatenado por su versión "vacío si es nulo", p. ej. en Deluge:
+
+```
+desc = ifnull(item.get("Description"),"");
+descripcion = producto + if(desc != "", " - " + desc, "");
+```
+
+y para `comments`, unir solo las partes que tengan contenido (o usar `ifnull(x,"")`
+en cada una). No hay nada que cambiar en la configuración del CRM.
+
+Pendiente: confirmar con el proveedor/TI qué 3 campos exactos forman `comments`.
+
+## Nota aparte
+
+`units` = 9600 vs `realUnits` = 2800 en este mismo JSON es otro problema ya
+documentado: ver `caso-cot-const-5426-unit-9600-arrastrado.md` y
+`../config/propuesta-unit-igual-cantidad-al-clonar.md`.
