@@ -31,6 +31,22 @@ lo correcto.
 Bonus, mismo origen: el asunto `OV-COT-CONST-null-5426` / `COT-CONST-null-5426`
 también tiene un "null" en medio (una pieza del nombre de la cotización viene vacía).
 
+## Detalle: la descripción del producto (foco de Simón)
+
+`description` = **Nombre del producto** + `" - "` + **Descripción**. Verificado que la
+segunda parte está vacía en los 3 lugares de donde podría salir:
+
+- Línea de la OV (`Ordered_Items.Description`): vacía
+- Línea de la cotización COT-CONST-5426 (`Quoted_Items.Description`): vacía
+- Ficha del producto 4241000000400 (`Products.Description`): vacía
+
+Ninguno de los 3 tiene texto, así que la función escribe "null" al pegarlo. Le pasará a
+toda OV cuya línea no tenga descripción escrita (lo normal: el campo casi nunca se llena).
+
+Parche temporal (sin tocar la función): escribir algo en la descripción de la línea antes
+de convertir la cotización — saldría "Producto - ese texto". No recomendado como
+solución definitiva.
+
 ## Solución (para quien mantiene la función de integración)
 
 Reemplazar cada campo concatenado por su versión "vacío si es nulo", p. ej. en Deluge:
