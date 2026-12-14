@@ -2867,3 +2867,8 @@ ver regla de sincronización en `CLAUDE.md`.
   producto 4241000000400 → la función pega "Producto - null". Afecta a toda OV cuya línea
   no tenga descripción. Arreglo en la función (ifnull); parche manual: escribir texto en la
   descripción de la línea. Actualizado el caso.
+- 14-12 (cont.): Simón pasó el código de `standalone.envioOVERP`. Causa real del "- null":
+  error de tipeo `prod.get("Descritpion")` (no existe) → la descripción va null en **todas**
+  las OV. Propuesta de reemplazo (corrige tipeo + omite " - " si no hay descripción) en
+  `zoho/config/propuesta-envioOVERP-descripcion-sin-null.md`. La aplica Simón (no tengo
+  acceso a editar funciones). `comments` solo anotado, sin cambiar.
