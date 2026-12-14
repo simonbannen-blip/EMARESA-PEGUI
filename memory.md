@@ -2862,3 +2862,8 @@ ver regla de sincronización en `CLAUDE.md`.
   vacíos → "|| null ||"; mismo origen del "null" en el asunto COT-CONST-null-5426).
   Arreglo va en la función (usar ifnull), no en el CRM. Caso en
   `zoho/pipeline/caso-json-erp-ov-texto-null.md`. Nada tocado en el CRM.
+- 14-12 (cont.): Simón aclaró que le importa el "- null" de la **descripción**. Verificado:
+  descripción vacía en la línea de la OV, en la línea de la cotización y en la ficha del
+  producto 4241000000400 → la función pega "Producto - null". Afecta a toda OV cuya línea
+  no tenga descripción. Arreglo en la función (ifnull); parche manual: escribir texto en la
+  descripción de la línea. Actualizado el caso.
