@@ -2841,3 +2841,11 @@ ver regla de sincronización en `CLAUDE.md`.
   lleva configuración, no datos. Hay que crearlos en Producción. Verificado: en Producción aún
   no existen (ni Tipo de Negocio "Fabricación" ni códigos FABG…). Ofrecí crearlos yo vía API
   con su OK.
+
+## 2026-12-14
+
+- Simón preguntó por qué COT-CONST-5426 tiene "Unit" 9600 si el vendedor puso 2800. Revisado:
+  2800 es la **Cantidad** y está bien (total USD 4.060 = 2.800 × 1,45). "Unit" quedó con 9600
+  arrastrado de la cotización original COT-CONST-5067 (la 5426 es un clon hecho por el
+  Cotizador, que al cambiar la cantidad no recalculó "Unit"). La OV heredó el mismo 9600.
+  Caso en `zoho/pipeline/caso-cot-const-5426-unit-9600-arrastrado.md`. Nada tocado en el CRM.
