@@ -28,6 +28,22 @@ Solo el campo auxiliar **"Unit"** quedó mal.
   del 10 al 14-12: todas iguales). Es un arrastre puntual del clon.
 - La OV creada también heredó `Unit = 9600` (cantidad 2.800 y total 4.060 correctos).
 
+## Origen del 9.600 (cadena completa)
+
+Todas de MINERA FLORIDA, misma oportunidad 261028-OP-CONST--004541, mismo producto. Cada una
+tiene en "ID Cotización Original" a la anterior:
+
+| Cotización | Fecha | Fase | Cantidad | Real Unit | Unit |
+|---|---|---|---|---|---|
+| COT-CONST-4236 | 28-10 | Creada | **9.600** | — | **9.600** ← origen |
+| COT-CONST-4469 | 04-11 | Cerrada Ganada | 19.000 | 19.000 | 9.600 |
+| COT-CONST-5067 | 26-11 | Creada | 1.600 | 19.000 | 9.600 |
+| COT-CONST-5426 | 14-12 | Cerrada Ganada | 2.800 | 2.800 | 9.600 |
+
+- El 9.600 es la **cantidad real que se cotizó en la 4236** (28-10). Ahí Unit = Cantidad, normal.
+- Desde entonces, cada copia hecha por el Cotizador cambió la Cantidad pero nunca "Unit".
+- "Real Unit" también se queda pegado a veces (en la 5067 decía 19.000 con cantidad 1.600).
+
 ## Pendiente
 
 - Confirmar si el ERP / PDF usa "Unit" para algo (si no lo usa, no hay impacto en la venta).
