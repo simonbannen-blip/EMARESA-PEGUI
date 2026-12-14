@@ -2852,3 +2852,7 @@ ver regla de sincronización en `CLAUDE.md`.
 - 14-12 (cont.): Rastreado el origen del 9600: cadena COT-CONST-4236 (28-10, cantidad 9.600)
   → 4469 (cant. 19.000) → 5067 (cant. 1.600) → 5426 (cant. 2.800), todas de la misma
   oportunidad. "Unit" se quedó en 9.600 desde la 4236; el Cotizador nunca lo recalcula al copiar.
+- 14-12 (cont.): Simón pidió que "Unit" no quede pegado al clonar. Propuesta: dejarlo igual a
+  la **Cantidad** (no en 0, que no existe en ninguna cotización): (A) pedir arreglo al proveedor
+  del Cotizador y (B) función + regla de flujo en Cotizaciones al crear/editar que iguala
+  Unit = Cantidad. En `zoho/config/propuesta-unit-igual-cantidad-al-clonar.md`. Sin aplicar.
