@@ -2849,3 +2849,6 @@ ver regla de sincronización en `CLAUDE.md`.
   arrastrado de la cotización original COT-CONST-5067 (la 5426 es un clon hecho por el
   Cotizador, que al cambiar la cantidad no recalculó "Unit"). La OV heredó el mismo 9600.
   Caso en `zoho/pipeline/caso-cot-const-5426-unit-9600-arrastrado.md`. Nada tocado en el CRM.
+- 14-12 (cont.): Rastreado el origen del 9600: cadena COT-CONST-4236 (28-10, cantidad 9.600)
+  → 4469 (cant. 19.000) → 5067 (cant. 1.600) → 5426 (cant. 2.800), todas de la misma
+  oportunidad. "Unit" se quedó en 9.600 desde la 4236; el Cotizador nunca lo recalcula al copiar.
