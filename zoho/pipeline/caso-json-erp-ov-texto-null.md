@@ -1,6 +1,10 @@
 # Caso: el JSON de la OV al ERP llega con textos "- null" / "|| null ||"
 
-**Fecha**: 2026-12-14 · **Estado**: diagnosticado — arreglo es del lado de la función de integración (no del CRM)
+**Fecha**: 2026-12-14 · **Estado**: causa confirmada en el código — ver `../config/propuesta-envioOVERP-descripcion-sin-null.md`
+
+> **Actualización**: Simón pasó la función `standalone.envioOVERP`. La descripción se arma con
+> `prod.get("Descritpion")` (**error de tipeo**, debía ser `Description`) → siempre null en todas
+> las OV. `comments` = notas de la cotización + " || " + `Informaci_n_adicional_del_Despacho` + " ||".
 
 ## Síntoma
 
