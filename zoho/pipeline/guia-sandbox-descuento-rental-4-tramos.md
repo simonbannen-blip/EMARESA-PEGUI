@@ -17,6 +17,43 @@ Cómo funciona: el Cotizador sigue marcando **"Aprobación Descuento"** cuando
 hay más de 5% (eso no cambia). Un campo nuevo, **"% Descuento Cotización"**,
 calcula el % real y decide a quién le toca.
 
+## Estado real en PRODUCCIÓN (capturas de Simón, 15-12-2026)
+
+Proceso "UN Rental - Arriendo" — 6 reglas. Criterios comunes: UN = Rental ·
+Fase de Cotización = Pendiente de Aprobación · Aprobación Descuento =
+Seleccionado · Tipo de Negocio = Arriendo. Aprobadores son **roles**.
+
+| # | Zona | Superó 15% | Aprobadores | Acciones |
+|---|---|---|---|---|
+| 1 | Sur | Sí | Jefe Ventas Zona Sur (Cualquier) → Gerente Rental (Cualquier) | c/aprobación: Sub Fase = "Aprobado parcialmente jefe zonal" / "Aprobado por Descuento de Item - 1" |
+| 2 | Norte | No | Jefe Ventas Zona Norte (Cualquier) | |
+| 3 | Centro | No | Jefe Ventas Zona Centro (Cualquier) | |
+| 4 | Centro | Sí | Jefe Ventas Zona Centro → Gerente Rental | igual a 1 |
+| 5 | Sur | No | Jefe Ventas Zona Sur (Cualquier) | |
+| 6 | Norte | Sí | Jefe Ventas Zona Norte (**Todos**) → Gerente Rental | igual a 1 |
+
+Todas: al aprobar (final) función "Ejecución Proceso de Aprobación
+descuento item 1"; al rechazar Fase de Cotización = Cotización Rechazada.
+(La propuesta "jefe zonal antes que gerente" ya está implementada.)
+Rol "Gerente Rental" = Andrés Salah y Carlos Moraga.
+Sandbox está distinto: se arma directo el estado objetivo.
+
+## Estado OBJETIVO (5 reglas)
+
+Criterios comunes iguales a hoy. Se reemplaza "Rental - superó Porcentaje
+Descuento" por el campo % Descuento Cotización.
+
+| # | Zona | % Descuento Cotización | Aprobador | Acciones |
+|---|---|---|---|---|
+| 1 | Norte | ≤ 10 | rol Jefe Ventas Zona Norte (Cualquier) | como hoy |
+| 2 | Centro | ≤ 10 | rol Jefe Ventas Zona Centro (Cualquier) | como hoy |
+| 3 | Sur | ≤ 10 | rol Jefe Ventas Zona Sur (Cualquier) | como hoy |
+| 4 | — | > 10 y ≤ 15 | usuario Mauricio Correa | como hoy |
+| 5 | — | > 15 | usuario Andrés Salah (pendiente: ¿o rol Gerente Rental?) | como hoy |
+
+Se eliminan las 3 reglas "superó = Sí" por zona (cadena jefe → gerente),
+porque cada tramo aprueba solo (pendiente confirmación de Simón).
+
 ---
 
 ## Antes de empezar (5 minutos)
