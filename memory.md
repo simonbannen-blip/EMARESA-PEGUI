@@ -2891,3 +2891,13 @@ ver regla de sincronización en `CLAUDE.md`.
   Herrera, Alarcon, Lorena, Braulio (13 extra de Herrera). Se usa criterio y no rol porque el rol
   de Ancao lo comparte Alarcon. Verificar que el perfil Vendedor MIV tenga "Editar". Actualizado
   el mismo archivo de propuesta. Nada tocado en el CRM.
+
+## 2026-12-15 — Proceso de aprobación Rental en Producción (capturas)
+
+- Simón mandó capturas del proceso "UN Rental - Arriendo" en Producción
+  (Sandbox está distinto): 6 reglas, 2 por zona (superó 15% No → Jefe
+  Ventas Zona; Sí → Jefe Zona → Gerente Rental en cadena). Aprobadores por
+  rol. Regla Norte >15% tiene "Todos" en vez de "Cualquier". Estado
+  objetivo (5 reglas, sin cadena) documentado en la guía. Pendiente:
+  confirmar quitar la cadena y si el Gerente es Andrés solo o el rol
+  (incluye Carlos Moraga).
