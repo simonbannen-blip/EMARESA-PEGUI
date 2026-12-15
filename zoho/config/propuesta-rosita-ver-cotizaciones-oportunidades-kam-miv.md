@@ -1,6 +1,6 @@
 # Propuesta: Rosita Zamora ve las Cotizaciones y Oportunidades de Lorena Argomedo y Braulio Guzmán
 
-Fecha: 2026-12-15 · Estado: **propuesta, la aplica Simón desde Configuración**
+Fecha: 2026-12-15 · Estado: **propuesta definitiva (ver sección "Alcance confirmado"), la aplica Simón desde Configuración**
 (el MCP de Zoho no permite crear reglas de uso compartido; no se tocó el CRM)
 
 ## Pedido
@@ -62,3 +62,52 @@ Entrar como Rosita (o pedirle que revise) y abrir, por ejemplo, una
 oportunidad con KAM Asociado = Braulio Guzmán y su cotización. Las reglas
 nuevas se aplican después de que Zoho termina de recalcular el acceso
 (puede tardar unos minutos).
+
+---
+
+## Alcance confirmado (2026-12-15, respuesta por Teams)
+
+> Ver y editar oportunidades de Braulio, Lorena, Jorge y Francisco Lledo.
+> Ver y editar cotizaciones de Braulio, Lorena, Jorge y Francisco Lledo.
+
+Se suman **Jorge Ancao** (id 5404724000048755001, rol Jefe de Presupuesto -
+PM Equipos y Calderería Vapor, que comparte con Patricio Alarcon) y
+**Francisco Lledo** (id 5404724000048753001, rol PMEV). Acceso:
+**Lectura/escritura**. Esto **reemplaza** las reglas 1, 2 y 2-bis de arriba.
+
+Como el rol de Jorge también lo tiene Alarcon, se usan reglas **por criterio**
+(por persona), no por rol.
+
+### Regla A — Oportunidades
+- Oportunidades → Nueva regla → **basada en criterios**
+- Nombre: `N:KAM Lorena-Braulio + Ancao-Lledo a R:Cubicador`
+- Criterio (patrón **1 OR 2**):
+  1. **KAM Asociado** *es* Lorena Argomedo, Braulio Guzmán
+  2. **Propietario de Oportunidad** *es* Jorge Ancao Paillalef, Francisco Lledo Calvo,
+     Lorena Argomedo, Braulio Guzmán
+- Compartir con: **Roles → Cubicador** · Acceso: **Lectura/escritura**
+- Cubre: 234 de Lorena/Braulio (KAM) + 145 de Jorge + 60 de Lledo
+  (con superposición, porque muchas de Jorge/Lledo tienen KAM Lorena/Braulio).
+
+### Regla B — Cotizaciones
+Cotizaciones no tiene KAM, así que se comparte por dueño. Las cotizaciones de
+oportunidades de Lorena/Braulio son de Ancao, Lledo, **Herrera y Alarcon**:
+- Cotizaciones → Nueva regla → **basada en criterios**
+- Nombre: `N:Cotiz KAM Lorena-Braulio + Ancao-Lledo a R:Cubicador`
+- Criterio: **Propietario de Cotización** *es* Jorge Ancao Paillalef,
+  Francisco Lledo Calvo, Sebastian Herrera Romero, Patricio Alarcon,
+  Lorena Argomedo, Braulio Guzmán
+- Compartir con: **Roles → Cubicador** · Acceso: **Lectura/escritura**
+- Cubre: todas las de Jorge (84) y Lledo (57), las 41 de Herrera y 38 de Alarcon
+  que son de Lorena/Braulio, y la 1 de Lorena.
+- **Extra:** 13 cotizaciones de Herrera que no son de Lorena/Braulio. Si eso no
+  sirve, sacar a Herrera y Alarcon del criterio y usar la vía exacta (campo KAM
+  en Cotizaciones, ver 2-bis), o aceptar que Rosita no vea esas 79.
+- La regla existente "R:PMEV a R:Cubicador" puede quedarse (es redundante).
+
+### Antes de probar
+- Para editar, el perfil **Vendedor MIV** (el de Rosita) debe tener **Editar**
+  en Oportunidades y Cotizaciones (Configuración → Perfiles → Vendedor MIV →
+  Permisos de módulo). La regla de uso compartido no da más de lo que permite el perfil.
+- Ojo: la regla por criterio es fija por nombre. Si entra un nuevo KAM o
+  presupuestista, hay que agregarlo a mano.

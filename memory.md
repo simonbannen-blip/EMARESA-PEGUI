@@ -2884,3 +2884,10 @@ ver regla de sincronización en `CLAUDE.md`.
   desde roles Jefe de Presupuesto e Ingeniero de Presupuesto → Cubicador (incluye ~46 extra);
   alternativa exacta con campo KAM en Cotizaciones. En
   `zoho/config/propuesta-rosita-ver-cotizaciones-oportunidades-kam-miv.md`. Nada tocado en el CRM.
+- 15-12 (cont.): Alcance confirmado por Simón (Teams): Rosita **ver y editar** Oportunidades y
+  Cotizaciones de Braulio, Lorena, **Jorge Ancao y Francisco Lledo**. Propuesta final: reglas
+  **por criterio** → Rol Cubicador, Lectura/escritura. Oportunidades: KAM Asociado = Lorena/Braulio
+  OR Propietario = Ancao/Lledo/Lorena/Braulio. Cotizaciones (sin KAM): Propietario = Ancao, Lledo,
+  Herrera, Alarcon, Lorena, Braulio (13 extra de Herrera). Se usa criterio y no rol porque el rol
+  de Ancao lo comparte Alarcon. Verificar que el perfil Vendedor MIV tenga "Editar". Actualizado
+  el mismo archivo de propuesta. Nada tocado en el CRM.
