@@ -2872,3 +2872,15 @@ ver regla de sincronización en `CLAUDE.md`.
   las OV. Propuesta de reemplazo (corrige tipeo + omite " - " si no hay descripción) en
   `zoho/config/propuesta-envioOVERP-descripcion-sin-null.md`. La aplica Simón (no tengo
   acceso a editar funciones). `comments` solo anotado, sin cambiar.
+
+## 2026-12-15
+
+- Simón pidió que Rosita Zamora (rol Cubicador) vea las Cotizaciones y Oportunidades de
+  Lorena Argomedo y Braulio Guzmán (rol KAM). Hallazgo: esas oportunidades no están a nombre
+  de ellos sino de presupuesto (Ancao, Herrera, Lledo, Alarcon) con **KAM Asociado** =
+  Lorena (125) / Braulio (109); sus cotizaciones (~187) son de los mismos dueños. Cotizaciones
+  no tiene campo KAM. Ya existe la regla "R:PMEV a R:Cubicador" (solo Lledo). Propuesta:
+  Oportunidades → regla por criterio KAM Asociado → Rol Cubicador; Cotizaciones → reglas
+  desde roles Jefe de Presupuesto e Ingeniero de Presupuesto → Cubicador (incluye ~46 extra);
+  alternativa exacta con campo KAM en Cotizaciones. En
+  `zoho/config/propuesta-rosita-ver-cotizaciones-oportunidades-kam-miv.md`. Nada tocado en el CRM.
