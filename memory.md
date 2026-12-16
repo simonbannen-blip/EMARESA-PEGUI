@@ -2912,3 +2912,6 @@ ver regla de sincronización en `CLAUDE.md`.
   mismo patrón que "Ganada por B2b"). Ojo: revisar reglas de flujo sobre Cerrada
   Ganada. En `zoho/pipeline/propuesta-transicion-maestra-ganar-sin-erp.md`.
   Nada tocado en el CRM.
+- 16-12 (cont.): Capturas de "Ganar sin ERP" armada: DURANTE con Notas obligatoria y
+  DESPUÉS vacío (OK). Falta: marcar **"Transición común"** (estaba desmarcada) e incluir
+  todos los estados menos los cerrados; ANTES (propietarios admin) no se vio en captura.
