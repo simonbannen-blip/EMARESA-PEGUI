@@ -2927,3 +2927,6 @@ ver regla de sincronización en `CLAUDE.md`.
   OV de pruebas anteriores, no creada por "Ganar sin ERP". (La cotización no existe en
   Producción, es de Sandbox — no la puedo ver.) Pedido: revisar cronología de hoy o repetir
   la prueba con una cotización sin OV previa.
+- 16-12 (cont.): **Prueba OK en Sandbox** con COT-CONST-999999-0194: quedó Cerrada Ganada,
+  **sin OV**. La Oportunidad (261216-OP-CONST-200-000198) sigue en Creada — esperado.
+  Propuesta marcada como probada. Pendiente: replicar en Producción.

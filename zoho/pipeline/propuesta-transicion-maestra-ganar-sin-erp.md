@@ -1,6 +1,6 @@
 # Propuesta: transición maestra "Ganar sin ERP" en Cotizaciones (solo administradores)
 
-**Estado:** propuesta — pendiente que Simón la arme en Zoho (Plan de acción / Blueprint de Cotizaciones). Probar primero en Sandbox.
+**Estado:** ARMADA Y PROBADA EN SANDBOX (16-12, COT-CONST-999999-0194: Cerrada Ganada sin OV). Pendiente: pasar a Producción.
 **Fecha:** 2026-12-16
 
 ## Qué se pidió
