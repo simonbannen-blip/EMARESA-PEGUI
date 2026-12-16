@@ -1,0 +1,56 @@
+// Ganar Oportunidad desde Cotización (propuesta 16-12-2026)
+// Se llama en DESPUÉS → Acciones personalizadas de la transición "Ganar sin ERP"
+// (Cotizaciones). Ejecuta en la Oportunidad relacionada la transición del Blueprint
+// "Ganar sin ERP" (Oportunidades). Busca la transición por nombre, así sirve igual
+// en Sandbox y Producción. No crea OV ni llama al ERP.
+// Argumento: id = Id de la Cotización.
+void automation.ganarOportunidadDesdeCotizacion(Int id)
+{
+	cot = zoho.crm.getRecordById("Quotes",id);
+	if(cot.get("Deal_Name") == null)
+	{
+		info "Cotización sin Oportunidad";
+		return;
+	}
+	dealId = cot.get("Deal_Name").get("id");
+	deal = zoho.crm.getRecordById("Deals",dealId);
+	if(deal.get("Stage") == "Cerrada Ganada" || deal.get("Stage") == "Cerrada Perdida" || deal.get("Stage") == "Declinada")
+	{
+		info "Oportunidad ya cerrada: " + deal.get("Stage");
+		return;
+	}
+	bp = invokeurl
+	[
+		url :"https://www.zohoapis.com/crm/v8/Deals/" + dealId + "/actions/blueprint"
+		type :GET
+		connection:"zoho_crm"
+	];
+	transId = null;
+	for each  t in bp.get("blueprint").get("transitions")
+	{
+		if(t.get("name") == "Ganar sin ERP")
+		{
+			transId = t.get("id");
+		}
+	}
+	if(transId == null)
+	{
+		info "La transición 'Ganar sin ERP' no está disponible en la Oportunidad " + dealId;
+		return;
+	}
+	datos = Map();
+	datos.put("Notes",{{"Note_Title":"Ganada sin ERP","Note_Content":"Ganada automáticamente desde la cotización " + cot.get("Subject")}});
+	item = Map();
+	item.put("transition_id",transId);
+	item.put("data",datos);
+	body = Map();
+	body.put("blueprint",{item});
+	resp = invokeurl
+	[
+		url :"https://www.zohoapis.com/crm/v8/Deals/" + dealId + "/actions/blueprint"
+		type :PUT
+		parameters:body.toString()
+		connection:"zoho_crm"
+	];
+	info resp;
+}

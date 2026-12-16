@@ -63,3 +63,30 @@ patrón ya usado en "Ganada por B2b", 2026-07-30).
   sincronice): si se necesita, usar "Ganar Oportunidad" en la Oportunidad.
 - Si se quisiera reabrir/re-ganar cotizaciones cerradas, se puede incluir
   Cerrada Perdida en "Desde" — decidir.
+
+## Extensión 16-12: que también se gane la Oportunidad
+
+La Fase de la Oportunidad no se puede cambiar con una actualización de campo ni con
+`updateRecord` porque la Oportunidad está en Blueprint (`RECORD_IN_BLUEPRINT`). La
+única forma automática es **ejecutar una transición del Blueprint de Oportunidades**
+desde una función.
+
+Pasos (Sandbox primero):
+
+1. **Blueprint de Oportunidades** → nueva transición común **"Ganar sin ERP"**:
+   todos los estados menos Cerrada Ganada / Cerrada Perdida / Declinada → **Cerrada Ganada**.
+   ANTES: mismos administradores (incluir al usuario que autorizó la conexión
+   `zoho_crm`; la función actúa como ese usuario). DURANTE: nada obligatorio
+   (la función deja una nota). DESPUÉS: nada. Publicar.
+2. **Función** `ganarOportunidadDesdeCotizacion` (código en
+   `zoho/config/funciones/ganarOportunidadDesdeCotizacion.deluge`), argumento
+   `id` = Id de la Cotización. Usa la conexión `zoho_crm` (la misma de SB Validar cierre SSTT).
+3. **Plan de acción de Cotizaciones** → transición "Ganar sin ERP" → DESPUÉS →
+   **Acciones personalizadas** → elegir la función. Publicar.
+
+Prueba: ganar una cotización de prueba con el botón → la Oportunidad debe quedar
+Cerrada Ganada con la nota "Ganada sin ERP"; ninguna OV nueva. Si no cambia, ver
+el registro de ejecución de la función (mensajes `info`).
+
+Ojo: la Oportunidad queda ganada con el monto que tenga hoy; si la Oportunidad tiene
+varias cotizaciones, se gana con la primera que use el botón.

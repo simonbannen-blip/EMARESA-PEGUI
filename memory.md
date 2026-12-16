@@ -2930,3 +2930,9 @@ ver regla de sincronización en `CLAUDE.md`.
 - 16-12 (cont.): **Prueba OK en Sandbox** con COT-CONST-999999-0194: quedó Cerrada Ganada,
   **sin OV**. La Oportunidad (261216-OP-CONST-200-000198) sigue en Creada — esperado.
   Propuesta marcada como probada. Pendiente: replicar en Producción.
+- 16-12 (cont.): Simón preguntó si la Oportunidad también se puede ganar. Sí, pero solo
+  ejecutando una transición del Blueprint de Oportunidades por API (Fase bloqueada por
+  Blueprint). Propuesta: transición común admin "Ganar sin ERP" en Oportunidades + función
+  `ganarOportunidadDesdeCotizacion` (busca la transición por nombre y la ejecuta vía
+  /actions/blueprint con conexión zoho_crm) llamada en DESPUÉS de "Ganar sin ERP" de
+  Cotizaciones. Código en `zoho/config/funciones/`, pasos en la propuesta. Nada aplicado.
