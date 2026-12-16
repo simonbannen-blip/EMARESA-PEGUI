@@ -2915,3 +2915,7 @@ ver regla de sincronización en `CLAUDE.md`.
 - 16-12 (cont.): Capturas de "Ganar sin ERP" armada: DURANTE con Notas obligatoria y
   DESPUÉS vacío (OK). Falta: marcar **"Transición común"** (estaba desmarcada) e incluir
   todos los estados menos los cerrados; ANTES (propietarios admin) no se vio en captura.
+- 16-12 (cont.): Captura ANTES de "Ganar sin ERP": Transición común marcada, propietarios
+  David Carrasco Garrido y Simon Tirapegui (ambos perfil Administrator, verificado), sin
+  criterios → OK. Otros admins activos: Infraestructura Emaresa, M. del Carmen Cox, Estephania
+  Muena (no incluidos). Falta: confirmar "Incluir todos los estados" sin cerradas, publicar, probar.
