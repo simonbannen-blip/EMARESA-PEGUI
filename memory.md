@@ -2919,3 +2919,6 @@ ver regla de sincronización en `CLAUDE.md`.
   David Carrasco Garrido y Simon Tirapegui (ambos perfil Administrator, verificado), sin
   criterios → OK. Otros admins activos: Infraestructura Emaresa, M. del Carmen Cox, Estephania
   Muena (no incluidos). Falta: confirmar "Incluir todos los estados" sin cerradas, publicar, probar.
+- 16-12 (cont.): Estados de origen de "Ganar sin ERP": todos marcados menos Cerrada Perdida
+  (Cerrada Ganada no aparece por ser el destino) → OK. "Creada" no figura en la lista
+  (no sería estado del Plan de acción). Sugerido decidir si sacar "Recotizada". Falta publicar y probar.
