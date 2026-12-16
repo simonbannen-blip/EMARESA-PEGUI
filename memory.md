@@ -2901,3 +2901,14 @@ ver regla de sincronización en `CLAUDE.md`.
   objetivo (5 reglas, sin cadena) documentado en la guía. Pendiente:
   confirmar quitar la cadena y si el Gerente es Andrés solo o el rol
   (incluye Carlos Moraga).
+
+## 2026-12-16 — Botón "Ganar sin ERP" en Cotizaciones (propuesta)
+
+- Simón pidió un botón igual a "Volver a Creada" (transición común, solo admins)
+  pero que gane la Cotización de inmediato sin pasar al ERP. Propuesta: transición
+  común **"Ganar sin ERP"** en el Plan de acción de Cotizaciones, desde todas las
+  fases abiertas → Cerrada Ganada, propietarios = usuarios admin, nota obligatoria,
+  pestaña DESPUÉS **vacía** (sin "Crear Orden de Venta", que es la que manda al ERP;
+  mismo patrón que "Ganada por B2b"). Ojo: revisar reglas de flujo sobre Cerrada
+  Ganada. En `zoho/pipeline/propuesta-transicion-maestra-ganar-sin-erp.md`.
+  Nada tocado en el CRM.
