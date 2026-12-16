@@ -2922,3 +2922,8 @@ ver regla de sincronización en `CLAUDE.md`.
 - 16-12 (cont.): Estados de origen de "Ganar sin ERP": todos marcados menos Cerrada Perdida
   (Cerrada Ganada no aparece por ser el destino) → OK. "Creada" no figura en la lista
   (no sería estado del Plan de acción). Sugerido decidir si sacar "Recotizada". Falta publicar y probar.
+- 16-12 (cont.): Simón probó en Sandbox con COT-CONST-999999-0167 y reportó "crea OV". La OV
+  de la lista relacionada tiene hora de creación **25-11-2026 15:58** (no de hoy) → sería una
+  OV de pruebas anteriores, no creada por "Ganar sin ERP". (La cotización no existe en
+  Producción, es de Sandbox — no la puedo ver.) Pedido: revisar cronología de hoy o repetir
+  la prueba con una cotización sin OV previa.
