@@ -2936,3 +2936,7 @@ ver regla de sincronización en `CLAUDE.md`.
   `ganarOportunidadDesdeCotizacion` (busca la transición por nombre y la ejecuta vía
   /actions/blueprint con conexión zoho_crm) llamada en DESPUÉS de "Ganar sin ERP" de
   Cotizaciones. Código en `zoho/config/funciones/`, pasos en la propuesta. Nada aplicado.
+- 17-12: Simón decidió: no borrar las reglas antiguas sino dejarlas
+  inactivas (se neutralizan con condición imposible "% < 0", porque Zoho
+  no desactiva reglas sueltas de un proceso de aprobación); tramo >15% lo
+  aprueba el rol Gerente Rental y él saca a Carlos Moraga del rol.
