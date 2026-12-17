@@ -49,10 +49,19 @@ Descuento" por el campo % Descuento Cotización.
 | 2 | Centro | ≤ 10 | rol Jefe Ventas Zona Centro (Cualquier) | como hoy |
 | 3 | Sur | ≤ 10 | rol Jefe Ventas Zona Sur (Cualquier) | como hoy |
 | 4 | — | > 10 y ≤ 15 | usuario Mauricio Correa | como hoy |
-| 5 | — | > 15 | usuario Andrés Salah (pendiente: ¿o rol Gerente Rental?) | como hoy |
+| 5 | — | > 15 | rol **Gerente Rental** (Cualquier) — Simón saca a Carlos Moraga del rol, queda solo Andrés Salah | como hoy |
 
-Se eliminan las 3 reglas "superó = Sí" por zona (cadena jefe → gerente),
-porque cada tramo aprueba solo (pendiente confirmación de Simón).
+Decisiones de Simón (17-12-2026):
+- Cada tramo aprueba solo (se quita la cadena jefe → gerente).
+- Las 3 reglas antiguas "superó = Sí" (cadena) **no se borran**: se
+  **neutralizan** para poder volver atrás. Zoho no permite desactivar una
+  regla suelta dentro de un proceso de aprobación (solo el proceso
+  completo), así que a cada una se le agrega la condición
+  **% Descuento Cotización < 0** (nunca se cumple) y se mueven al final.
+  Para volver atrás: quitar esa condición y reordenar.
+- Las reglas de aviso (flujo de trabajo) sí se pueden desactivar con el
+  interruptor; las que se cambian conservan respaldo en capturas.
+- "Todos" en la regla Norte >15%: da igual (queda neutralizada).
 
 ---
 
