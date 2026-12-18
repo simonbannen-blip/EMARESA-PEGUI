@@ -2940,3 +2940,12 @@ ver regla de sincronización en `CLAUDE.md`.
   inactivas (se neutralizan con condición imposible "% < 0", porque Zoho
   no desactiva reglas sueltas de un proceso de aprobación); tramo >15% lo
   aprueba el rol Gerente Rental y él saca a Carlos Moraga del rol.
+
+## 2026-12-18 — Cotizador: pasar de USD a CLP borra los ítems
+
+- Simón reportó que al pasar una cotización de USD a CLP **en el Cotizador (Creator)**
+  se borran los ítems. Creator no está al alcance del MCP → causa probable: script
+  "Al ingresar datos" del campo Moneda que limpia el subformulario o lo rearma con la
+  lista de precios de la moneda nueva. Pedido el script; arreglo propuesto: convertir
+  las líneas con el dólar en vez de borrarlas. Caso en
+  `zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md`. Nada tocado.
