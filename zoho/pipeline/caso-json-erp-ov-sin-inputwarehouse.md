@@ -53,6 +53,31 @@ Candidato más fuerte: **Términos y Condiciones = "DISPONIBLE"** (dato de dispo
 de stock) o el **Tipo de Negocio Repuestos** (los repuestos salen de una bodega
 específica). Para confirmarlo falta ver qué valor trae `inputWarehouse` en el JSON de la 5493.
 
+## Valor de `inputWarehouse` en la 5493 (JSON pasado por Simón)
+
+`"inputWarehouse": "21-210"` (va al **final** del JSON → la función lo agrega solo bajo
+alguna condición).
+
+- **21** = Bodega **"(21) DIVISION CONSTRUCCION"** (módulo Bodegas, id 5404724000038557014).
+- **210** = Centro de costo de la UN Construcción (`Centro_de_Costo_UN`, mismo `costCenter` 210).
+
+La 5516 tiene la misma UN y el mismo centro de costo 210 → el dato podría armarse igual;
+lo que cambia es la **condición** para incluirlo.
+
+Términos y Condiciones se descarta casi seguro: es texto libre (hay OV con "DIPSONIBLE",
+"inmediata salvo previa venta", textos de dólar, etc.), no sirve como condición en código.
+
+**Hipótesis principal**: la función agrega `inputWarehouse` = "21-" + centro de costo solo
+cuando el **Tipo de Negocio es Construcción Repuestos** (repuestos salen de la bodega 21);
+para Equipos no lo manda (equipos quizá se asignan por serie en el ERP).
+
+Prueba propuesta (sin tocar nada): pedir el JSON de
+- **OV-COT-CONST-466-5515** (Repuestos, Términos vacío) → si trae `inputWarehouse`, se confirma Repuestos.
+- **OV-COT-CONST-289-5483** o **OV-COT-CONST-130-5490** (Equipos) → no debería traerlo.
+
+Si se confirma, para Equipos es **comportamiento de la función**, no error de datos del CRM:
+para que salga hay que pedir al proveedor/TI que cambie la condición en `envioOVERP`.
+
 ## Para cerrarlo
 
 - Un JSON de otra OV que **sí** traiga `inputWarehouse` (para ver qué valor lleva), o

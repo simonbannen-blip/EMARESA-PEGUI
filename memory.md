@@ -2964,3 +2964,8 @@ ver regla de sincronización en `CLAUDE.md`.
   clave: Términos y Condiciones = "DISPONIBLE" (5516 vacío), Tipo de Negocio Repuestos vs
   Equipos, envío por pagar/PAREDES vs pago Emaresa/Directo. Falta el valor de inputWarehouse
   en el JSON de la 5493 para confirmar. Caso actualizado. Nada tocado en el CRM.
+- 21-12 (cont.): JSON de la 5493 trae `inputWarehouse: "21-210"` = Bodega "(21) DIVISION
+  CONSTRUCCION" + centro de costo 210. La 5516 tiene la misma UN/centro de costo → cambia la
+  condición, no el dato. Términos y Condiciones descartado (texto libre). Hipótesis: solo se
+  agrega para Tipo de Negocio "Construcción Repuestos". Prueba: JSON de OV-COT-CONST-466-5515
+  (Repuestos) y de una de Equipos (289-5483 / 130-5490). Nada tocado en el CRM.
