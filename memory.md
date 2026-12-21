@@ -2949,3 +2949,13 @@ ver regla de sincronización en `CLAUDE.md`.
   lista de precios de la moneda nueva. Pedido el script; arreglo propuesto: convertir
   las líneas con el dólar en vez de borrarlas. Caso en
   `zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md`. Nada tocado.
+
+## 2026-12-21
+
+- Simón preguntó por qué el JSON al ERP de la OV-COT-CONST-376-5516 (id 5404724000649400235)
+  no trae `inputWarehouse`. En la OV están vacíos Sucursal, Depto/Oficina Bodega y Bodega de
+  la línea (`outputWarehouse` sale de Tipo de Cotización = "1° Selección"). Sucursal solo se
+  llena en OV de Inamar Izaje; Bodega de línea vacía en todas. Hipótesis: la función omite la
+  clave cuando el campo origen está vacío. Falta el código de `envioOVERP` o un JSON que sí
+  la traiga para confirmar. Caso en `zoho/pipeline/caso-json-erp-ov-sin-inputwarehouse.md`.
+  Nada tocado en el CRM.
