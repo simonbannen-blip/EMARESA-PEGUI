@@ -2959,3 +2959,8 @@ ver regla de sincronización en `CLAUDE.md`.
   clave cuando el campo origen está vacío. Falta el código de `envioOVERP` o un JSON que sí
   la traiga para confirmar. Caso en `zoho/pipeline/caso-json-erp-ov-sin-inputwarehouse.md`.
   Nada tocado en el CRM.
+- 21-12 (cont.): Simón pasó una OV que SÍ trajo `inputWarehouse`: OV-COT-CONST-465-5493
+  (id 5404724000648238977). También tiene vacíos Sucursal y Bodega → se descartan. Diferencias
+  clave: Términos y Condiciones = "DISPONIBLE" (5516 vacío), Tipo de Negocio Repuestos vs
+  Equipos, envío por pagar/PAREDES vs pago Emaresa/Directo. Falta el valor de inputWarehouse
+  en el JSON de la 5493 para confirmar. Caso actualizado. Nada tocado en el CRM.

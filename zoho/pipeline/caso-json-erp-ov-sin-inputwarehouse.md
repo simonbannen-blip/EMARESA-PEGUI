@@ -31,6 +31,28 @@ La función arma `inputWarehouse` desde algún campo que en esta OV llega vacío
 está vacío **omite la clave** (en vez de mandar `null`). El candidato más probable es
 `Sucursal`; si es así, a ninguna OV de Construcción le saldría.
 
+## Comparación con una OV que SÍ trajo `inputWarehouse` (21-12)
+
+OV-COT-CONST-465-5493 (id 5404724000648238977), Nautiparts, Walter Uribe, misma UN
+Construcción, mismo Tipo de Cotización "1° Selección". Ojo: **también tiene vacíos**
+Sucursal, Depto/Oficina Bodega y Bodega de línea → se descarta que salga de esos campos.
+
+Diferencias entre ambas (OV y su cotización):
+
+| Campo | 5493 (sí sale) | 5516 (no sale) |
+|---|---|---|
+| Términos y Condiciones (`Terms_and_Conditions`) | **"DISPONIBLE"** | vacío |
+| Descripción de la línea en la cotización | "7 STOCK" | vacío |
+| Tipo de Negocio / Línea | Construcción Repuestos | Construcción Equipos |
+| Método de Envío | Envío por pagar en recepción | Envío pago por Emaresa |
+| Transportista | PAREDES | DIRECTO EMARESA |
+| Despacho | Puerto Montt (Los Lagos) | Santiago (RM) |
+| Condición de pago | Efectivo o vale vista (contado) | Crédito simple 30 días |
+
+Candidato más fuerte: **Términos y Condiciones = "DISPONIBLE"** (dato de disponibilidad
+de stock) o el **Tipo de Negocio Repuestos** (los repuestos salen de una bodega
+específica). Para confirmarlo falta ver qué valor trae `inputWarehouse` en el JSON de la 5493.
+
 ## Para cerrarlo
 
 - Un JSON de otra OV que **sí** traiga `inputWarehouse` (para ver qué valor lleva), o
