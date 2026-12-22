@@ -1,0 +1,425 @@
+string standalone.envioOVERP(String id)
+{
+try
+{
+	ov = zoho.crm.v8.getRecordById("Sales_Orders",id);
+	info ov;
+	quote = zoho.crm.getRecordById("Quotes",ov.get("Quote_Name").get("id"));
+	if(quote.get("UN") != null)
+	{
+		if(quote.get("UN").get("name") == "Inamar Vapor" || quote.get("UN").get("name") == "Rental")
+		{
+			info "skiped " + quote.get("UN");
+			return "";
+		}
+	}
+	qnotes = zoho.crm.getRelatedRecords("Notes","Quotes",quote.get("id"));
+	comments = "";
+	ncount = 0;
+	for each  n in qnotes
+	{
+		ncount = ncount + 1;
+		comments = comments + n.get("Note_Content");
+		if(ncount < qnotes.size())
+		{
+			comments = comments + " || ";
+		}
+	}
+	//us = zoho.crm.getRecordById("users",ov.get("Created_By").get("id"));
+	us = zoho.crm.getRecordById("users",ov.get("Owner").get("id"));
+	user = us.get("users").get(0);
+	info "user";
+	info user;
+	plazoPago = null;
+	if(quote != null)
+	{
+		if(quote.get("Forma_de_Pago") != null)
+		{
+			plazoPago = zoho.crm.getRecordById("Formas_de_Pago",quote.get("Forma_de_Pago").get("id"));
+		}
+	}
+	info ov;
+	moneda = ov.get("Currency");
+	info ov.get("Exchange_Rate");
+	info ov.get("Grand_Total");
+	info ov.get("Grand_Total") / ov.get("Exchange_Rate");
+	// info user;
+	ovMap = Map();
+	ovMap.put("integrationIdCRM",id);
+	// ovMap.put("vtoDate",ov.get("Due_Date"));
+	ovMap.put("stateCode","Creada");
+	ovMap.put("application","CRM");
+	ovMap.put("emitionDate",ov.get("Created_Time"));
+	ovMap.put("effectiveDate",ov.get("Created_Time"));
+	ovMap.put("responsable",user.get("C_digo_de_Vendedor"));
+	ovMap.put("sellerCode",user.get("C_digo_de_Vendedor"));
+	ovMap.put("sellerName",user.get("last_name"));
+	ovMap.put("customerIdCRM",ov.get("Account_Name").get("id"));
+	ovMap.put("shippingMethod",ov.get("M_todo_de_Env_o"));
+	ovMap.put("purchaseOrder",ov.get("Purchase_Order"));
+	ovMap.put("hes",ov.get("HES"));
+	ovMap.put("comments",comments + " || " + ov.get("Informaci_n_adicional_del_Despacho") + " ||");
+	ovMap.put("outputWarehouse",ov.get("Tipo_de_Cotizaci_n"));
+	if(plazoPago != null)
+	{
+		ovMap.put("installmentsNumber",plazoPago.get("Cantidad_de_Cuotas"));
+	}
+	UN = zoho.crm.getRecordById("Unidades_de_Negocio",ov.get("UN").get("id"));
+	ovMap.put("company",{"name":UN.get("Sociedad"),"rut":UN.get("RUT"),"idCRM":UN.get("id")});
+	// inv
+	invoiceAddress = Map();
+	invoiceAddress.put("city",ov.get("Ciudad_de_Facturac"));
+	invoiceAddress.put("region",ov.get("Regi_n_de_Facturac"));
+	invoiceAddress.put("country",ov.get("Pa_s_de_Facturac"));
+	invoiceAddress.put("commune",ov.get("Comuna_de_Facturac"));
+	invoiceAddress.put("street",ov.get("Calle_de_Facturac"));
+	invoiceAddress.put("dpto_Office_Store",ov.get("Depto_Oficina_de_Facturac"));
+	invoiceAddress.put("postalCode",ov.get("C_digo_Postal_de_Facturac"));
+	ovMap.put("invoiceAddress",invoiceAddress);
+	// ship
+	shippingAddress = Map();
+	shippingAddress.put("city",ov.get("Ciudad_de_Despacho"));
+	shippingAddress.put("region",ov.get("Regi_n_de_Despacho"));
+	shippingAddress.put("country",ov.get("Pa_s_de_Despacho"));
+	shippingAddress.put("commune",ov.get("Comuna_de_Despacho"));
+	shippingAddress.put("street",ov.get("Calle_de_Despacho"));
+	shippingAddress.put("dpto_Office_Store",ov.get("Depto_Oficina_Bodega"));
+	shippingAddress.put("postalCode",ov.get("C_digo_Postal_de_Despacho"));
+	shippingAddress.put("observations",ov.get("Indicaciones_de_Entrega"));
+	ovMap.put("shippingAddress",shippingAddress);
+	if(ov.get("Sucursal_del_Cliente") != null)
+	{
+		// get sucursal
+		sucursal = zoho.crm.getRecordById("Sucursales_de_Clientes",ov.get("Sucursal_del_Cliente").get("id"));
+		ovMap.put("localSaleCode",sucursal.get("C_digo_de_Sucursal"));
+	}
+	ovMap.put("paymentCode",ov.get("Forma_de_Pago_JSON"));
+	ovMap.put("paymentMethod",ov.get("Condici_n_de_Pago"));
+	if(ov.get("Transportista") != null)
+	{
+		ovMap.put("carrier",ov.get("Transportista").get("name"));
+	}
+	// centro de costo
+	ccstr = ov.get("Centro_de_Costo_UN");
+	ccint = 0;
+	if(ccstr != null)
+	{
+		try
+		{
+			ccint = ccstr.toNumber();
+		}
+		catch (e)
+		{
+			info "error: centro de costo inválido";
+		}
+	}
+	ovMap.put("costCenter",ccint);
+	// Aprobado por Descuento Item
+	aDes = Map();
+	aDes.put("name","Aprobado por Descuento Item");
+	aDes.put("value",if(ov.get("Aprobado_por_Descuento_Item"),"true","false"));
+	aDes.put("isApproved",ov.get("Aprobado_por_Descuento_Item"));
+	aDes.put("createdApproved",ov.get("Fecha_hora_Aprob_Dto_item"));
+	if(ov.get("Aprobado_por_Descuento_Item") && ov.get("Aprobador_Descuento_Item") != null)
+	{
+		us = zoho.crm.getRecordById("users",ov.get("Aprobador_Descuento_Item").get("id"));
+		u = us.get("users").get("0");
+		aDes.put("userApproved",u.get("email"));
+	}
+	// Aprobado por Segunda Selección
+	aSeg = Map();
+	aSeg.put("name","Aprobado por Segunda Selección");
+	aSeg.put("value",if(ov.get("Aprobado_por_Segunda_Selecci_n"),"true","false"));
+	aSeg.put("isApproved",ov.get("Aprobado_por_Segunda_Selecci_n"));
+	aSeg.put("createdApproved",ov.get("Fh_hora_Aprob_2da_Selecci_n"));
+	if(ov.get("Aprobado_por_Segunda_Selecci_n") && ov.get("Aprobador_2da_Selecci_n") != null)
+	{
+		us = zoho.crm.getRecordById("users",ov.get("Aprobador_2da_Selecci_n").get("id"));
+		u = us.get("users").get("0");
+		aSeg.put("userApproved",u.get("email"));
+	}
+	// Aprobado por Descuento Monto Mínimo
+	aMin = Map();
+	aMin.put("name","Aprobado por Descuento Monto Mínimo");
+	aMin.put("value",if(ov.get("Aprobado_por_Descuento_Monto_M_nimo"),"true","false"));
+	aMin.put("isApproved",ov.get("Aprobado_por_Descuento_Monto_M_nimo"));
+	aMin.put("createdApproved",ov.get("Fecha_hora_Aprob_Minimo_Vta"));
+	if(ov.get("Aprobado_por_Descuento_Monto_M_nimo") && ov.get("Aprobador_Minimo_de_Venta") != null)
+	{
+		us = zoho.crm.getRecordById("users",ov.get("Aprobador_Minimo_de_Venta").get("id"));
+		u = us.get("users").get("0");
+		aMin.put("userApproved",u.get("email"));
+	}
+	// Aprobado por Cambio Forma de Pago
+	aCam = Map();
+	aCam.put("name","Aprobado por Cambio Forma de Pago");
+	aCam.put("value",if(ov.get("Aprobado_por_Cambio_Forma_de_Pago"),"true","false"));
+	aCam.put("isApproved",ov.get("Aprobado_por_Cambio_Forma_de_Pago"));
+	aCam.put("createdApproved",ov.get("Fh_hora_Aprob_Forma_de_Pago"));
+	if(ov.get("Aprobado_por_Cambio_Forma_de_Pago") && ov.get("Aprobador_Forma_de_Pago") != null)
+	{
+		us = zoho.crm.getRecordById("users",ov.get("Aprobador_Forma_de_Pago").get("id"));
+		u = us.get("users").get("0");
+		aCam.put("userApproved",u.get("email"));
+	}
+	// Aprobado Cartera Cliente
+	aCar = Map();
+	aCar.put("name","Aprobado Cartera Cliente");
+	aCar.put("value",if(ov.get("Aprobado_Cartera_Cliente"),"true","false"));
+	aCar.put("isApproved",ov.get("Aprobado_Cartera_Cliente"));
+	aCar.put("createdApproved",ov.get("Fecha_hora_de_3_Aprobaci_n"));
+	if(ov.get("Aprobado_Cartera_Cliente") && ov.get("Aprobador_Cartera_de_Cliente") != null)
+	{
+		us = zoho.crm.getRecordById("users",ov.get("Aprobador_Cartera_de_Cliente").get("id"));
+		u = us.get("users").get("0");
+		aCar.put("userApproved",u.get("email"));
+	}
+	// approve rules
+	ovMap.put("rules",{aDes,aSeg,aMin,aCam,aCar});
+	ovItems = List();
+	bodega = null;
+	/// products details
+	idx = 1;
+	//suma (subtotal - impuesto)
+	subtotal = 0;
+	//suma filas (impuesto)
+	tax = 0;
+	total = 0;
+	for each  pp in ov.get("Ordered_Items")
+	{
+		prod = zoho.crm.getRecordById("Products",pp.get("Product_Name").get("id"));
+		info "(UN:equals:" + ov.get("UN").get("id") + ")and(Producto:equals:" + prod.get("id") + ")";
+		stocks = zoho.crm.searchRecords("Stock","(UN:equals:" + ov.get("UN").get("id") + ")and(Producto:equals:" + prod.get("id") + ")");
+		// 2026-12-22: Respaldo. El índice de búsqueda de Zoho puede no tener el Stock asociado al
+		// Producto (caso OV-COT-CONST-376-5516, producto BOMAG: searchRecords = 0 aunque el Stock existe).
+		// Si la búsqueda no trae nada, se consulta con COQL, que lee directo de la base de datos.
+		if(stocks.size() == 0)
+		{
+			q = Map();
+			q.put("select_query","select id, Bodega from Stock where UN = " + ov.get("UN").get("id") + " and Producto = " + prod.get("id") + " limit 50");
+			r = invokeurl
+			[
+				url :"https://www.zohoapis.com/crm/v8/coql"
+				type :POST
+				parameters:q.toString()
+				connection:"zoho_crm"
+			];
+			if(r != null && r.get("data") != null)
+			{
+				stocks = r.get("data");
+				info "Stock obtenido por respaldo COQL: " + stocks.size();
+			}
+		}
+		// --- Código anterior (reemplazado 2026-12-03): tomaba el primer Stock sin mirar el Tipo de Cotización ---
+		//if(stocks.size() > 0)
+		//{
+		//	stock = stocks.get(0);
+		//	// validate if bodega is null
+		//	if(bodega == null && stock.get("Bodega") != null)
+		//	{
+		//		bodega = zoho.crm.getRecordById("Bodegas",stock.get("Bodega").get("id"));
+		//	}
+		//}
+		// 2026-12-03: elegir la bodega según Tipo de Cotización (antes tomaba el primer Stock que devolviera la búsqueda)
+		// 1° Selección -> bodega principal normal (Es_2_selecci_n = false); otro tipo -> bodega principal de 2ª selección
+		es2da = ov.get("Tipo_de_Cotizaci_n") != "1° Selección";
+		if(bodega == null && stocks.size() > 0)
+		{
+			for each  st in stocks
+			{
+				if(bodega == null && st.get("Bodega") != null)
+				{
+					b = zoho.crm.getRecordById("Bodegas",st.get("Bodega").get("id"));
+					if(b.get("Es_Bodega_Principal") == true && b.get("Es_2_selecci_n") == es2da)
+					{
+						bodega = b;
+					}
+				}
+			}
+		}
+		item = Map();
+		item.put("registerId",idx);
+		item.put("productId",prod.get("Product_Code"));
+		units = ifNull(pp.get("Unit"),0.0);
+		item.put("units",units.toNumber());
+		realUnits = ifNull(pp.get("Real_Unit"),0.0);
+		item.put("realUnits",realUnits.toNumber());
+		item.put("description",prod.get("Product_Name") + " - " + prod.get("Descritpion"));
+		item.put("requestAmount",pp.get("Unit").toNumber());
+		item.put("line",prod.get("Rubro"));
+		idx = idx + 1;
+		ptotal = pp.get("Net_Total");
+		pprice = pp.get("Total");
+		pdiscount = pp.get("Discount");
+		plistprice = if(pp.get("List_Price") != null,pp.get("List_Price"),null);
+		psubtotal = pp.get("Total_After_Discount");
+		ptax = pp.get("Tax");
+		// calculate exchange rate
+		if(moneda == "USD")
+		{
+			ptax = ptax / ov.get("Exchange_Rate");
+			// 			info "subtotal = " + psubtotal + " / " + ov.get("Exchange_Rate") + " = " + (psubtotal / ov.get("Exchange_Rate"));
+			info ptax;
+			psubtotal = psubtotal / ov.get("Exchange_Rate");
+			info psubtotal;
+			ptotal = ptotal / ov.get("Exchange_Rate");
+			info ptotal;
+			pprice = pprice / ov.get("Exchange_Rate");
+			pdiscount = pdiscount / ov.get("Exchange_Rate");
+			if(plistprice != null)
+			{
+				plistprice = plistprice / ov.get("Exchange_Rate");
+			}
+		}
+		// 		info pdiscount;
+		item.put("total",ptotal.round(0));
+		item.put("price",pprice.round(0));
+		item.put("discount",if(pp.get("Discount") > 0,(pdiscount / pprice * 100).round(0),0));
+		item.put("unitaryValue",if(plistprice != null,plistprice.toNumber(),null));
+		ovItems.add(item);
+		subtotal = subtotal + psubtotal.round(0);
+		total = total + ptotal.round(0);
+		tax = tax + ptax.round(0);
+		// 		info "tax";
+		// 		info tax;
+	}
+	// calculate with currency
+	ovMap.put("total",total.round(0));
+	ovMap.put("subTotal",subtotal.round(0));
+	ovMap.put("tax",tax.round(0));
+	ovMap.put("details",ovItems);
+	documents = List();
+	// 	if(ov.get("Quote_Name") != null)
+	// 	{
+	// 		// handling attachments
+	// 		ares = invokeurl
+	// 		[
+	// 			url :"https://www.zohoapis.com/crm/v8/Quotes/" + ov.get("Quote_Name").get("id") + "/Attachments?fields=id,File_Name"
+	// 			type :GET
+	// 			connection:"zoho_crm"
+	// 		];
+	// 		for each  att in ares.get("data")
+	// 		{
+	// 			f = invokeurl
+	// 			[
+	// 				url :"https://www.zohoapis.com/crm/v8/Quotes/" + ov.get("Quote_Name").get("id") + "/Attachments/" + att.get("id")
+	// 				type :GET
+	// 				connection:"zoho_crm"
+	// 			];
+	// 			fb64 = zoho.encryption.base64Encode(f);
+	// 			documents.add({"codeDocument":att.get("File_Name"),"documentBase64":fb64});
+	// 		}
+	// 	}
+	// 	ovMap.put("documents",documents);
+	if(bodega != null)
+	{
+		ovMap.put("inputWarehouse",bodega.get("C_digo_de_Bodega"));
+	}
+	info ovMap;
+	varkey = "emaresa";
+	// emaresa def
+	if(UN.get("Name") == "Emaresa")
+	{
+		varkey = "emaresa";
+	}
+	else if(UN.get("Name") == "Inamar Izaje")
+	{
+		varkey = "inamar_izaje";
+	}
+	else if(UN.get("Name") == "Maktotal")
+	{
+		varkey = "maktotal";
+	}
+	else if(UN.get("Name") == "Ferretek")
+	{
+		varkey = "ferretek";
+	}
+	else if(UN.get("Name") == "Industria y Ferretería")
+	{
+		varkey = "industria_ferreteria";
+	}
+	else if(UN.get("Name") == "Rental")
+	{
+		varkey = "rental";
+	}
+	else if(UN.get("Name") == "Construcción")
+	{
+		varkey = "construccion";
+	}
+	else if(UN.get("Name") == "Agroforestal y Jardines")
+	{
+		varkey = "agroforestal_jardines";
+	}
+	else if(UN.get("Name") == "Inamar Vapor")
+	{
+		varkey = "inamar_vapor";
+	}
+	// ///////////////////////////////////////////////////////////////////////////////////
+	// // info ovMap;
+	token = null;
+	varkey = "apikey_" + varkey;
+	//
+	apiKey = zoho.crm.getOrgVariable(varkey);
+	integracionUrl = zoho.crm.getOrgVariable("integracion_url");
+	// info "api key - " + apiKey + " " + varkey;
+	try
+	{
+		//info {"X-API-KEY":apiKey,"X-EMAIL-USER":zoho.loginuserid};
+		info {"X-API-KEY":apiKey,"X-EMAIL-USER":user.get("email")};
+		authResponse = invokeurl
+		[
+			url :integracionUrl + "/api/Auth/Authenticate"
+			type :GET
+			headers:{"X-API-KEY":apiKey,"X-EMAIL-USER":user.get("email")}
+		];
+		info authResponse;
+		if(authResponse.get("result") == null || authResponse.get("result") == false)
+		{
+			zoho.crm.updateRecord("Sales_Orders",id,{"Detalle_de_Log_ERP":authResponse.toString()});
+			throws "auth erp error";
+		}
+		token = authResponse.get("token");
+	}
+	catch (e)
+	{
+		info "auth failed";
+		zoho.crm.updateRecord("Sales_Orders",id,{"Detalle_de_Log_ERP":e});
+		throws "auth erp error";
+	}
+	try
+	{
+		response = invokeurl
+		[
+			url :integracionUrl + "/api/Order/Add"
+			type :POST
+			parameters:ovMap.toString()
+			headers:{"Authorization":"Bearer " + token,"Content-Type":"application/json"}
+		];
+		info "response";
+		info response;
+		if(response.get("result") == null || response.get("result") == false)
+		{
+			info "err response";
+			info zoho.crm.updateRecord("Sales_Orders",id,{"Detalle_de_Log_ERP":response.toString()});
+			throws "api request error";
+		}
+		// update
+		// 	info zoho.crm.updateRecord("Accounts", id, {"ID_Externo": ""});
+		info response;
+		zoho.crm.updateRecord("Sales_Orders",id,{"Detalle_de_Log_ERP":response.toString()});
+	}
+	catch (e)
+	{
+		info "add ov failed";
+		zoho.crm.updateRecord("Sales_Orders",id,{"Detalle_de_Log_ERP":e});
+		throws "api request error";
+	}
+}
+catch (e)
+{
+	zoho.crm.updateRecord("Sales_Orders",id,{"Detalle_de_Log_ERP":e});
+	throws "function error";
+	// 	return "error ac" + e;
+}
+return "";
+}

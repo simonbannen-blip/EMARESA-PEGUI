@@ -2986,3 +2986,7 @@ ver regla de sincronización en `CLAUDE.md`.
 - 22-12 (cont.): Pedido ERP 5194495 revisado por Simón: bod_emite 21, cod_c_costo 210 → bodega
   correcta, nada que corregir. El ERP habría puesto la 21 por defecto; el riesgo queda para
   2° Selección u otras bodegas. Arreglo en envioOVERP sigue recomendado, sin urgencia.
+- 22-12 (cont.): Simón pasó el código completo actual de envioOVERP. Armé la versión con el
+  respaldo COQL insertado justo después del searchRecords de Stock (nada borrado, nombres
+  ov/prod/stocks coinciden) en `zoho/config/envioOVERP-con-respaldo-coql.txt`. Lo aplica Simón.
+  Typo "Descritpion" (propuesta del 14-12) sigue sin aplicar; no lo toqué.
