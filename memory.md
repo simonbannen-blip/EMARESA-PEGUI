@@ -2949,3 +2949,12 @@ ver regla de sincronización en `CLAUDE.md`.
   lista de precios de la moneda nueva. Pedido el script; arreglo propuesto: convertir
   las líneas con el dólar en vez de borrarlas. Caso en
   `zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md`. Nada tocado.
+
+## 2026-12-22 — Jaime Zúñiga recibe avisos de aprobación de Zona Sur
+
+- Jaime (jefe Zona Norte) pidió dejar de recibir solicitudes del sur. Causa: la regla de
+  flujo "Notificar jefe zona Sur Rental" (Cotizaciones) manda el correo a Eduardo Roldán **y**
+  a Jaime. El proceso de aprobación está bien (solo Eduardo), por eso ahí no se veía nada.
+  Verificado en COT-REN-7846 y 7837. Pendiente: Simón quita a Jaime del "Para" (no hay
+  herramienta para editar reglas de flujo). Caso en
+  `zoho/config/caso-jaime-zuniga-recibe-avisos-zona-sur-rental.md`. Nada tocado en el CRM.
