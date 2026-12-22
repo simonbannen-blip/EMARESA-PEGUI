@@ -2958,3 +2958,6 @@ ver regla de sincronización en `CLAUDE.md`.
   Verificado en COT-REN-7846 y 7837. Pendiente: Simón quita a Jaime del "Para" (no hay
   herramienta para editar reglas de flujo). Caso en
   `zoho/config/caso-jaime-zuniga-recibe-avisos-zona-sur-rental.md`. Nada tocado en el CRM.
+- 22-12: Simón mandó captura de las propiedades del campo Moneda de Cotización (radio:
+  CLP por defecto, UF, USD, EUR). Ahí no hay scripts; le pedí abrir "View Field
+  References" o el flujo "User input of a field" de ese campo y pegar el código.
