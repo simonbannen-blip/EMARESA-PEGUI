@@ -2983,3 +2983,6 @@ ver regla de sincronización en `CLAUDE.md`.
   producto de la 5493, borrar la función de prueba y aplicar en envioOVERP.
 - 22-12 (cont.): Control OK: con el producto de la 5493 searchRecords encuentra 1 (bodega 21) y
   el respaldo no se ejecuta. Bloque validado; falta aplicarlo en envioOVERP y borrar la prueba.
+- 22-12 (cont.): Pedido ERP 5194495 revisado por Simón: bod_emite 21, cod_c_costo 210 → bodega
+  correcta, nada que corregir. El ERP habría puesto la 21 por defecto; el riesgo queda para
+  2° Selección u otras bodegas. Arreglo en envioOVERP sigue recomendado, sin urgencia.

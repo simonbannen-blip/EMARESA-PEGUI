@@ -116,6 +116,15 @@ Control con el producto de la 5493 (5404724000051098384): searchRecords 200 → 
 bodega 21, **sin ejecutar el respaldo** → los productos que hoy funcionan no cambian. ✔
 Pendiente: borrar la función de prueba y aplicar el bloque en `envioOVERP`.
 
+## Pedido ERP 5194495 revisado (22-12)
+
+En el ERP el pedido quedó con `bod_emite: "21"` y `cod_c_costo: "210"` → **bodega correcta**
+(21 División Construcción, CC 210). No hay que corregir nada en el ERP para esta OV.
+Lectura: aunque el JSON no trajo `inputWarehouse`, el ERP asignó la 21, probablemente
+por defecto según UN/centro de costo. El riesgo del bug queda en los casos donde la bodega
+correcta **no** es la por defecto (2° Selección / bodega de 2ª, otras bodegas o sucursales).
+El arreglo en `envioOVERP` sigue recomendado, pero ya no es urgente por este pedido.
+
 ## Para cerrarlo (histórico)
 
 - Un JSON de otra OV que **sí** traiga `inputWarehouse` (para ver qué valor lleva), o
