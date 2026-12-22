@@ -39,26 +39,49 @@ clon que queda en la misma moneda de la cotización original. Es intencional (la
 que lo armó prefirió que se volvieran a elegir los productos para tomar el precio
 en la moneda nueva), no es un error de Zoho.
 
-## Arreglo listo para probar
-Script de reemplazo: `zoho/config/creator/cotizador-moneda-on-user-input.deluge`.
-- Ya no borra: multiplica Precio Lista, Importe, Subtotal, (Subtotal con Desc.
-  Adicional), IVA, Total y en Rental Precio Base / Seguro diario / Total seguro por
-  `valor moneda vieja ÷ valor moneda nueva` (CLP = 1, valores de Monedas).
-- CLP sin decimales; USD/UF/EUR con 2.
-- Activa `calcular` → rehace totales generales y marca de precio mínimo.
-- Mismo texto de términos USD para Construcción.
+## Arreglo listo para probar (v2, 22-12 — recarga precio de lista)
+Simón eligió la versión que **mantiene los productos y recarga el precio de lista** en
+la moneda nueva (la v1 solo convertía al dólar del día: USD 10 con lista $10.000 y dólar
+$1.050 quedaba en $10.500, no en $10.000).
 
-Pasos: Creator → Edit this application → Workflow → Form Workflows →
-"Mostrar Valor Moneda != CLP" → reemplazar todo el script → guardar. Probar en
-Development/Sandbox antes de publicar.
+Script: `zoho/config/creator/cotizador-moneda-on-user-input.deluge` (reemplaza todo el
+flujo "Mostrar Valor Moneda != CLP").
 
-Pruebas: (1) cotización USD con 2-3 ítems → pasar a CLP → ítems siguen, precios ×
-dólar, sin decimales, totales cuadran; (2) volver a USD → vuelve al precio USD
-(±redondeo); (3) Rental con seguro; (4) Construcción y otra UN; (5) clon.
+Por cada línea (Agroforestal, Construcción, Industria y Ferretería, Inamar Izaje, EMATERRA):
+1. Precio en la moneda nueva con la misma regla que al elegir el producto:
+   precio propio si `Moneda Original` = moneda nueva (`Precio en Moneda Original`);
+   si es CLP → `Precio por unidad`; si no → pesos ÷ valor en Monedas.
+2. Aplica Dto Base y Dto Adicional del producto + `Desc. Adicional` de la línea
+   (descuento especial cliente/canal, ya guardado en %) → Precio Lista.
+3. Mantiene cantidad y `Descuento` (%) del vendedor → Importe, Subtotal, IVA, Total.
+4. **Precio escrito a mano**: si el Precio Lista actual no coincide con la lista en la
+   moneda anterior (solo comparable si venía en pesos o en el precio propio), se respeta y
+   se convierte al valor del día. Productos ficticios también se convierten.
+5. **Rental**: se convierte al valor del día (su lista es solo en pesos por sucursal, así que
+   da el mismo resultado si el dólar no cambió desde que se eligió el producto).
+- Técnica: como el resto de la app, rearma cada línea (`Generar_Cotizaciones.<Subform>()`),
+  copia todos los campos y reemplaza (clear + insert). No consulta el CRM.
+- Al final: activa `calcular` (totales y aprobaciones) y muestra un aviso con cuántos
+  ítems quedaron con precio de lista y cuántos convertidos.
+- CLP sin decimales; USD/UF/EUR 2 decimales.
 
-Ojo: si un producto tiene precio propio en USD (Moneda Original USD), al
-convertir a CLP se usa el dólar del día, no el precio de lista en CLP. Si se quiere
-el precio de lista exacto, hay que volver a elegir el producto.
+Pasos: Creator → Edit this application (Development) → Workflow → Form Workflows →
+"Mostrar Valor Moneda != CLP" → borrar el script y pegar el nuevo → Save.
+
+Pruebas en Development:
+1. Construcción en USD con un producto con precio propio USD y otro sin → pasar a CLP →
+   el primero queda en su lista en pesos exacta, el segundo también (pesos de lista).
+2. Volver a USD → el con precio propio vuelve a su USD exacto; el otro = pesos ÷ dólar.
+3. Línea con Desc. Adicional (descuento especial) y Descuento del vendedor → se mantienen los %.
+4. Línea con precio escrito a mano → se mantiene (convertido) y aparece en el aviso.
+5. Otra UN (Industria y Ferretería o Inamar Izaje) y un Rental.
+6. Revisar que se conserven bodega, descripción, fecha posible entrega, código cliente.
+7. Guardar y revisar que llegue bien al CRM (montos, moneda y tasa).
+
+Errores vistos en el código (no se tocan aquí): EMATERRA al elegir producto calcula
+`Importe = precio + cantidad` (debería ser ×); la revisión de precio mínimo compara el
+subtotal en USD con el mínimo en pesos; al pasar a USD el texto de términos de Construcción
+se agrega de nuevo cada vez.
 
 ## Arreglo propuesto original
 En vez de borrar las líneas, **convertirlas** con el dólar de la cotización:
