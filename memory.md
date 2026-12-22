@@ -2998,3 +2998,5 @@ ver regla de sincronización en `CLAUDE.md`.
   stirapegui@emaresa.cl; copia dcarrascog@emaresa.cl (David). Función lista para pegar.
 - 22-12 (cont.): Simón (stirapegui@emaresa.cl) pidió quedar en copia: alerta para TI
   (durrutia, rceballos), copia David (dcarrascog) y Simón.
+- 22-12 (cont.): Vista previa del correo de alerta (2 variantes) en `zoho/config/preview-alerta-ov-sin-bodega.html`.
+

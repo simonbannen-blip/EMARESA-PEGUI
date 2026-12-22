@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Vista previa: alerta OV sin bodega</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background:#f2f3f5; margin:0; padding:24px; color:#222; }
+  .nota { max-width:760px; margin:0 auto 16px; font-size:13px; color:#555; }
+  .mail { max-width:760px; margin:0 auto 28px; background:#fff; border:1px solid #d9dbe0; border-radius:8px; overflow:hidden; }
+  .head { padding:16px 20px; border-bottom:1px solid #e6e7ea; background:#fafbfc; font-size:14px; }
+  .head div { margin:3px 0; }
+  .head b { display:inline-block; width:70px; color:#666; font-weight:normal; }
+  .subject { font-size:18px; font-weight:bold; margin-bottom:8px !important; }
+  .body { padding:20px; font-size:14px; line-height:1.5; }
+  h2 { max-width:760px; margin:0 auto 8px; font-size:15px; color:#333; }
+</style>
+</head>
+<body>
+<p class="nota">Vista previa de cómo llegaría el correo. Usa como ejemplo la OV del caso (OV-COT-CONST-376-5516). El correo real se arma con los datos de cada OV.</p>
+
+<h2>Caso 1: el producto no tiene Stock que el CRM pueda encontrar</h2>
+<div class="mail">
+  <div class="head">
+    <div class="subject">[Alerta CRM-ERP] OV sin bodega: OV-COT-CONST-376-5516</div>
+    <div><b>De:</b> Administrador CRM Emaresa</div>
+    <div><b>Para:</b> durrutia@emaresa.cl; rceballos@emaresa.cl</div>
+    <div><b>CC:</b> dcarrascog@emaresa.cl; stirapegui@emaresa.cl</div>
+  </div>
+  <div class="body">
+    La OV <b>OV-COT-CONST-376-5516</b> se está enviando al ERP <b>sin bodega (inputWarehouse)</b>, por lo que el ERP la va a rechazar.<br><br>
+    <b>Causa detectada en el CRM:</b> No se encontró Stock en la UN para: 1900155153560 - BOMAG BPR35/60 DH PLACA COMPACT REVER. MOTOR HATZ.<br><br>
+    UN: Construcción<br>
+    Tipo de Cotización: 1° Selección<br>
+    Cliente: CONSTRUCTORA ALTIUS SPA<br>
+    Vendedor: Cristian Nuñez<br>
+    Link: https://crm.zoho.com/crm/org784807563/tab/SalesOrders/5404724000649400235
+  </div>
+</div>
+
+<h2>Caso 2: hay Stock, pero ninguna bodega principal calza con el Tipo de Cotización</h2>
+<div class="mail">
+  <div class="head">
+    <div class="subject">[Alerta CRM-ERP] OV sin bodega: OV-COT-CONST-376-5516</div>
+    <div><b>De:</b> Administrador CRM Emaresa</div>
+    <div><b>Para:</b> durrutia@emaresa.cl; rceballos@emaresa.cl</div>
+    <div><b>CC:</b> dcarrascog@emaresa.cl; stirapegui@emaresa.cl</div>
+  </div>
+  <div class="body">
+    La OV <b>OV-COT-CONST-376-5516</b> se está enviando al ERP <b>sin bodega (inputWarehouse)</b>, por lo que el ERP la va a rechazar.<br><br>
+    <b>Causa detectada en el CRM:</b> Hay Stock, pero ninguno está en una bodega principal que calce con el Tipo de Cotización (2° Selección). Revisar en Bodegas los indicadores Es Bodega Principal / Es 2ª selección.<br><br>
+    UN: Construcción<br>
+    Tipo de Cotización: 2° Selección<br>
+    Cliente: CONSTRUCTORA ALTIUS SPA<br>
+    Vendedor: Cristian Nuñez<br>
+    Link: https://crm.zoho.com/crm/org784807563/tab/SalesOrders/5404724000649400235
+  </div>
+</div>
+</body>
+</html>
