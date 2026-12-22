@@ -2990,3 +2990,7 @@ ver regla de sincronización en `CLAUDE.md`.
   respaldo COQL insertado justo después del searchRecords de Stock (nada borrado, nombres
   ov/prod/stocks coinciden) en `zoho/config/envioOVERP-con-respaldo-coql.txt`. Lo aplica Simón.
   Typo "Descritpion" (propuesta del 14-12) sigue sin aplicar; no lo toqué.
+- 22-12 (cont.): TI: sin inputWarehouse el ERP rechaza la OV; su alerta es genérica; piden que el
+  CRM avise con la causa, copiando a TI y Rolando. Agregué alerta por correo (sendmail) en
+  `zoho/config/envioOVERP-con-respaldo-coql.txt` cuando bodega queda vacía, con la causa
+  (sin Stock vs. sin bodega principal que calce). Faltan correos reales (placeholders).

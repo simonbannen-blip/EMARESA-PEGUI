@@ -125,6 +125,20 @@ por defecto según UN/centro de costo. El riesgo del bug queda en los casos dond
 correcta **no** es la por defecto (2° Selección / bodega de 2ª, otras bodegas o sucursales).
 El arreglo en `envioOVERP` sigue recomendado, pero ya no es urgente por este pedido.
 
+## Respuesta de TI y alerta (22-12)
+
+TI respondió: (1) si la OV llega **sin `inputWarehouse` el ERP la rechaza** y queda con error;
+(2) ya existe una alerta del lado de la integración, pero es genérica; (3) prefieren que el CRM
+avise con la causa específica, con copia a TI y a Rolando.
+
+Ojo: si sin bodega el ERP rechaza, el **reenvío de las 09:43 sí habría llevado bodega**
+(por eso entró con bod_emite 21). El documento del jefe suponía lo contrario.
+
+Agregado a `../config/envioOVERP-con-respaldo-coql.txt`: si la OV queda sin bodega, la función
+manda un correo antes de enviar al ERP, distinguiendo "no hay Stock" de "hay Stock pero ninguna
+bodega principal calza con el Tipo de Cotización". Faltan los correos reales (placeholders).
+Si el reenvío automático reintenta, llega una alerta por cada intento.
+
 ## Para cerrarlo (histórico)
 
 - Un JSON de otra OV que **sí** traiga `inputWarehouse` (para ver qué valor lleva), o

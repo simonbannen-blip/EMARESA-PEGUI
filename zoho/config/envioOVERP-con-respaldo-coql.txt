@@ -178,6 +178,8 @@ try
 	ovMap.put("rules",{aDes,aSeg,aMin,aCam,aCar});
 	ovItems = List();
 	bodega = null;
+	// 2026-12-22: productos para los que no se encontró ningún Stock (para la alerta de OV sin bodega)
+	prodSinStock = List();
 	/// products details
 	idx = 1;
 	//suma (subtotal - impuesto)
@@ -209,6 +211,10 @@ try
 				stocks = r.get("data");
 				info "Stock obtenido por respaldo COQL: " + stocks.size();
 			}
+		}
+		if(stocks.size() == 0)
+		{
+			prodSinStock.add(prod.get("Product_Code") + " - " + prod.get("Product_Name"));
 		}
 		// --- Código anterior (reemplazado 2026-12-03): tomaba el primer Stock sin mirar el Tipo de Cotización ---
 		//if(stocks.size() > 0)
@@ -314,6 +320,40 @@ try
 	if(bodega != null)
 	{
 		ovMap.put("inputWarehouse",bodega.get("C_digo_de_Bodega"));
+	}
+	else
+	{
+		// 2026-12-22: Alerta. Sin inputWarehouse el ERP rechaza la OV (confirmado por TI).
+		// Se avisa con la causa específica antes de enviar; el envío sigue igual que antes.
+		try 
+		{
+			if(prodSinStock.size() > 0)
+			{
+				causa = "No se encontró Stock en la UN para: " + prodSinStock.toString(", ") + ".";
+			}
+			else
+			{
+				causa = "Hay Stock, pero ninguno está en una bodega principal que calce con el Tipo de Cotización (" + ov.get("Tipo_de_Cotizaci_n") + "). Revisar en Bodegas los indicadores Es Bodega Principal / Es 2ª selección.";
+			}
+			cuerpo = "La OV <b>" + ov.get("Subject") + "</b> se está enviando al ERP <b>sin bodega (inputWarehouse)</b>, por lo que el ERP la va a rechazar.<br><br>";
+			cuerpo = cuerpo + "<b>Causa detectada en el CRM:</b> " + causa + "<br><br>";
+			cuerpo = cuerpo + "UN: " + ov.get("UN").get("name") + "<br>";
+			cuerpo = cuerpo + "Tipo de Cotización: " + ov.get("Tipo_de_Cotizaci_n") + "<br>";
+			cuerpo = cuerpo + "Cliente: " + ov.get("Account_Name").get("name") + "<br>";
+			cuerpo = cuerpo + "Vendedor: " + ov.get("Owner").get("name") + "<br>";
+			cuerpo = cuerpo + "Link: https://crm.zoho.com/crm/org784807563/tab/SalesOrders/" + id;
+			sendmail
+			[
+				from :zoho.adminuserid
+				to :"CORREO_SIMON@emaresa.cl","CORREO_TI@emaresa.cl","CORREO_ROLANDO@emaresa.cl"
+				subject :"[Alerta CRM-ERP] OV sin bodega: " + ov.get("Subject")
+				message :cuerpo
+			]
+		}
+		catch (eAlerta)
+		{
+			info "no se pudo enviar alerta de OV sin bodega: " + eAlerta;
+		}
 	}
 	info ovMap;
 	varkey = "emaresa";
