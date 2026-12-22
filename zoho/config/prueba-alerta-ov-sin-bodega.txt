@@ -1,0 +1,57 @@
+// PRUEBA: envía la alerta de "OV sin bodega" con los datos de una OV real.
+// NO envía nada al ERP ni modifica la OV. Solo lee la OV y manda el correo.
+// Uso: crear como función Independiente (standalone), sin argumentos, Guardar y Ejecutar.
+// Borrar después de probar.
+void standalone.pruebaAlertaOVSinBodega()
+{
+	id = "5404724000649400235";   // OV-COT-CONST-376-5516 (ejemplo)
+	soloAMi = true;                // true = llega solo a Simón. false = llega a TI y copias, como la real.
+	ov = zoho.crm.getRecordById("Sales_Orders",id);
+	causa = "No se encontró Stock en la UN para: 1900155153560 - BOMAG BPR35/60 DH PLACA COMPACT REVER. MOTOR HATZ.";
+	// --- Mismo armado de correo que en envioOVERP ---
+	linkOV = "https://crm.zoho.com/crm/org784807563/tab/SalesOrders/" + id;
+	fila = "<p style='margin:6px 0;'><b>";
+	cuerpo = "<div style='font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#222;max-width:640px;'>";
+	cuerpo = cuerpo + "<div style='font-size:18px;font-weight:bold;color:#1f4e9c;padding-bottom:10px;border-bottom:1px solid #ccc;'>Notificación de Integración - OV sin bodega</div>";
+	cuerpo = cuerpo + "<p>Estimados/as.</p>";
+	cuerpo = cuerpo + "<p>La siguiente Orden de Venta se está enviando al ERP <b>sin bodega (inputWarehouse)</b>, por lo que el ERP la va a rechazar. Esta alerta indica la causa detectada en el CRM.</p>";
+	cuerpo = cuerpo + "<div style='border-left:4px solid #1f4e9c;background:#f4f6fa;padding:12px 16px;margin:12px 0;'>";
+	cuerpo = cuerpo + fila + "Módulo:</b> Sales Orders</p>";
+	cuerpo = cuerpo + fila + "OV:</b> " + ov.get("Subject") + "</p>";
+	cuerpo = cuerpo + fila + "ID CRM:</b> " + id + "</p>";
+	cuerpo = cuerpo + fila + "Fecha y hora del intento:</b> " + zoho.currenttime.toString("dd-MM-yyyy HH:mm:ss") + "</p>";
+	cuerpo = cuerpo + fila + "Causa detectada:</b> " + causa + "</p>";
+	cuerpo = cuerpo + fila + "UN:</b> " + ov.get("UN").get("name") + "</p>";
+	cuerpo = cuerpo + fila + "Tipo de Cotización:</b> " + ov.get("Tipo_de_Cotizaci_n") + "</p>";
+	cuerpo = cuerpo + fila + "Cliente:</b> " + ov.get("Account_Name").get("name") + "</p>";
+	cuerpo = cuerpo + fila + "Vendedor:</b> " + ov.get("Owner").get("name") + "</p>";
+	cuerpo = cuerpo + fila + "Link:</b> <a href='" + linkOV + "'>Abrir OV en el CRM</a></p>";
+	cuerpo = cuerpo + "</div>";
+	cuerpo = cuerpo + "<p>Saludos cordiales,<br><b>CRM EMARESA</b></p>";
+	cuerpo = cuerpo + "<p style='font-size:12px;color:#777;border-top:1px solid #ccc;padding-top:8px;'>Este mensaje ha sido generado automáticamente por la función envioOVERP del CRM. Por favor, no responder a este correo.</p>";
+	cuerpo = cuerpo + "</div>";
+	// --- Fin del armado ---
+	asunto = "[PRUEBA] Integración CRM: OV sin bodega - " + ov.get("Subject");
+	if(soloAMi)
+	{
+		sendmail
+		[
+			from :zoho.adminuserid
+			to :"stirapegui@emaresa.cl"
+			subject :asunto
+			message :cuerpo
+		]
+	}
+	else
+	{
+		sendmail
+		[
+			from :zoho.adminuserid
+			to :"durrutia@emaresa.cl","rceballos@emaresa.cl"
+			cc :"dcarrascog@emaresa.cl","stirapegui@emaresa.cl"
+			subject :asunto
+			message :cuerpo
+		]
+	}
+	info "Correo de prueba enviado: " + asunto;
+}

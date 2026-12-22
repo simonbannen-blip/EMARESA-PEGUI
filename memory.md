@@ -3004,3 +3004,5 @@ ver regla de sincronización en `CLAUDE.md`.
   Alineé nuestro correo a ese formato (título, recuadro con Módulo/OV/ID CRM/Fecha/Causa/UN/etc., link
   clicable) y asunto "Integración CRM: OV sin bodega - <OV>". Vista previa actualizada.
 
+- 22-12 (cont.): Remitente de la alerta = Infraestructura Emaresa (zoho.adminuserid = primary_email de la org); Simón lo deja así. Preparé función de prueba `zoho/config/prueba-alerta-ov-sin-bodega.txt` que manda el mismo correo con datos de la OV 5516 sin tocar el ERP (por defecto solo a Simón, con [PRUEBA]).
+
