@@ -21,6 +21,13 @@ campo **Moneda de Cotización** → Flujos de trabajo / "Al ingresar datos"
 "Al ingresar datos del campo Moneda"). Copiar el script completo.
 Si además el campo **Tasa / Cotización de Moneda** tiene script, también.
 
+## Avance 22-12
+Simón mandó captura de las propiedades del campo: radio `Moneda_de_Cotizaci_n`
+con opciones CLP (por defecto), UF, USD, EUR. Las propiedades no muestran scripts.
+Siguiente paso: **"View Field References"** (lista dónde se usa el campo) o
+Flujos de trabajo → Flujos de formulario → Generar Cotizaciones → evento
+"Ingreso de datos de un campo" (User input of a field) → Moneda de Cotización.
+
 ## Arreglo propuesto (a confirmar con el código)
 En vez de borrar las líneas, **convertirlas** con el dólar de la cotización:
 - USD → CLP: precio × dólar, redondeado a 0 decimales.
