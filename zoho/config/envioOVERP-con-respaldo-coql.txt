@@ -359,7 +359,7 @@ try
 			cuerpo = cuerpo + "</div>";
 			sendmail
 			[
-				from :zoho.adminuserid
+				from :zoho.loginuserid
 				to :"durrutia@emaresa.cl","rceballos@emaresa.cl"
 				cc :"dcarrascog@emaresa.cl","stirapegui@emaresa.cl"
 				subject :"Integración CRM: OV sin bodega - " + ov.get("Subject")

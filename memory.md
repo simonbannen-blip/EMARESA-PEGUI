@@ -3008,3 +3008,5 @@ ver regla de sincronización en `CLAUDE.md`.
 
 - 22-12 (cont.): Prueba de alerta dio error de sintaxis (doble encabezado: el editor de Zoho ya trae la firma). Dejé el archivo solo con el cuerpo + return "".
 
+- 22-12 (cont.): Zoho no acepta zoho.adminuserid como 'from' en sendmail (solo zoho.loginuserid o correo verificado). Cambiado a zoho.loginuserid en la prueba y en envioOVERP. En la alerta real el remitente será el usuario que dispara la función (normalmente Infraestructura Emaresa).
+
