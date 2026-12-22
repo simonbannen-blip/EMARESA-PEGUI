@@ -2981,3 +2981,5 @@ ver regla de sincronización en `CLAUDE.md`.
   (`pruebaRespaldoStockCOQL`) en Producción: searchRecords 0, COQL 200 con el Stock del BOMAG
   en bodega 21 → bloque OK y la conexión zoho_crm ya tiene permiso COQL. Falta control con
   producto de la 5493, borrar la función de prueba y aplicar en envioOVERP.
+- 22-12 (cont.): Control OK: con el producto de la 5493 searchRecords encuentra 1 (bodega 21) y
+  el respaldo no se ejecuta. Bloque validado; falta aplicarlo en envioOVERP y borrar la prueba.

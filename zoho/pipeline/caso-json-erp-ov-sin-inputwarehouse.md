@@ -112,8 +112,9 @@ UN Construcción + producto BOMAG (5404724000051620264). Resultado en consola:
 - "Stock final: 1"
 
 → El bloque funciona y la conexión `zoho_crm` **ya tiene permiso COQL** (no hubo error de scope).
-Pendiente: control con el producto de la 5493 (5404724000051098384, debe encontrar 1 sin
-usar el respaldo), borrar la función de prueba y aplicar el bloque en `envioOVERP`.
+Control con el producto de la 5493 (5404724000051098384): searchRecords 200 → encontró 1,
+bodega 21, **sin ejecutar el respaldo** → los productos que hoy funcionan no cambian. ✔
+Pendiente: borrar la función de prueba y aplicar el bloque en `envioOVERP`.
 
 ## Para cerrarlo (histórico)
 
