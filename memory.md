@@ -2996,3 +2996,5 @@ ver regla de sincronización en `CLAUDE.md`.
   (sin Stock vs. sin bodega principal que calce). Faltan correos reales (placeholders).
 - 22-12 (cont.): Correos de la alerta: para durrutia@emaresa.cl, rceballos@emaresa.cl (TI) y
   stirapegui@emaresa.cl; copia dcarrascog@emaresa.cl (David). Función lista para pegar.
+- 22-12 (cont.): Simón (stirapegui@emaresa.cl) pidió quedar en copia: alerta para TI
+  (durrutia, rceballos), copia David (dcarrascog) y Simón.

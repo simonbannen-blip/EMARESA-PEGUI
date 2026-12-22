@@ -136,7 +136,7 @@ Ojo: si sin bodega el ERP rechaza, el **reenvío de las 09:43 sí habría llevad
 
 Agregado a `../config/envioOVERP-con-respaldo-coql.txt`: si la OV queda sin bodega, la función
 manda un correo antes de enviar al ERP, distinguiendo "no hay Stock" de "hay Stock pero ninguna
-bodega principal calza con el Tipo de Cotización". Destinatarios: para durrutia@ y rceballos@ (TI) y stirapegui@; copia dcarrascog@ (David).
+bodega principal calza con el Tipo de Cotización". Destinatarios: para durrutia@ y rceballos@ (TI); copia dcarrascog@ (David) y stirapegui@ (Simón).
 Si el reenvío automático reintenta, llega una alerta por cada intento.
 
 ## Para cerrarlo (histórico)
