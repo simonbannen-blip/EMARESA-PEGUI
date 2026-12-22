@@ -2968,3 +2968,12 @@ ver regla de sincronización en `CLAUDE.md`.
   convierte las líneas con valor moneda vieja ÷ nueva (CLP=1, 0 decimales en CLP) y
   activa `calcular`: `zoho/config/creator/cotizador-moneda-on-user-input.deluge`.
   Pendiente: Simón lo pega y prueba en Development.
+- 22-12 (cont.): Simón preguntó por qué limpiarían en vez de recalcular (lógica de precio
+  compleja y duplicada por UN, ~66 consultas de descuentos al CRM) y notó que convertir al
+  dólar del día no respeta la lista (USD 10 / $10.000). Eligió la versión **recomendada**:
+  mantener productos y recargar el precio de lista en la moneda nueva (precio propio de
+  Moneda Original si existe, si no pesos ÷ valor), reaplicando Dto Base/Adicional del
+  producto, Desc. Adicional y Descuento de la línea; precios escritos a mano, ficticios y
+  Rental se convierten al valor del día. Rearma las líneas (clear + insert, patrón de la app).
+  Script v2 en `zoho/config/creator/cotizador-moneda-on-user-input.deluge`; pruebas en el caso.
+  Para publicar a Producción hace falta permiso de Publish en Creator. Pendiente: prueba en Development.
