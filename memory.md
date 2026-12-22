@@ -2994,3 +2994,5 @@ ver regla de sincronización en `CLAUDE.md`.
   CRM avise con la causa, copiando a TI y Rolando. Agregué alerta por correo (sendmail) en
   `zoho/config/envioOVERP-con-respaldo-coql.txt` cuando bodega queda vacía, con la causa
   (sin Stock vs. sin bodega principal que calce). Faltan correos reales (placeholders).
+- 22-12 (cont.): Correos de la alerta: para durrutia@emaresa.cl, rceballos@emaresa.cl (TI) y
+  stirapegui@emaresa.cl; copia dcarrascog@emaresa.cl (David). Función lista para pegar.

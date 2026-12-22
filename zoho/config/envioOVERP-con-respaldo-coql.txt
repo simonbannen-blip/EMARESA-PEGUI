@@ -345,7 +345,8 @@ try
 			sendmail
 			[
 				from :zoho.adminuserid
-				to :"CORREO_SIMON@emaresa.cl","CORREO_TI@emaresa.cl","CORREO_ROLANDO@emaresa.cl"
+				to :"durrutia@emaresa.cl","rceballos@emaresa.cl","stirapegui@emaresa.cl"
+				cc :"dcarrascog@emaresa.cl"
 				subject :"[Alerta CRM-ERP] OV sin bodega: " + ov.get("Subject")
 				message :cuerpo
 			]
