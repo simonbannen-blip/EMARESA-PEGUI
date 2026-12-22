@@ -3010,3 +3010,5 @@ ver regla de sincronización en `CLAUDE.md`.
 
 - 22-12 (cont.): Zoho no acepta zoho.adminuserid como 'from' en sendmail (solo zoho.loginuserid o correo verificado). Cambiado a zoho.loginuserid en la prueba y en envioOVERP. En la alerta real el remitente será el usuario que dispara la función (normalmente Infraestructura Emaresa).
 
+- 22-12 (cont.): APLICADO. Simón pegó y guardó envioOVERP con respaldo COQL + alerta en Producción.
+  Pendiente: verificar próxima OV de Construcción con inputWarehouse; borrar función de prueba.

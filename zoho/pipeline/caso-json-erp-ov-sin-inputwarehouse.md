@@ -1,6 +1,6 @@
 # Caso: OV sin `inputWarehouse` en el JSON al ERP
 
-**Fecha**: 2026-12-21 · **Estado**: causa confirmada (22-12) — ver sección "Causa real" y
+**Fecha**: 2026-12-21 · **Estado**: APLICADO en Producción (22-12) — respaldo COQL + alerta por correo en `envioOVERP`. Causa confirmada (22-12) — ver sección "Causa real" y
 `../config/solucion-envioOVERP-respaldo-coql-stock.md`
 
 ## OV
@@ -138,6 +138,14 @@ Agregado a `../config/envioOVERP-con-respaldo-coql.txt`: si la OV queda sin bode
 manda un correo antes de enviar al ERP, distinguiendo "no hay Stock" de "hay Stock pero ninguna
 bodega principal calza con el Tipo de Cotización". Destinatarios: para durrutia@ y rceballos@ (TI); copia dcarrascog@ (David) y stirapegui@ (Simón).
 Si el reenvío automático reintenta, llega una alerta por cada intento.
+
+## Aplicado (22-12)
+
+Simón pegó y guardó en Producción `envioOVERP` = `../config/envioOVERP-con-respaldo-coql.txt`
+(respaldo COQL de Stock + alerta por correo, remitente zoho.loginuserid). Correo de prueba
+(`pruebaAlertaOVSinBodega`) llegó OK. Pendiente: confirmar con la próxima OV de Construcción
+que traiga `inputWarehouse`; borrar la función de prueba; medir otros Stock con el mismo
+problema de índice; aparte, typo "Descritpion" sigue sin corregir.
 
 ## Para cerrarlo (histórico)
 
