@@ -1,0 +1,116 @@
+// Cotizador (Creator) — Flujo "Mostrar Valor Moneda != CLP"
+// Formulario Generar_Cotizaciones → "Al ingresar datos" de Moneda_de_Cotizaci_n
+//
+// ANTES: al cambiar la moneda hacía `clear` de los 6 subformularios → se
+// borraban todos los ítems (salvo en un clon con la misma moneda del original).
+// AHORA: convierte los montos de cada línea con el valor de la moneda:
+//     monto_nuevo = monto_viejo × valor_moneda_vieja ÷ valor_moneda_nueva
+// (CLP vale 1). El valor en pesos se mantiene. CLP queda sin decimales,
+// el resto con 2. Al final activa `calcular` para rehacer los totales.
+//
+// La moneda vieja se saca de Cotizaci_n_de_Moneda, que en este momento
+// todavía tiene el valor anterior (null cuando era CLP).
+// Reemplaza TODO el script del flujo. Probar primero en Sandbox.
+// Caso: zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md
+
+// ---- valor de la moneda anterior y de la nueva ----
+tcVieja = ifnull(input.Cotizaci_n_de_Moneda,1);
+if(tcVieja <= 0)
+{
+	tcVieja = 1;
+}
+if(Moneda_de_Cotizaci_n != "CLP")
+{
+	show Cotizaci_n_de_Moneda;
+	valorMoneda = Monedas[Moneda == input.Moneda_de_Cotizaci_n];
+	tcNueva = ifnull(valorMoneda.Valor_CLP,0);
+	input.Cotizaci_n_de_Moneda = valorMoneda.Valor_CLP;
+}
+else
+{
+	hide Cotizaci_n_de_Moneda;
+	tcNueva = 1;
+	input.Cotizaci_n_de_Moneda = null;
+}
+if(tcNueva <= 0)
+{
+	alert "No hay valor cargado para la moneda " + input.Moneda_de_Cotizaci_n + " en Monedas. Los ítems no se convirtieron.";
+	return;
+}
+factor = tcVieja / tcNueva;
+dec = if(Moneda_de_Cotizaci_n == "CLP",0,2);
+// ---- convertir líneas (si el factor es 1 no hay nada que hacer) ----
+if(factor != 1)
+{
+	for each  r in input.Productos_Agroforestal_y_Jardines
+	{
+		r.Precio_Lista=(ifnull(r.Precio_Lista,0) * factor).round(dec);
+		r.Importe=(ifnull(r.Importe,0) * factor).round(dec);
+		r.Subtotal=(ifnull(r.Subtotal,0) * factor).round(dec);
+		r.IVA=(ifnull(r.IVA,0) * factor).round(dec);
+		r.Total=(ifnull(r.Total,0) * factor).round(dec);
+	}
+	for each  r in input.Productos_Construcci_n
+	{
+		r.Precio_Lista=(ifnull(r.Precio_Lista,0) * factor).round(dec);
+		r.Importe=(ifnull(r.Importe,0) * factor).round(dec);
+		r.Subtotal=(ifnull(r.Subtotal,0) * factor).round(dec);
+		r.Subtotal_con_Desc_Adicional=(ifnull(r.Subtotal_con_Desc_Adicional,0) * factor).round(dec);
+		r.IVA=(ifnull(r.IVA,0) * factor).round(dec);
+		r.Total=(ifnull(r.Total,0) * factor).round(dec);
+	}
+	for each  r in input.Productos_Industria_y_Ferreter_a
+	{
+		r.Precio_Lista=(ifnull(r.Precio_Lista,0) * factor).round(dec);
+		r.Importe=(ifnull(r.Importe,0) * factor).round(dec);
+		r.Subtotal=(ifnull(r.Subtotal,0) * factor).round(dec);
+		r.IVA=(ifnull(r.IVA,0) * factor).round(dec);
+		r.Total=(ifnull(r.Total,0) * factor).round(dec);
+	}
+	for each  r in input.Productos_Inamar_Izaje
+	{
+		r.Precio_Lista=(ifnull(r.Precio_Lista,0) * factor).round(dec);
+		r.Importe=(ifnull(r.Importe,0) * factor).round(dec);
+		r.Subtotal=(ifnull(r.Subtotal,0) * factor).round(dec);
+		r.IVA=(ifnull(r.IVA,0) * factor).round(dec);
+		r.Total=(ifnull(r.Total,0) * factor).round(dec);
+	}
+	for each  r in input.Productos_EMATERRA
+	{
+		r.Precio_Lista=(ifnull(r.Precio_Lista,0) * factor).round(dec);
+		r.Importe=(ifnull(r.Importe,0) * factor).round(dec);
+		r.Subtotal=(ifnull(r.Subtotal,0) * factor).round(dec);
+		r.IVA=(ifnull(r.IVA,0) * factor).round(dec);
+		r.Total=(ifnull(r.Total,0) * factor).round(dec);
+	}
+	for each  r in input.Productos_Rental
+	{
+		if(r.Precio_Base != null)
+		{
+			r.Precio_Base=(r.Precio_Base * factor).round(dec);
+		}
+		r.Precio_Lista=(ifnull(r.Precio_Lista,0) * factor).round(dec);
+		r.Importe=(ifnull(r.Importe,0) * factor).round(dec);
+		if(r.Precio_Diario_Seguro != null)
+		{
+			r.Precio_Diario_Seguro=(r.Precio_Diario_Seguro * factor).round(dec);
+		}
+		if(r.Valor_Total_Seguro != null)
+		{
+			r.Valor_Total_Seguro=(r.Valor_Total_Seguro * factor).round(dec);
+		}
+		r.Subtotal=(ifnull(r.Subtotal,0) * factor).round(dec);
+		r.IVA=(ifnull(r.IVA,0) * factor).round(dec);
+		r.Total=(ifnull(r.Total,0) * factor).round(dec);
+	}
+	// rehace totales generales y revisa aprobaciones (flujo "on user input of calcular")
+	input.calcular = true;
+}
+// ---- texto de términos USD (Construcción) — igual que antes ----
+if(Unidad_de_Negocio.Unidad_de_Negocio == "Construcción")
+{
+	if(Moneda_de_Cotizaci_n == "USD")
+	{
+		input.T_rminos_y_Condiciones = ifnull("Los valores expresados en USD serán convertidos a CLP utilizando el tipo de - cambio observado vigente a la fecha de emisión de la factura, conforme al valor de la moneda publicado por el Banco Central de Chile. " + input.T_rminos_y_Condiciones,"Los valores expresados en USD serán convertidos a CLP utilizando el tipo de - cambio observado vigente a la fecha de emisión de la factura, conforme al valor de la moneda publicado por el Banco Central de Chile.");
+	}
+}

@@ -2961,3 +2961,10 @@ ver regla de sincronización en `CLAUDE.md`.
 - 22-12: Simón mandó captura de las propiedades del campo Moneda de Cotización (radio:
   CLP por defecto, UF, USD, EUR). Ahí no hay scripts; le pedí abrir "View Field
   References" o el flujo "User input of a field" de ese campo y pegar el código.
+- 22-12 (cont.): Simón subió el export completo del Cotizador (.ds), guardado en
+  `zoho/reference/creator/cotizador-EMARESA-2026-12-22.ds`. **Causa confirmada**: flujo
+  "Mostrar Valor Moneda != CLP" (on user input de Moneda_de_Cotizaci_n) hace `clear` de
+  los 6 subformularios al cambiar la moneda (es intencional). Script de reemplazo que
+  convierte las líneas con valor moneda vieja ÷ nueva (CLP=1, 0 decimales en CLP) y
+  activa `calcular`: `zoho/config/creator/cotizador-moneda-on-user-input.deluge`.
+  Pendiente: Simón lo pega y prueba en Development.
