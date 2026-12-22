@@ -101,6 +101,20 @@ en el CRM el 22-12:
 Probar en Sandbox. **Acción inmediata**: revisar en el ERP qué bodega quedó en el pedido
 5194495. Pendiente: medir cuántos otros Stock tienen el mismo problema de índice.
 
+## Prueba del respaldo COQL en Producción (22-12, solo lectura)
+
+Simón creó la función standalone de prueba `pruebaRespaldoStockCOQL` (no envía al ERP) con
+UN Construcción + producto BOMAG (5404724000051620264). Resultado en consola:
+
+- `zoho.crm.searchRecords` → 204 → "Búsqueda actual encontró: 0"
+- invokeurl COQL (`www.zohoapis.com/crm/v8/coql`, conexión `zoho_crm`) → 200, devuelve el
+  Stock 5404724000053180563 con Bodega (21) DIVISION CONSTRUCCION (5404724000038557014)
+- "Stock final: 1"
+
+→ El bloque funciona y la conexión `zoho_crm` **ya tiene permiso COQL** (no hubo error de scope).
+Pendiente: control con el producto de la 5493 (5404724000051098384, debe encontrar 1 sin
+usar el respaldo), borrar la función de prueba y aplicar el bloque en `envioOVERP`.
+
 ## Para cerrarlo (histórico)
 
 - Un JSON de otra OV que **sí** traiga `inputWarehouse` (para ver qué valor lleva), o

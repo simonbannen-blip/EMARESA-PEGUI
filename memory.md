@@ -2977,3 +2977,7 @@ ver regla de sincronización en `CLAUDE.md`.
   Solución: respaldo COQL en envioOVERP (doc en
   `zoho/config/solucion-envioOVERP-respaldo-coql-stock.md`). Caso actualizado. Nada tocado
   en el CRM.
+- 22-12 (cont.): Simón probó el respaldo COQL con una función de prueba de solo lectura
+  (`pruebaRespaldoStockCOQL`) en Producción: searchRecords 0, COQL 200 con el Stock del BOMAG
+  en bodega 21 → bloque OK y la conexión zoho_crm ya tiene permiso COQL. Falta control con
+  producto de la 5493, borrar la función de prueba y aplicar en envioOVERP.
