@@ -1,7 +1,7 @@
 # Caso: OV sin `inputWarehouse` en el JSON al ERP
 
-**Fecha**: 2026-12-21 · **Estado**: sin confirmar (falta el código de `standalone.envioOVERP`
-o un JSON de ejemplo que sí traiga `inputWarehouse`)
+**Fecha**: 2026-12-21 · **Estado**: causa confirmada (22-12) — ver sección "Causa real" y
+`../config/solucion-envioOVERP-respaldo-coql-stock.md`
 
 ## OV
 
@@ -78,7 +78,30 @@ Prueba propuesta (sin tocar nada): pedir el JSON de
 Si se confirma, para Equipos es **comportamiento de la función**, no error de datos del CRM:
 para que salga hay que pedir al proveedor/TI que cambie la condición en `envioOVERP`.
 
-## Para cerrarlo
+## Causa real (22-12) — reemplaza la hipótesis "Repuestos"
+
+Análisis del Claude Code del jefe de Simón (con acceso al código de `envioOVERP`),
+guardado en `../config/solucion-envioOVERP-respaldo-coql-stock.md`. Verificado por mí
+en el CRM el 22-12:
+
+- La función elige la bodega buscando el Stock con `zoho.crm.searchRecords("Stock",
+  "(UN:equals:..)and(Producto:equals:..)")`, que usa el **índice de búsqueda** de Zoho.
+- Stock del BOMAG (registro **151003**, id 5404724000053180563, bodega (21) División
+  Construcción, UN Construcción): **existe** (COQL lo encuentra), pero searchRecords con
+  UN + Producto devuelve **0 registros** → el índice no lo tiene asociado al producto.
+- Control: la misma búsqueda para el producto de la 5493 (CHAPA DE CONTACTO) sí encuentra
+  su Stock (116808, bodega 21) → por eso esa OV sí llevó `21-210`.
+- Sin Stock, no se elige bodega y el JSON sale sin `inputWarehouse`. No tiene que ver con
+  Repuestos/Equipos ni con Términos y Condiciones (hipótesis descartadas).
+- Primer envío 08:53 → ERP respondió 500 "Object reference not set..."; el reenvío
+  automático de 09:43 entró (pedido 5194495), probablemente también sin bodega.
+
+**Solución propuesta**: en `envioOVERP`, si searchRecords no trae Stock, buscar con COQL
+(lee la base directo). Requiere permiso `ZohoCRM.coql.READ` en la conexión `zoho_crm`.
+Probar en Sandbox. **Acción inmediata**: revisar en el ERP qué bodega quedó en el pedido
+5194495. Pendiente: medir cuántos otros Stock tienen el mismo problema de índice.
+
+## Para cerrarlo (histórico)
 
 - Un JSON de otra OV que **sí** traiga `inputWarehouse` (para ver qué valor lleva), o
 - el fragmento de `standalone.envioOVERP` donde se arma `inputWarehouse`.

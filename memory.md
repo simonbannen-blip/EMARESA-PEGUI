@@ -2969,3 +2969,11 @@ ver regla de sincronización en `CLAUDE.md`.
   condición, no el dato. Términos y Condiciones descartado (texto libre). Hipótesis: solo se
   agrega para Tipo de Negocio "Construcción Repuestos". Prueba: JSON de OV-COT-CONST-466-5515
   (Repuestos) y de una de Equipos (289-5483 / 130-5490). Nada tocado en el CRM.
+- 22-12: Simón pasó el análisis del Claude Code de su jefe (acceso al código de
+  `envioOVERP`). Causa real del OV 5516 sin `inputWarehouse`: la función busca el Stock con
+  searchRecords (índice de Zoho) y el índice no asocia el Stock 151003 al producto BOMAG
+  → 0 resultados → no elige bodega. Verificado: COQL sí lo encuentra; searchRecords no; para
+  el producto de la 5493 searchRecords sí funciona. Hipótesis "Repuestos" descartada.
+  Solución: respaldo COQL en envioOVERP (doc en
+  `zoho/config/solucion-envioOVERP-respaldo-coql-stock.md`). Caso actualizado. Nada tocado
+  en el CRM.
