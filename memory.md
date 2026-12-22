@@ -3000,3 +3000,7 @@ ver regla de sincronización en `CLAUDE.md`.
   (durrutia, rceballos), copia David (dcarrascog) y Simón.
 - 22-12 (cont.): Vista previa del correo de alerta (2 variantes) en `zoho/config/preview-alerta-ov-sin-bodega.html`.
 
+- 22-12 (cont.): Simón mostró el formato de la alerta de TI ("Notificación de Integración", noreply@emaresa.cl).
+  Alineé nuestro correo a ese formato (título, recuadro con Módulo/OV/ID CRM/Fecha/Causa/UN/etc., link
+  clicable) y asunto "Integración CRM: OV sin bodega - <OV>". Vista previa actualizada.
+
