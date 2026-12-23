@@ -1,6 +1,6 @@
 # Caso 23-12-2026: oportunidades sin número y cotizaciones pegadas en "Pendiente de revisión"
 
-Estado: **servicio recuperado (12:38)**; faltan numerar 5 oportunidades. Las conexiones las reautorizó Simón;
+Estado: **parcialmente recuperado (12:39)**; la validación sigue fallando con Manuel Ortiz y faltan numerar 5 oportunidades. Las conexiones las reautorizó Simón;
 Claude no cambió nada en el CRM. Horas de Chile. El detalle de abajo es de las 11:30 y el seguimiento está al final.
 
 ## Qué pasa
@@ -68,3 +68,4 @@ quedar en silencio. Requiere probarse antes de publicar.
 - `zoho_crm` del CRM corre con vendedores (Cristian Nuñez, 12:27:31).
 - Pendiente: numerar las 5 oportunidades de 11:08 a 11:42.
 - Al cambiar la clave de infraestructura: reautorizar `zoho_crm` y `zcreator` (CRM) y `zoho_crm` (Creator).
+- **Sigue abierto:** con Manuel Ortiz la validación no corre (COT-CONST-466-5631, 12:38:32 y 12:38:40).

@@ -3025,3 +3025,8 @@ ver regla de sincronización en `CLAUDE.md`.
   `zoho_crm` del CRM confirmada para vendedores: "SB Verificar Empresa" corrió con Cristian Nuñez (12:27:31).
   Pendiente: numerar OP-REN 11:08 y OP-II 11:13, 11:17, 11:26, 11:42; Sandbox (`zoho_oauth_connection`)
   solo si falla. Lección: al cambiar la clave de infraestructura, reautorizar CRM **y** Creator.
+- 23-12 (cont.): **corrección a lo anterior**: crear cotizaciones ya funciona, pero la validación **sigue sin
+  correr con Manuel Ortiz**. COT-CONST-466-5631: Validar 12:38:32 y Revisar 12:38:40, sin "SB Validar Cotizacion"
+  ni "SB Validar cierre..." (ambas usan `zoho_crm`) hasta las 12:39:22. Con Simón, Uribe y Nuñez sí corrieron
+  funciones de `zoho_crm`. 5631 es de prueba y duplica a COT-CONST-466-5626 (Hacomaq, $59.590, ya ganada, misma
+  oportunidad 006541): no confirmarla. Pendiente: ver el error de las 12:38 en la lista de fallas.
