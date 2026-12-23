@@ -3046,3 +3046,8 @@ ver regla de sincronización en `CLAUDE.md`.
   Efecto de la prueba: la oportunidad 261223-OP-CONST-466-006541 (id 5404724000650210742), ya ganada con la 5626,
   pasó de Cerrada Ganada a Cotización Enviada (12:38:25). Propuesta, espera OK de Simón: perder la 5631 y después
   devolver la oportunidad a Cerrada Ganada, cierre 23-12-2026.
+- 23-12 (cont.): COT-CONST-465-5627 está Cerrada Ganada sin orden de venta: Walter Uribe la cerró con
+  **"Ganada por B2B"** (12:13:46, pedido B2B 986198), camino que por diseño no genera OV ni pasa por el ERP. No es
+  parte de la falla de conexiones: "SB Crear Orden de Venta" solo corre en "Confirmar la Cotización", y hoy después
+  de la caída se crearon OV-COT-CONST-130-5629 (14:15) y OV-20261211-COT-II10015-3335 (15:00).
+  Pendiente: Walter confirma si el pedido 986198 existe; si fue botón equivocado, definir cómo rehacerla.
