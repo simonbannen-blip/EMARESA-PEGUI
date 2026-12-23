@@ -3011,6 +3011,7 @@ ver regla de sincronización en `CLAUDE.md`.
   Pendiente: revisar esa opción y probar con un vendedor; numerar las 5 oportunidades (11:08-11:42).
 - 23-12 (cont.): **corrige la sospecha anterior**: `zoho_crm` tiene "Credentials of login user" en **No**
   (compartida, creada por Departamiento, conectada). Y sí corre para vendedores: con Walter Uribe,
-  "SB Validar cierre de cotizacion SSTT" (usa `zoho_crm`) corrió a las 12:13:48. Los intentos fallidos de
-  Manuel Ortiz son hasta 12:13:03; lo más probable es que la reconexión tardara en tomar efecto.
+  "SB Validar cierre de cotizacion SSTT" (usa `zoho_crm`) corrió a las 12:13:48. Con Manuel
+  Ortiz, en cambio, esa función tampoco figura a las 12:14:35: sigue fallando con su usuario, sin causa
+  conocida (posible demora/sesión antigua, sin verificar). Pendiente: que entre de nuevo y pruebe.
   COT-CONST-465-5627 cerrada ganada (B2B 986198). Pendiente: numerar las 5 oportunidades (11:08-11:42).
