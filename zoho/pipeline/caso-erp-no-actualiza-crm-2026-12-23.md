@@ -26,3 +26,9 @@ Solo lectura; no se cambió nada en el CRM.
 ## Nota COT-CONST-465-5627
 986198 calza con la numeración de pedidos del ERP (986180 a las 09:41 de hoy): probablemente es un pedido real.
 Aún no se puede confirmar en el CRM porque la actualización está detenida.
+
+## Actualización 15:25
+- La 5629 se reenvió dos veces con `reenvioOVERP` (15:22:27 y 15:22:46): mismo error 500. Van 3 intentos → al buscarla
+  en el ERP, revisar que no esté repetida.
+- El ERP sí responde: Rental envió bien 4 cotizaciones después de la caída (COT-REN-7891, 7888, 7897 y 7901, última 15:22).
+  Las órdenes de venta CRM → ERP desde las 11:01 son solo 2 (5629 y 3335), ambas con error.

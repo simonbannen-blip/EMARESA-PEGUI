@@ -3055,3 +3055,5 @@ ver regla de sincronización en `CLAUDE.md`.
   cambio de clave; TI/proveedor debe revisarlo. OV-COT-CONST-130-5629 y OV-20261211-COT-II10015-3335 con error 500 del ERP:
   buscar en el ERP antes de reenviar. El 986198 de la 5627 calza con numeración ERP. Detalle:
   `zoho/pipeline/caso-erp-no-actualiza-crm-2026-12-23.md`.
+- 23-12 (cont.): 5629 reenviada 2 veces (15:22) con el mismo error; revisar duplicados en el ERP. Rental sí llega al ERP
+  (4 OK después de la caída); órdenes de venta: 2 enviadas, 2 con error.
