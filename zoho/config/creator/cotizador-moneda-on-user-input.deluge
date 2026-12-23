@@ -63,7 +63,6 @@ if(limpiar)
 		filaCC = Generar_Cotizaciones.Productos_Construcci_n();
 		filaCC.Productos=linCC.Productos;
 		filaCC.Reemplazar=linCC.Reemplazar;
-		filaCC.C_digo_Cliente=linCC.C_digo_Cliente;
 		filaCC.Descripci_n=linCC.Descripci_n;
 		filaCC.Cantidad=linCC.Cantidad;
 		filaCC.Descuento=linCC.Descuento;
