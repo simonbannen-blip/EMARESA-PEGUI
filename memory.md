@@ -3039,3 +3039,10 @@ ver regla de sincronización en `CLAUDE.md`.
 - 23-12 (cont.): 12:44, Manuel Ortiz probó otra vez: mismo `UnAuthenticated Connection: zoho_crm`. Siguiente
   paso indicado: reautorizar `zoho_crm` del CRM con todos los vendedores en pausa, probar Simón, Walter y Manuel
   en ese orden; si sigue, caso a soporte de Zoho. Mientras, Simón aprieta "Revisar" por Manuel.
+- 23-12 (cont.): **`zoho_crm` ya corre con Manuel Ortiz**: "SB Validar cierre..." figura ejecutada a las 12:58:50
+  en COT-CONST-466-5631 (falta verlo en "SB Validar Cotizacion"). A Manuel solo le sale "Perder Cotización" en la
+  5631 tras "Volver a Creada" (12:57): quedó con Revisión Realizada = sí y el detalle de la validación anterior;
+  probable condición de la transición "Validar Cotización" (el MCP no lee el Blueprint, sin confirmar).
+  Efecto de la prueba: la oportunidad 261223-OP-CONST-466-006541 (id 5404724000650210742), ya ganada con la 5626,
+  pasó de Cerrada Ganada a Cotización Enviada (12:38:25). Propuesta, espera OK de Simón: perder la 5631 y después
+  devolver la oportunidad a Cerrada Ganada, cierre 23-12-2026.
