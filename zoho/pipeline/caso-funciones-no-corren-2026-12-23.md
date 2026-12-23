@@ -42,7 +42,8 @@ Captura de fallas enviada por Simón (23-12, hasta las 11:31):
   Si cayeron dos conexiones juntas, sospechar de la cuenta que las autorizó.
 - SB Validar cierre de c... también usa `zoho_crm`; SB Verificar Empresa: código no visto.
 - 11:42: otra OP-II sin número (5404724000650290001), van 5. COT-CONST-465-5627 sigue sin motivo tras 11:39.
-- No se sabe por qué perdió la autorización (posibles: cambio de clave, acceso revocado, usuario desactivado).
+- Causa muy probable: cambio de contraseña de la cuenta Infraestructura Emaresa. Zoho avisa que la clave
+  usada es "una contraseña anterior". Falta confirmar la hora del cambio y que esa cuenta autorizó las conexiones.
 
 ## Solución propuesta
 1. Reautorizar las conexiones `zcreator` y `zoho_crm` en Configuración > Conexiones, con la misma cuenta que la autorizó antes.
