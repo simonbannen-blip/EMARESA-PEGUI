@@ -55,3 +55,9 @@ Todo cambio en el CRM requiere el OK de Simón.
 ## Mejora opcional (no aplicada)
 Que SB Validar Cotizacion, si falla esa primera consulta, escriba un aviso en Detalle Revisión en vez de
 quedar en silencio. Requiere probarse antes de publicar.
+
+## Seguimiento 12:20
+- CRM: `zcreator` y `zoho_crm` reautorizadas. Las oportunidades nuevas se numeran y las 2 cotizaciones se validaron.
+- Cotizador (Creator): falla al abrir "Generar Cotizaciones" desde una oportunidad. Probable: la conexión
+  `zoho_crm` propia de Creator también perdió la autorización. Reautorizarla con la cuenta de infraestructura.
+- Pendiente: numerar las 5 oportunidades de 11:08 a 11:42 y confirmar la validación con Manuel Ortiz.

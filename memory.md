@@ -3015,3 +3015,8 @@ ver regla de sincronización en `CLAUDE.md`.
   Ortiz, en cambio, esa función tampoco figura a las 12:14:35: sigue fallando con su usuario, sin causa
   conocida (posible demora/sesión antigua, sin verificar). Pendiente: que entre de nuevo y pruebe.
   COT-CONST-465-5627 cerrada ganada (B2B 986198). Pendiente: numerar las 5 oportunidades (11:08-11:42).
+- 23-12 (cont.): 12:20, a Manuel Ortiz le falla el Cotizador (Creator) al abrir "Generar Cotizaciones" desde
+  una oportunidad: "Error occurred please contact application owner". Quedan vacíos Región, Oportunidades y
+  Cód Vendedor, justo lo que el Cotizador trae del CRM con **su propia** conexión `zoho_crm` (según el .ds
+  del 22-12). Causa probable: también quedó sin autorización; es distinta de la `zoho_crm` del CRM.
+  Pendiente: reautorizarla en Creator con infraestructura (`zoho_oauth_connection` es para Sandbox).
