@@ -61,6 +61,10 @@ todo el flujo "Mostrar Valor Moneda != CLP").
 - Ojo: mientras estén en 0 se marca "Aprobación monto mínimo" (subtotal 0 < mínimo); se
   corrige sola al recargar los precios. No hay bloqueo al guardar con precios en 0.
 
+Corrección 23-12: Creator marcó error al guardar (línea 65). Causa probable: el script
+reusaba las mismas variables (`f`, `r`) para filas de tablas distintas y Deluge no deja
+cambiar el tipo de una variable. Ahora cada tabla usa variables propias (filaAJ, linCC, nuevaRT…).
+
 Pruebas en Development: cotización USD con 2-3 ítems → pasar a CLP → ítems quedan con
 precios en 0 y datos intactos → recargar precio (escribir 0 o re-elegir producto) → totales
 correctos → guardar y revisar en el CRM. Probar una UN con Sobreprecio y otra sin.
