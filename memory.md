@@ -3083,3 +3083,14 @@ ver regla de sincronización en `CLAUDE.md`.
   vacío; se borró el 10-12 en un doble envío a Creator. Hay 157 sucursales igual. No es de la caída de hoy ni de Construcción (Muñoz
   cotizó 16:32). Corrige la sospecha de la conexión `zoho_crm`. Propuesta sin aplicar, espera OK:
   `zoho/config/propuesta-sucursales-clientes-sin-id-creator.md`.
+
+## 2026-12-23 — Cotizador moneda: versión corta (solo precios en cero)
+
+- Simón preguntó por qué la v2 tenía 614 líneas vs 68 del original y pidió que solo **borre
+  los precios y mantenga todo lo demás**. Script v3 (~245 líneas): rearma las líneas
+  copiando producto/cantidad/descripción/bodega/fechas/% descuentos y deja Precio Lista,
+  Importe, Subtotal, IVA y Total en 0 (en 0 para no romper `calcular`); aviso al vendedor.
+  Limitación vista en el .ds: Precio Lista solo es editable si la UN tiene Sobreprecio
+  (escribir 0 carga la lista); sin eso hay que re-elegir el producto (reinicia cantidad y
+  descuento). Mismo archivo `zoho/config/creator/cotizador-moneda-on-user-input.deluge`.
+  Pendiente: prueba en Development.

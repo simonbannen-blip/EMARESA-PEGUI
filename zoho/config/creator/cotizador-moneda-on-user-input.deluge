@@ -2,608 +2,240 @@
 // Formulario Generar_Cotizaciones → "Al ingresar datos" de Moneda_de_Cotizaci_n
 // REEMPLAZA TODO el script del flujo. Probar primero en Development.
 //
-// ANTES: al cambiar la moneda hacía `clear` de los 6 subformularios (se borraban
-// todos los ítems).
-// Técnica: igual que el resto de la app, arma cada línea de nuevo
-// (Generar_Cotizaciones.<Subform>()), copia producto/cantidad/descuentos/bodega/etc.,
-// pone los montos nuevos y reemplaza las líneas (clear + insert).
-// AHORA: mantiene los productos, cantidades y % de descuento, y vuelve a cargar
-// el PRECIO DE LISTA en la moneda nueva con la misma regla que al elegir el producto:
-//   - si el producto tiene precio propio en esa moneda (Moneda Original) → ese precio;
-//   - si la moneda nueva es CLP → Precio por unidad (lista en pesos);
-//   - si no → precio en pesos ÷ valor de la moneda (Monedas).
-//   Luego aplica Dto Base y Dto Adicional del producto, el Desc. Adicional de la
-//   línea (descuento especial cliente/canal, ya guardado en %) y el Descuento del
-//   vendedor (%). Recalcula importe, subtotal, IVA y total.
-// Se CONVIERTEN al valor del día (no hay lista que recargar):
-//   - productos ficticios,
-//   - líneas con precio escrito a mano (se detecta comparando con la lista),
-//   - Rental (su lista es en pesos por sucursal; convertir da el mismo resultado).
-// CLP queda sin decimales; USD/UF/EUR con 2. Al final activa `calcular`
-// (totales generales y aprobaciones).
+// ANTES: al cambiar la moneda borraba los productos completos (clear).
+// AHORA: mantiene producto, cantidad, descripción, bodega, fecha, % descuentos, etc.
+// y deja EN CERO solo los montos (Precio Lista, Importe, Subtotal, IVA, Total); en
+// Rental quedan vacíos Precio Base y seguro. En cero (no vacío) para que el cálculo de
+// totales no falle y para que, donde Precio Lista es editable, escribir 0 cargue la lista.
+// Igual que el resto de la app, rearma cada
+// línea (Generar_Cotizaciones.<Subform>()) y reemplaza la tabla (clear + insert).
+// Mismos casos que antes: no limpia si es un clon que queda en la moneda del original.
 // Caso: zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md
 
-// ---- moneda anterior (Cotizaci_n_de_Moneda aún tiene el valor anterior; null = CLP) ----
-if(ifnull(input.Cotizaci_n_de_Moneda,0) <= 0)
+limpiar = true;
+if(Clonar_Cot != "")
 {
-	monedaVieja = "CLP";
-	tcVieja = 1;
-}
-else
-{
-	tcVieja = input.Cotizaci_n_de_Moneda;
-	monedaVieja = "";
-	for each  mv in Monedas[Valor_CLP == tcVieja]
+	cotizacionOriginal = Generar_Cotizaciones[ID == Clonar_Cot.toNumber()];
+	if(Moneda_de_Cotizaci_n == cotizacionOriginal.Moneda_de_Cotizaci_n)
 	{
-		monedaVieja = mv.Moneda;
+		limpiar = false;
 	}
 }
-// ---- moneda nueva ----
-monedaNueva = input.Moneda_de_Cotizaci_n;
-if(monedaNueva != "CLP")
+hayLineas = false;
+if(limpiar)
+{
+	// Productos_Agroforestal_y_Jardines
+	filas = List();
+	for each  r in input.Productos_Agroforestal_y_Jardines
+	{
+		f = Generar_Cotizaciones.Productos_Agroforestal_y_Jardines();
+		f.Productos=r.Productos;
+		f.Reemplazar=r.Reemplazar;
+		f.Descripci_n=r.Descripci_n;
+		f.Cantidad=r.Cantidad;
+		f.Descuento=r.Descuento;
+		f.Desc_Adicional=r.Desc_Adicional;
+		f.Bodega=r.Bodega;
+		f.F_Posible_Entrega=r.F_Posible_Entrega;
+		f.Producto_Ficticio=r.Producto_Ficticio;
+		// montos en cero (quedan para volver a cargar)
+		f.Precio_Lista=0;
+		f.Importe=0;
+		f.Subtotal=0;
+		f.IVA=0;
+		f.Total=0;
+		filas.add(f);
+	}
+	if(filas.size() > 0)
+	{
+		hayLineas = true;
+		clear Productos_Agroforestal_y_Jardines;
+		for each  f in filas
+		{
+			input.Productos_Agroforestal_y_Jardines.insert(f);
+		}
+	}
+	// Productos_Construcci_n
+	filas = List();
+	for each  r in input.Productos_Construcci_n
+	{
+		f = Generar_Cotizaciones.Productos_Construcci_n();
+		f.Productos=r.Productos;
+		f.Reemplazar=r.Reemplazar;
+		f.C_digo_Cliente=r.C_digo_Cliente;
+		f.Descripci_n=r.Descripci_n;
+		f.Cantidad=r.Cantidad;
+		f.Descuento=r.Descuento;
+		f.Desc_Adicional=r.Desc_Adicional;
+		f.Bodega=r.Bodega;
+		f.F_Posible_Entrega=r.F_Posible_Entrega;
+		f.Producto_Ficticio=r.Producto_Ficticio;
+		// montos en cero (quedan para volver a cargar)
+		f.Precio_Lista=0;
+		f.Importe=0;
+		f.Subtotal=0;
+		f.IVA=0;
+		f.Total=0;
+		filas.add(f);
+	}
+	if(filas.size() > 0)
+	{
+		hayLineas = true;
+		clear Productos_Construcci_n;
+		for each  f in filas
+		{
+			input.Productos_Construcci_n.insert(f);
+		}
+	}
+	// Productos_Industria_y_Ferreter_a
+	filas = List();
+	for each  r in input.Productos_Industria_y_Ferreter_a
+	{
+		f = Generar_Cotizaciones.Productos_Industria_y_Ferreter_a();
+		f.Productos=r.Productos;
+		f.Reemplazar=r.Reemplazar;
+		f.Descripci_n=r.Descripci_n;
+		f.Cantidad=r.Cantidad;
+		f.Descuento=r.Descuento;
+		f.Desc_Adicional=r.Desc_Adicional;
+		f.Bodega=r.Bodega;
+		f.F_Posible_Entrega=r.F_Posible_Entrega;
+		f.Producto_Ficticio=r.Producto_Ficticio;
+		// montos en cero (quedan para volver a cargar)
+		f.Precio_Lista=0;
+		f.Importe=0;
+		f.Subtotal=0;
+		f.IVA=0;
+		f.Total=0;
+		filas.add(f);
+	}
+	if(filas.size() > 0)
+	{
+		hayLineas = true;
+		clear Productos_Industria_y_Ferreter_a;
+		for each  f in filas
+		{
+			input.Productos_Industria_y_Ferreter_a.insert(f);
+		}
+	}
+	// Productos_Rental
+	filas = List();
+	for each  r in input.Productos_Rental
+	{
+		f = Generar_Cotizaciones.Productos_Rental();
+		f.Subarriendo=r.Subarriendo;
+		f.Productos=r.Productos;
+		f.Reemplazar=r.Reemplazar;
+		f.Descripci_n=r.Descripci_n;
+		f.Cantidad=r.Cantidad;
+		f.Cant_D_as=r.Cant_D_as;
+		f.Cantidad_de_HH=r.Cantidad_de_HH;
+		f.Descuento=r.Descuento;
+		f.Desc_Adicional=r.Desc_Adicional;
+		f.Motivo_secundario=r.Motivo_secundario;
+		f.Bodega=r.Bodega;
+		f.Motivo_primario=r.Motivo_primario;
+		f.F_Posible_Entrega=r.F_Posible_Entrega;
+		f.Producto_Ficticio=r.Producto_Ficticio;
+		// montos en cero (quedan para volver a cargar)
+		f.Precio_Lista=0;
+		f.Importe=0;
+		f.Subtotal=0;
+		f.IVA=0;
+		f.Total=0;
+		filas.add(f);
+	}
+	if(filas.size() > 0)
+	{
+		hayLineas = true;
+		clear Productos_Rental;
+		for each  f in filas
+		{
+			input.Productos_Rental.insert(f);
+		}
+	}
+	// Productos_Inamar_Izaje
+	filas = List();
+	for each  r in input.Productos_Inamar_Izaje
+	{
+		f = Generar_Cotizaciones.Productos_Inamar_Izaje();
+		f.Productos=r.Productos;
+		f.Reemplazar=r.Reemplazar;
+		f.Descripci_n=r.Descripci_n;
+		f.Cantidad=r.Cantidad;
+		f.Descuento=r.Descuento;
+		f.Desc_Adicional=r.Desc_Adicional;
+		f.Bodega=r.Bodega;
+		f.Plazo=r.Plazo;
+		f.Unidad=r.Unidad;
+		f.Producto_Ficticio=r.Producto_Ficticio;
+		// montos en cero (quedan para volver a cargar)
+		f.Precio_Lista=0;
+		f.Importe=0;
+		f.Subtotal=0;
+		f.IVA=0;
+		f.Total=0;
+		filas.add(f);
+	}
+	if(filas.size() > 0)
+	{
+		hayLineas = true;
+		clear Productos_Inamar_Izaje;
+		for each  f in filas
+		{
+			input.Productos_Inamar_Izaje.insert(f);
+		}
+	}
+	// Productos_EMATERRA
+	filas = List();
+	for each  r in input.Productos_EMATERRA
+	{
+		f = Generar_Cotizaciones.Productos_EMATERRA();
+		f.Productos=r.Productos;
+		f.Reemplazar=r.Reemplazar;
+		f.Descripci_n=r.Descripci_n;
+		f.Cantidad=r.Cantidad;
+		f.Descuento=r.Descuento;
+		f.Bodega=r.Bodega;
+		f.F_Posible_Entrega=r.F_Posible_Entrega;
+		f.Producto_Ficticio=r.Producto_Ficticio;
+		// montos en cero (quedan para volver a cargar)
+		f.Precio_Lista=0;
+		f.Importe=0;
+		f.Subtotal=0;
+		f.IVA=0;
+		f.Total=0;
+		filas.add(f);
+	}
+	if(filas.size() > 0)
+	{
+		hayLineas = true;
+		clear Productos_EMATERRA;
+		for each  f in filas
+		{
+			input.Productos_EMATERRA.insert(f);
+		}
+	}
+}
+// valor de moneda (igual que antes)
+if(Moneda_de_Cotizaci_n != "CLP")
 {
 	show Cotizaci_n_de_Moneda;
-	valorMoneda = Monedas[Moneda == monedaNueva];
-	tcNueva = ifnull(valorMoneda.Valor_CLP,0);
+	valorMoneda = Monedas[Moneda == input.Moneda_de_Cotizaci_n];
 	input.Cotizaci_n_de_Moneda = valorMoneda.Valor_CLP;
 }
 else
 {
 	hide Cotizaci_n_de_Moneda;
-	tcNueva = 1;
 	input.Cotizaci_n_de_Moneda = null;
 }
-if(tcNueva <= 0)
+if(hayLineas)
 {
-	alert "No hay valor cargado para la moneda " + monedaNueva + " en Monedas. Revisar antes de seguir cotizando.";
-	return;
-}
-factor = tcVieja / tcNueva;
-dec = if(monedaNueva == "CLP",0,2);
-tolVieja = if(monedaVieja == "CLP",1,0.015);
-nLista = 0;
-nConvertidas = 0;
-// ---------- Productos_Agroforestal_y_Jardines ----------
-filas = List();
-for each  r in input.Productos_Agroforestal_y_Jardines
-{
-	f = Generar_Cotizaciones.Productos_Agroforestal_y_Jardines();
-	f.Productos=r.Productos;
-	f.Reemplazar=r.Reemplazar;
-	f.Descripci_n=r.Descripci_n;
-	f.Cantidad=r.Cantidad;
-	f.Descuento=r.Descuento;
-	f.Desc_Adicional=r.Desc_Adicional;
-	f.Bodega=r.Bodega;
-	f.F_Posible_Entrega=r.F_Posible_Entrega;
-	f.Producto_Ficticio=r.Producto_Ficticio;
-	if(r.Productos != null)
-	{
-		plViejo = ifnull(r.Precio_Lista,0);
-		subViejo = ifnull(r.Subtotal,0);
-		descAd = ifnull(r.Desc_Adicional,0);
-		plNuevo = null;
-		if(r.Producto_Ficticio != true && r.Productos.Producto_Ficticio != true)
-		{
-			dtoBase = ifnull(r.Productos.Porcentaje_Dto_Base,0);
-			dtoProd = ifnull(r.Productos.Porcentaje_Dto_Adicional,0);
-			// ¿el precio actual es el de lista o fue escrito a mano?
-			esManual = false;
-			if(monedaVieja != "")
-			{
-				pv = ifnull(r.Productos.Precio_por_unidad,0);
-				propioViejo = false;
-				if(monedaVieja == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					propioViejo = true;
-					pv = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaVieja != "CLP")
-				{
-					pv = pv / tcVieja;
-				}
-				pv = pv * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				// solo se compara cuando el precio venía en pesos o en el precio propio de la moneda
-				if(monedaVieja == "CLP" || propioViejo)
-				{
-					if(abs(plViejo - pv) > tolVieja)
-					{
-						esManual = true;
-					}
-				}
-			}
-			if(esManual == false)
-			{
-				pn = ifnull(r.Productos.Precio_por_unidad,0);
-				if(monedaNueva == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					pn = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaNueva != "CLP")
-				{
-					pn = pn / tcNueva;
-				}
-				plNuevo = pn * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				nLista = nLista + 1;
-			}
-		}
-		if(plNuevo == null)
-		{
-			// producto ficticio o precio escrito a mano: se convierte al valor del día
-			plNuevo = plViejo * factor;
-			nConvertidas = nConvertidas + 1;
-		}
-		importe = plNuevo * ifnull(r.Cantidad,1);
-		subtotal = importe - importe * ifnull(r.Descuento,0) / 100;
-		iva = 0;
-		if(input.Calcular_IVA_19 == true)
-		{
-			iva = subtotal * ifnull(input.IVA_Interno,0) / 100;
-		}
-		f.Precio_Lista=plNuevo.round(dec);
-		f.Importe=importe.round(dec);
-		f.Subtotal=subtotal.round(dec);
-		f.IVA=iva.round(dec);
-		f.Total=(subtotal + iva).round(dec);
-	}
-	filas.add(f);
-}
-if(filas.size() > 0)
-{
-	clear Productos_Agroforestal_y_Jardines;
-	for each  f in filas
-	{
-		input.Productos_Agroforestal_y_Jardines.insert(f);
-	}
-}
-// ---------- Productos_Construcci_n ----------
-filas = List();
-for each  r in input.Productos_Construcci_n
-{
-	f = Generar_Cotizaciones.Productos_Construcci_n();
-	f.Productos=r.Productos;
-	f.Reemplazar=r.Reemplazar;
-	f.C_digo_Cliente=r.C_digo_Cliente;
-	f.Descripci_n=r.Descripci_n;
-	f.Cantidad=r.Cantidad;
-	f.Descuento=r.Descuento;
-	f.Desc_Adicional=r.Desc_Adicional;
-	f.Subtotal_con_Desc_Adicional=r.Subtotal_con_Desc_Adicional;
-	f.Bodega=r.Bodega;
-	f.F_Posible_Entrega=r.F_Posible_Entrega;
-	f.Producto_Ficticio=r.Producto_Ficticio;
-	if(r.Productos != null)
-	{
-		plViejo = ifnull(r.Precio_Lista,0);
-		subViejo = ifnull(r.Subtotal,0);
-		descAd = ifnull(r.Desc_Adicional,0);
-		plNuevo = null;
-		if(r.Producto_Ficticio != true && r.Productos.Producto_Ficticio != true)
-		{
-			dtoBase = ifnull(r.Productos.Porcentaje_Dto_Base,0);
-			dtoProd = ifnull(r.Productos.Porcentaje_Dto_Adicional,0);
-			// ¿el precio actual es el de lista o fue escrito a mano?
-			esManual = false;
-			if(monedaVieja != "")
-			{
-				pv = ifnull(r.Productos.Precio_por_unidad,0);
-				propioViejo = false;
-				if(monedaVieja == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					propioViejo = true;
-					pv = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaVieja != "CLP")
-				{
-					pv = pv / tcVieja;
-				}
-				pv = pv * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				// solo se compara cuando el precio venía en pesos o en el precio propio de la moneda
-				if(monedaVieja == "CLP" || propioViejo)
-				{
-					if(abs(plViejo - pv) > tolVieja)
-					{
-						esManual = true;
-					}
-				}
-			}
-			if(esManual == false)
-			{
-				pn = ifnull(r.Productos.Precio_por_unidad,0);
-				if(monedaNueva == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					pn = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaNueva != "CLP")
-				{
-					pn = pn / tcNueva;
-				}
-				plNuevo = pn * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				nLista = nLista + 1;
-			}
-		}
-		if(plNuevo == null)
-		{
-			// producto ficticio o precio escrito a mano: se convierte al valor del día
-			plNuevo = plViejo * factor;
-			nConvertidas = nConvertidas + 1;
-		}
-		importe = plNuevo * ifnull(r.Cantidad,1);
-		subtotal = importe - importe * ifnull(r.Descuento,0) / 100;
-		iva = 0;
-		if(input.Calcular_IVA_19 == true)
-		{
-			iva = subtotal * ifnull(input.IVA_Interno,0) / 100;
-		}
-		f.Precio_Lista=plNuevo.round(dec);
-		f.Importe=importe.round(dec);
-		f.Subtotal=subtotal.round(dec);
-		f.IVA=iva.round(dec);
-		f.Total=(subtotal + iva).round(dec);
-		if(ifnull(r.Subtotal_con_Desc_Adicional,0) > 0)
-		{
-			if(subViejo > 0)
-			{
-				f.Subtotal_con_Desc_Adicional=(r.Subtotal_con_Desc_Adicional * subtotal / subViejo).round(dec);
-			}
-			else
-			{
-				f.Subtotal_con_Desc_Adicional=(r.Subtotal_con_Desc_Adicional * factor).round(dec);
-			}
-		}
-	}
-	filas.add(f);
-}
-if(filas.size() > 0)
-{
-	clear Productos_Construcci_n;
-	for each  f in filas
-	{
-		input.Productos_Construcci_n.insert(f);
-	}
-}
-// ---------- Productos_Industria_y_Ferreter_a ----------
-filas = List();
-for each  r in input.Productos_Industria_y_Ferreter_a
-{
-	f = Generar_Cotizaciones.Productos_Industria_y_Ferreter_a();
-	f.Productos=r.Productos;
-	f.Reemplazar=r.Reemplazar;
-	f.Descripci_n=r.Descripci_n;
-	f.Cantidad=r.Cantidad;
-	f.Descuento=r.Descuento;
-	f.Desc_Adicional=r.Desc_Adicional;
-	f.Bodega=r.Bodega;
-	f.F_Posible_Entrega=r.F_Posible_Entrega;
-	f.Producto_Ficticio=r.Producto_Ficticio;
-	if(r.Productos != null)
-	{
-		plViejo = ifnull(r.Precio_Lista,0);
-		subViejo = ifnull(r.Subtotal,0);
-		descAd = ifnull(r.Desc_Adicional,0);
-		plNuevo = null;
-		if(r.Producto_Ficticio != true && r.Productos.Producto_Ficticio != true)
-		{
-			dtoBase = ifnull(r.Productos.Porcentaje_Dto_Base,0);
-			dtoProd = ifnull(r.Productos.Porcentaje_Dto_Adicional,0);
-			// ¿el precio actual es el de lista o fue escrito a mano?
-			esManual = false;
-			if(monedaVieja != "")
-			{
-				pv = ifnull(r.Productos.Precio_por_unidad,0);
-				propioViejo = false;
-				if(monedaVieja == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					propioViejo = true;
-					pv = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaVieja != "CLP")
-				{
-					pv = pv / tcVieja;
-				}
-				pv = pv * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				// solo se compara cuando el precio venía en pesos o en el precio propio de la moneda
-				if(monedaVieja == "CLP" || propioViejo)
-				{
-					if(abs(plViejo - pv) > tolVieja)
-					{
-						esManual = true;
-					}
-				}
-			}
-			if(esManual == false)
-			{
-				pn = ifnull(r.Productos.Precio_por_unidad,0);
-				if(monedaNueva == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					pn = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaNueva != "CLP")
-				{
-					pn = pn / tcNueva;
-				}
-				plNuevo = pn * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				nLista = nLista + 1;
-			}
-		}
-		if(plNuevo == null)
-		{
-			// producto ficticio o precio escrito a mano: se convierte al valor del día
-			plNuevo = plViejo * factor;
-			nConvertidas = nConvertidas + 1;
-		}
-		importe = plNuevo * ifnull(r.Cantidad,1);
-		subtotal = importe - importe * ifnull(r.Descuento,0) / 100;
-		iva = 0;
-		if(input.Calcular_IVA_19 == true)
-		{
-			iva = subtotal * ifnull(input.IVA_Interno,0) / 100;
-		}
-		f.Precio_Lista=plNuevo.round(dec);
-		f.Importe=importe.round(dec);
-		f.Subtotal=subtotal.round(dec);
-		f.IVA=iva.round(dec);
-		f.Total=(subtotal + iva).round(dec);
-	}
-	filas.add(f);
-}
-if(filas.size() > 0)
-{
-	clear Productos_Industria_y_Ferreter_a;
-	for each  f in filas
-	{
-		input.Productos_Industria_y_Ferreter_a.insert(f);
-	}
-}
-// ---------- Productos_Inamar_Izaje ----------
-filas = List();
-for each  r in input.Productos_Inamar_Izaje
-{
-	f = Generar_Cotizaciones.Productos_Inamar_Izaje();
-	f.Productos=r.Productos;
-	f.Reemplazar=r.Reemplazar;
-	f.Descripci_n=r.Descripci_n;
-	f.Cantidad=r.Cantidad;
-	f.Descuento=r.Descuento;
-	f.Desc_Adicional=r.Desc_Adicional;
-	f.Bodega=r.Bodega;
-	f.Plazo=r.Plazo;
-	f.Unidad=r.Unidad;
-	f.Producto_Ficticio=r.Producto_Ficticio;
-	if(r.Productos != null)
-	{
-		plViejo = ifnull(r.Precio_Lista,0);
-		subViejo = ifnull(r.Subtotal,0);
-		descAd = ifnull(r.Desc_Adicional,0);
-		plNuevo = null;
-		if(r.Producto_Ficticio != true && r.Productos.Producto_Ficticio != true)
-		{
-			dtoBase = ifnull(r.Productos.Porcentaje_Dto_Base,0);
-			dtoProd = ifnull(r.Productos.Porcentaje_Dto_Adicional,0);
-			// ¿el precio actual es el de lista o fue escrito a mano?
-			esManual = false;
-			if(monedaVieja != "")
-			{
-				pv = ifnull(r.Productos.Precio_por_unidad,0);
-				propioViejo = false;
-				if(monedaVieja == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					propioViejo = true;
-					pv = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaVieja != "CLP")
-				{
-					pv = pv / tcVieja;
-				}
-				pv = pv * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				// solo se compara cuando el precio venía en pesos o en el precio propio de la moneda
-				if(monedaVieja == "CLP" || propioViejo)
-				{
-					if(abs(plViejo - pv) > tolVieja)
-					{
-						esManual = true;
-					}
-				}
-			}
-			if(esManual == false)
-			{
-				pn = ifnull(r.Productos.Precio_por_unidad,0);
-				if(monedaNueva == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					pn = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaNueva != "CLP")
-				{
-					pn = pn / tcNueva;
-				}
-				plNuevo = pn * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				nLista = nLista + 1;
-			}
-		}
-		if(plNuevo == null)
-		{
-			// producto ficticio o precio escrito a mano: se convierte al valor del día
-			plNuevo = plViejo * factor;
-			nConvertidas = nConvertidas + 1;
-		}
-		importe = plNuevo * ifnull(r.Cantidad,1);
-		subtotal = importe - importe * ifnull(r.Descuento,0) / 100;
-		iva = 0;
-		if(input.Calcular_IVA_19 == true)
-		{
-			iva = subtotal * ifnull(input.IVA_Interno,0) / 100;
-		}
-		f.Precio_Lista=plNuevo.round(dec);
-		f.Importe=importe.round(dec);
-		f.Subtotal=subtotal.round(dec);
-		f.IVA=iva.round(dec);
-		f.Total=(subtotal + iva).round(dec);
-	}
-	filas.add(f);
-}
-if(filas.size() > 0)
-{
-	clear Productos_Inamar_Izaje;
-	for each  f in filas
-	{
-		input.Productos_Inamar_Izaje.insert(f);
-	}
-}
-// ---------- Productos_EMATERRA ----------
-filas = List();
-for each  r in input.Productos_EMATERRA
-{
-	f = Generar_Cotizaciones.Productos_EMATERRA();
-	f.Productos=r.Productos;
-	f.Reemplazar=r.Reemplazar;
-	f.Descripci_n=r.Descripci_n;
-	f.Cantidad=r.Cantidad;
-	f.Descuento=r.Descuento;
-	f.Bodega=r.Bodega;
-	f.F_Posible_Entrega=r.F_Posible_Entrega;
-	f.Producto_Ficticio=r.Producto_Ficticio;
-	if(r.Productos != null)
-	{
-		plViejo = ifnull(r.Precio_Lista,0);
-		subViejo = ifnull(r.Subtotal,0);
-		descAd = 0;
-		plNuevo = null;
-		if(r.Producto_Ficticio != true && r.Productos.Producto_Ficticio != true)
-		{
-			dtoBase = ifnull(r.Productos.Porcentaje_Dto_Base,0);
-			dtoProd = ifnull(r.Productos.Porcentaje_Dto_Adicional,0);
-			// ¿el precio actual es el de lista o fue escrito a mano?
-			esManual = false;
-			if(monedaVieja != "")
-			{
-				pv = ifnull(r.Productos.Precio_por_unidad,0);
-				propioViejo = false;
-				if(monedaVieja == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					propioViejo = true;
-					pv = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaVieja != "CLP")
-				{
-					pv = pv / tcVieja;
-				}
-				pv = pv * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				// solo se compara cuando el precio venía en pesos o en el precio propio de la moneda
-				if(monedaVieja == "CLP" || propioViejo)
-				{
-					if(abs(plViejo - pv) > tolVieja)
-					{
-						esManual = true;
-					}
-				}
-			}
-			if(esManual == false)
-			{
-				pn = ifnull(r.Productos.Precio_por_unidad,0);
-				if(monedaNueva == r.Productos.Moneda_Original && r.Productos.Precio_en_Moneda_Original != null)
-				{
-					pn = r.Productos.Precio_en_Moneda_Original;
-				}
-				else if(monedaNueva != "CLP")
-				{
-					pn = pn / tcNueva;
-				}
-				plNuevo = pn * (1 - dtoBase / 100) * (1 - dtoProd / 100) * (1 - descAd / 100);
-				nLista = nLista + 1;
-			}
-		}
-		if(plNuevo == null)
-		{
-			// producto ficticio o precio escrito a mano: se convierte al valor del día
-			plNuevo = plViejo * factor;
-			nConvertidas = nConvertidas + 1;
-		}
-		importe = plNuevo * ifnull(r.Cantidad,1);
-		subtotal = importe - importe * ifnull(r.Descuento,0) / 100;
-		iva = 0;
-		if(input.Calcular_IVA_19 == true)
-		{
-			iva = subtotal * ifnull(input.IVA_Interno,0) / 100;
-		}
-		f.Precio_Lista=plNuevo.round(dec);
-		f.Importe=importe.round(dec);
-		f.Subtotal=subtotal.round(dec);
-		f.IVA=iva.round(dec);
-		f.Total=(subtotal + iva).round(dec);
-	}
-	filas.add(f);
-}
-if(filas.size() > 0)
-{
-	clear Productos_EMATERRA;
-	for each  f in filas
-	{
-		input.Productos_EMATERRA.insert(f);
-	}
-}
-// ---------- Productos_Rental ----------
-filas = List();
-for each  r in input.Productos_Rental
-{
-	f = Generar_Cotizaciones.Productos_Rental();
-	f.Subarriendo=r.Subarriendo;
-	f.Productos=r.Productos;
-	f.Reemplazar=r.Reemplazar;
-	f.Descripci_n=r.Descripci_n;
-	f.Cantidad=r.Cantidad;
-	f.Cant_D_as=r.Cant_D_as;
-	f.Cantidad_de_HH=r.Cantidad_de_HH;
-	f.Descuento=r.Descuento;
-	f.Desc_Adicional=r.Desc_Adicional;
-	f.Motivo_secundario=r.Motivo_secundario;
-	f.Bodega=r.Bodega;
-	f.Motivo_primario=r.Motivo_primario;
-	f.F_Posible_Entrega=r.F_Posible_Entrega;
-	f.Producto_Ficticio=r.Producto_Ficticio;
-	if(r.Productos != null)
-	{
-		// Rental: lista en pesos por sucursal → se convierte al valor del día
-		if(r.Precio_Base != null)
-		{
-			f.Precio_Base=(r.Precio_Base * factor).round(dec);
-		}
-		if(r.Precio_Diario_Seguro != null)
-		{
-			f.Precio_Diario_Seguro=(r.Precio_Diario_Seguro * factor).round(dec);
-		}
-		if(r.Valor_Total_Seguro != null)
-		{
-			f.Valor_Total_Seguro=(r.Valor_Total_Seguro * factor).round(dec);
-		}
-		f.Precio_Lista=(ifnull(r.Precio_Lista,0) * factor).round(dec);
-		f.Importe=(ifnull(r.Importe,0) * factor).round(dec);
-		f.Subtotal=(ifnull(r.Subtotal,0) * factor).round(dec);
-		f.IVA=(ifnull(r.IVA,0) * factor).round(dec);
-		f.Total=(ifnull(r.Total,0) * factor).round(dec);
-		nConvertidas = nConvertidas + 1;
-	}
-	filas.add(f);
-}
-if(filas.size() > 0)
-{
-	clear Productos_Rental;
-	for each  f in filas
-	{
-		input.Productos_Rental.insert(f);
-	}
-}
-if(nLista + nConvertidas > 0)
-{
-	// rehace totales generales y revisa aprobaciones (flujo "on user input of calcular")
+	// totales generales en cero hasta que se vuelvan a cargar los precios
 	input.calcular = true;
-	msg = "Precios actualizados a " + monedaNueva + ": " + nLista + " ítem(s) con precio de lista.";
-	if(nConvertidas > 0)
-	{
-		msg = msg + " " + nConvertidas + " ítem(s) convertidos al valor del día (precio escrito a mano, producto ficticio o Rental): revisarlos.";
-	}
-	alert msg;
+	alert "Se cambió la moneda a " + input.Moneda_de_Cotizaci_n + ". Los productos se mantienen, pero los precios quedaron en cero: vuelve a cargar el precio de cada ítem antes de guardar.";
 }
-// ---- texto de términos USD (Construcción) — igual que antes ----
+// texto de términos USD (Construcción) — igual que antes
 if(Unidad_de_Negocio.Unidad_de_Negocio == "Construcción")
 {
 	if(Moneda_de_Cotizaci_n == "USD")
