@@ -3097,3 +3097,6 @@ ver regla de sincronización en `CLAUDE.md`.
 - 23-12 (cont.): Simón pegó la v3 en Creator y marcó error en la línea 65. Causa probable:
   variables `f`/`r` reusadas para filas de distintas tablas (Deluge no permite cambiar el
   tipo). Corregido con variables propias por tabla. Pendiente: volver a pegar y probar.
+- 23-12 (cont.): Captura del error real: "Variable C_digo_Cliente does not exist in
+  ZC_SUBFORM_60" → en Development la tabla de Construcción no tiene Código Cliente
+  (Development ≠ export). Quitada esa línea del script.
