@@ -3036,3 +3036,6 @@ ver regla de sincronización en `CLAUDE.md`.
   Zoho guarda el estado "desconectado" para quienes usaron la conexión mientras estaba revocada (Manuel apretó
   Revisar 12:09). Plan: Manuel cierra sesión y prueba; si sigue, reautorizar una vez sin nadie validando; si
   sigue, soporte de Zoho.
+- 23-12 (cont.): 12:44, Manuel Ortiz probó otra vez: mismo `UnAuthenticated Connection: zoho_crm`. Siguiente
+  paso indicado: reautorizar `zoho_crm` del CRM con todos los vendedores en pausa, probar Simón, Walter y Manuel
+  en ese orden; si sigue, caso a soporte de Zoho. Mientras, Simón aprieta "Revisar" por Manuel.
