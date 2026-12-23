@@ -2994,3 +2994,7 @@ ver regla de sincronización en `CLAUDE.md`.
   `zoho/reference/funciones/`). Corrige lo anterior: usa la conexión `zoho_crm`, no `zcreator`, y
   falla en su primera consulta. Hay que revisar/reautorizar **ambas** conexiones; sospecha: la cuenta
   que las autorizó. A las 11:42 seguía fallando (5 oportunidades sin número). Nada tocado en el CRM.
+- 23-12 (cont.): al entrar con la cuenta Infraestructura Emaresa, Zoho avisa "Ha escrito una contraseña
+  anterior": la clave fue cambiada (no se sabe cuándo ni quién). Causa muy probable de la caída de las
+  conexiones; falta confirmar hora del cambio y que esa cuenta las autorizó. Pendiente: conseguir la
+  clave vigente (sin cambiarla de nuevo) y reautorizar `zoho_crm` y `zcreator`.
