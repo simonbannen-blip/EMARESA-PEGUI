@@ -2998,3 +2998,8 @@ ver regla de sincronización en `CLAUDE.md`.
   anterior": la clave fue cambiada (no se sabe cuándo ni quién). Causa muy probable de la caída de las
   conexiones; falta confirmar hora del cambio y que esa cuenta las autorizó. Pendiente: conseguir la
   clave vigente (sin cambiarla de nuevo) y reautorizar `zoho_crm` y `zcreator`.
+- 23-12 (cont.): revisión 12:04. Las funciones que usan Creator **se recuperaron** (12:01-12:04): la
+  oportunidad nueva 261223-OP-REN-006864 se numeró sola. Las que usan `zoho_crm` **siguen sin figurar**
+  aunque la conexión aparecía en verde (~11:50): COT-CONST-465-5627 sigue pegada tras "Revisar" de las
+  12:03:56, y "SB Validar cierre de cotizacion SSTT" no corre en COT-REN-7881. Pendiente: reautorizar
+  `zoho_crm` con la cuenta de infraestructura; volver a ejecutar la numeración en las 5 anteriores.
