@@ -3070,3 +3070,12 @@ ver regla de sincronización en `CLAUDE.md`.
 - 23-12 (cont.): CONSORCIO RABINFINITE SPA enviado OK al ERP 15:47:21. Ya no quedan clientes con el error de conexión. La ficha
   está sin dirección, comuna, giro ni teléfono; sitio web cargado trabajosenminera.com (dudoso, por confirmar).
   Al revisar, sin novedades en 5629/3335 ni en ERP → CRM (detenido desde 11:01).
+- 23-12 (cont.): 16:26, a Manuel Ortiz le vuelve a fallar el Cotizador al abrirlo desde la oportunidad 261223-OP-CONST-466-006565
+  (5404724000650376053, OPTIMIZA SPA, repuestos): "Error occurred please contact application owner". Oportunidad, cliente y contacto
+  están bien y con ID de Creator; en noviembre Manuel cotizó a ese cliente (COT-CONST-466-4895).
+  Se detiene antes de cargar Estado de Cliente y Oportunidades. Primer paso sospechoso según el .ds del 22-12: "Obtener Cartera"
+  (lee la oportunidad con la `zoho_crm` de Creator). Sin confirmar: falta el registro de errores de Creator.
+  No es caída general: desde oportunidad cotizaron Marchant 16:10, Sandoval 16:12 y Landa 16:14 (Inamar y Rental). En Construcción,
+  desde las 12:37 no hay ninguna cotización creada desde una oportunidad (sí directas, hasta 16:09); Muñoz (006562, 15:56) tampoco
+  tiene. Falta saber si es Manuel o Construcción: que Simón abra la misma oportunidad sin enviar.
+- 23-12 (cont.): Rental ganadas desde las 11:01: 7891, 7888, 7897, 7901 y 7770 (16:01), las 5 recibidas por el ERP.
