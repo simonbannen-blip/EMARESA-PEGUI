@@ -3094,3 +3094,6 @@ ver regla de sincronización en `CLAUDE.md`.
   (escribir 0 carga la lista); sin eso hay que re-elegir el producto (reinicia cantidad y
   descuento). Mismo archivo `zoho/config/creator/cotizador-moneda-on-user-input.deluge`.
   Pendiente: prueba en Development.
+- 23-12 (cont.): Simón pegó la v3 en Creator y marcó error en la línea 65. Causa probable:
+  variables `f`/`r` reusadas para filas de distintas tablas (Deluge no permite cambiar el
+  tipo). Corregido con variables propias por tabla. Pendiente: volver a pegar y probar.

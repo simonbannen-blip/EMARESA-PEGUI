@@ -7,7 +7,8 @@
 // y deja EN CERO solo los montos (Precio Lista, Importe, Subtotal, IVA, Total); en
 // Rental quedan vacíos Precio Base y seguro. En cero (no vacío) para que el cálculo de
 // totales no falle y para que, donde Precio Lista es editable, escribir 0 cargue la lista.
-// Igual que el resto de la app, rearma cada
+// Cada tabla usa variables propias (filaAJ, linCC, ...): Deluge no deja reusar una
+// variable con otro tipo de fila. Igual que el resto de la app, rearma cada
 // línea (Generar_Cotizaciones.<Subform>()) y reemplaza la tabla (clear + insert).
 // Mismos casos que antes: no limpia si es un clon que queda en la moneda del original.
 // Caso: zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md
@@ -25,195 +26,195 @@ hayLineas = false;
 if(limpiar)
 {
 	// Productos_Agroforestal_y_Jardines
-	filas = List();
-	for each  r in input.Productos_Agroforestal_y_Jardines
+	filasAJ = List();
+	for each  linAJ in input.Productos_Agroforestal_y_Jardines
 	{
-		f = Generar_Cotizaciones.Productos_Agroforestal_y_Jardines();
-		f.Productos=r.Productos;
-		f.Reemplazar=r.Reemplazar;
-		f.Descripci_n=r.Descripci_n;
-		f.Cantidad=r.Cantidad;
-		f.Descuento=r.Descuento;
-		f.Desc_Adicional=r.Desc_Adicional;
-		f.Bodega=r.Bodega;
-		f.F_Posible_Entrega=r.F_Posible_Entrega;
-		f.Producto_Ficticio=r.Producto_Ficticio;
+		filaAJ = Generar_Cotizaciones.Productos_Agroforestal_y_Jardines();
+		filaAJ.Productos=linAJ.Productos;
+		filaAJ.Reemplazar=linAJ.Reemplazar;
+		filaAJ.Descripci_n=linAJ.Descripci_n;
+		filaAJ.Cantidad=linAJ.Cantidad;
+		filaAJ.Descuento=linAJ.Descuento;
+		filaAJ.Desc_Adicional=linAJ.Desc_Adicional;
+		filaAJ.Bodega=linAJ.Bodega;
+		filaAJ.F_Posible_Entrega=linAJ.F_Posible_Entrega;
+		filaAJ.Producto_Ficticio=linAJ.Producto_Ficticio;
 		// montos en cero (quedan para volver a cargar)
-		f.Precio_Lista=0;
-		f.Importe=0;
-		f.Subtotal=0;
-		f.IVA=0;
-		f.Total=0;
-		filas.add(f);
+		filaAJ.Precio_Lista=0;
+		filaAJ.Importe=0;
+		filaAJ.Subtotal=0;
+		filaAJ.IVA=0;
+		filaAJ.Total=0;
+		filasAJ.add(filaAJ);
 	}
-	if(filas.size() > 0)
+	if(filasAJ.size() > 0)
 	{
 		hayLineas = true;
 		clear Productos_Agroforestal_y_Jardines;
-		for each  f in filas
+		for each  nuevaAJ in filasAJ
 		{
-			input.Productos_Agroforestal_y_Jardines.insert(f);
+			input.Productos_Agroforestal_y_Jardines.insert(nuevaAJ);
 		}
 	}
 	// Productos_Construcci_n
-	filas = List();
-	for each  r in input.Productos_Construcci_n
+	filasCC = List();
+	for each  linCC in input.Productos_Construcci_n
 	{
-		f = Generar_Cotizaciones.Productos_Construcci_n();
-		f.Productos=r.Productos;
-		f.Reemplazar=r.Reemplazar;
-		f.C_digo_Cliente=r.C_digo_Cliente;
-		f.Descripci_n=r.Descripci_n;
-		f.Cantidad=r.Cantidad;
-		f.Descuento=r.Descuento;
-		f.Desc_Adicional=r.Desc_Adicional;
-		f.Bodega=r.Bodega;
-		f.F_Posible_Entrega=r.F_Posible_Entrega;
-		f.Producto_Ficticio=r.Producto_Ficticio;
+		filaCC = Generar_Cotizaciones.Productos_Construcci_n();
+		filaCC.Productos=linCC.Productos;
+		filaCC.Reemplazar=linCC.Reemplazar;
+		filaCC.C_digo_Cliente=linCC.C_digo_Cliente;
+		filaCC.Descripci_n=linCC.Descripci_n;
+		filaCC.Cantidad=linCC.Cantidad;
+		filaCC.Descuento=linCC.Descuento;
+		filaCC.Desc_Adicional=linCC.Desc_Adicional;
+		filaCC.Bodega=linCC.Bodega;
+		filaCC.F_Posible_Entrega=linCC.F_Posible_Entrega;
+		filaCC.Producto_Ficticio=linCC.Producto_Ficticio;
 		// montos en cero (quedan para volver a cargar)
-		f.Precio_Lista=0;
-		f.Importe=0;
-		f.Subtotal=0;
-		f.IVA=0;
-		f.Total=0;
-		filas.add(f);
+		filaCC.Precio_Lista=0;
+		filaCC.Importe=0;
+		filaCC.Subtotal=0;
+		filaCC.IVA=0;
+		filaCC.Total=0;
+		filasCC.add(filaCC);
 	}
-	if(filas.size() > 0)
+	if(filasCC.size() > 0)
 	{
 		hayLineas = true;
 		clear Productos_Construcci_n;
-		for each  f in filas
+		for each  nuevaCC in filasCC
 		{
-			input.Productos_Construcci_n.insert(f);
+			input.Productos_Construcci_n.insert(nuevaCC);
 		}
 	}
 	// Productos_Industria_y_Ferreter_a
-	filas = List();
-	for each  r in input.Productos_Industria_y_Ferreter_a
+	filasIF = List();
+	for each  linIF in input.Productos_Industria_y_Ferreter_a
 	{
-		f = Generar_Cotizaciones.Productos_Industria_y_Ferreter_a();
-		f.Productos=r.Productos;
-		f.Reemplazar=r.Reemplazar;
-		f.Descripci_n=r.Descripci_n;
-		f.Cantidad=r.Cantidad;
-		f.Descuento=r.Descuento;
-		f.Desc_Adicional=r.Desc_Adicional;
-		f.Bodega=r.Bodega;
-		f.F_Posible_Entrega=r.F_Posible_Entrega;
-		f.Producto_Ficticio=r.Producto_Ficticio;
+		filaIF = Generar_Cotizaciones.Productos_Industria_y_Ferreter_a();
+		filaIF.Productos=linIF.Productos;
+		filaIF.Reemplazar=linIF.Reemplazar;
+		filaIF.Descripci_n=linIF.Descripci_n;
+		filaIF.Cantidad=linIF.Cantidad;
+		filaIF.Descuento=linIF.Descuento;
+		filaIF.Desc_Adicional=linIF.Desc_Adicional;
+		filaIF.Bodega=linIF.Bodega;
+		filaIF.F_Posible_Entrega=linIF.F_Posible_Entrega;
+		filaIF.Producto_Ficticio=linIF.Producto_Ficticio;
 		// montos en cero (quedan para volver a cargar)
-		f.Precio_Lista=0;
-		f.Importe=0;
-		f.Subtotal=0;
-		f.IVA=0;
-		f.Total=0;
-		filas.add(f);
+		filaIF.Precio_Lista=0;
+		filaIF.Importe=0;
+		filaIF.Subtotal=0;
+		filaIF.IVA=0;
+		filaIF.Total=0;
+		filasIF.add(filaIF);
 	}
-	if(filas.size() > 0)
+	if(filasIF.size() > 0)
 	{
 		hayLineas = true;
 		clear Productos_Industria_y_Ferreter_a;
-		for each  f in filas
+		for each  nuevaIF in filasIF
 		{
-			input.Productos_Industria_y_Ferreter_a.insert(f);
+			input.Productos_Industria_y_Ferreter_a.insert(nuevaIF);
 		}
 	}
 	// Productos_Rental
-	filas = List();
-	for each  r in input.Productos_Rental
+	filasRT = List();
+	for each  linRT in input.Productos_Rental
 	{
-		f = Generar_Cotizaciones.Productos_Rental();
-		f.Subarriendo=r.Subarriendo;
-		f.Productos=r.Productos;
-		f.Reemplazar=r.Reemplazar;
-		f.Descripci_n=r.Descripci_n;
-		f.Cantidad=r.Cantidad;
-		f.Cant_D_as=r.Cant_D_as;
-		f.Cantidad_de_HH=r.Cantidad_de_HH;
-		f.Descuento=r.Descuento;
-		f.Desc_Adicional=r.Desc_Adicional;
-		f.Motivo_secundario=r.Motivo_secundario;
-		f.Bodega=r.Bodega;
-		f.Motivo_primario=r.Motivo_primario;
-		f.F_Posible_Entrega=r.F_Posible_Entrega;
-		f.Producto_Ficticio=r.Producto_Ficticio;
+		filaRT = Generar_Cotizaciones.Productos_Rental();
+		filaRT.Subarriendo=linRT.Subarriendo;
+		filaRT.Productos=linRT.Productos;
+		filaRT.Reemplazar=linRT.Reemplazar;
+		filaRT.Descripci_n=linRT.Descripci_n;
+		filaRT.Cantidad=linRT.Cantidad;
+		filaRT.Cant_D_as=linRT.Cant_D_as;
+		filaRT.Cantidad_de_HH=linRT.Cantidad_de_HH;
+		filaRT.Descuento=linRT.Descuento;
+		filaRT.Desc_Adicional=linRT.Desc_Adicional;
+		filaRT.Motivo_secundario=linRT.Motivo_secundario;
+		filaRT.Bodega=linRT.Bodega;
+		filaRT.Motivo_primario=linRT.Motivo_primario;
+		filaRT.F_Posible_Entrega=linRT.F_Posible_Entrega;
+		filaRT.Producto_Ficticio=linRT.Producto_Ficticio;
 		// montos en cero (quedan para volver a cargar)
-		f.Precio_Lista=0;
-		f.Importe=0;
-		f.Subtotal=0;
-		f.IVA=0;
-		f.Total=0;
-		filas.add(f);
+		filaRT.Precio_Lista=0;
+		filaRT.Importe=0;
+		filaRT.Subtotal=0;
+		filaRT.IVA=0;
+		filaRT.Total=0;
+		filasRT.add(filaRT);
 	}
-	if(filas.size() > 0)
+	if(filasRT.size() > 0)
 	{
 		hayLineas = true;
 		clear Productos_Rental;
-		for each  f in filas
+		for each  nuevaRT in filasRT
 		{
-			input.Productos_Rental.insert(f);
+			input.Productos_Rental.insert(nuevaRT);
 		}
 	}
 	// Productos_Inamar_Izaje
-	filas = List();
-	for each  r in input.Productos_Inamar_Izaje
+	filasII = List();
+	for each  linII in input.Productos_Inamar_Izaje
 	{
-		f = Generar_Cotizaciones.Productos_Inamar_Izaje();
-		f.Productos=r.Productos;
-		f.Reemplazar=r.Reemplazar;
-		f.Descripci_n=r.Descripci_n;
-		f.Cantidad=r.Cantidad;
-		f.Descuento=r.Descuento;
-		f.Desc_Adicional=r.Desc_Adicional;
-		f.Bodega=r.Bodega;
-		f.Plazo=r.Plazo;
-		f.Unidad=r.Unidad;
-		f.Producto_Ficticio=r.Producto_Ficticio;
+		filaII = Generar_Cotizaciones.Productos_Inamar_Izaje();
+		filaII.Productos=linII.Productos;
+		filaII.Reemplazar=linII.Reemplazar;
+		filaII.Descripci_n=linII.Descripci_n;
+		filaII.Cantidad=linII.Cantidad;
+		filaII.Descuento=linII.Descuento;
+		filaII.Desc_Adicional=linII.Desc_Adicional;
+		filaII.Bodega=linII.Bodega;
+		filaII.Plazo=linII.Plazo;
+		filaII.Unidad=linII.Unidad;
+		filaII.Producto_Ficticio=linII.Producto_Ficticio;
 		// montos en cero (quedan para volver a cargar)
-		f.Precio_Lista=0;
-		f.Importe=0;
-		f.Subtotal=0;
-		f.IVA=0;
-		f.Total=0;
-		filas.add(f);
+		filaII.Precio_Lista=0;
+		filaII.Importe=0;
+		filaII.Subtotal=0;
+		filaII.IVA=0;
+		filaII.Total=0;
+		filasII.add(filaII);
 	}
-	if(filas.size() > 0)
+	if(filasII.size() > 0)
 	{
 		hayLineas = true;
 		clear Productos_Inamar_Izaje;
-		for each  f in filas
+		for each  nuevaII in filasII
 		{
-			input.Productos_Inamar_Izaje.insert(f);
+			input.Productos_Inamar_Izaje.insert(nuevaII);
 		}
 	}
 	// Productos_EMATERRA
-	filas = List();
-	for each  r in input.Productos_EMATERRA
+	filasET = List();
+	for each  linET in input.Productos_EMATERRA
 	{
-		f = Generar_Cotizaciones.Productos_EMATERRA();
-		f.Productos=r.Productos;
-		f.Reemplazar=r.Reemplazar;
-		f.Descripci_n=r.Descripci_n;
-		f.Cantidad=r.Cantidad;
-		f.Descuento=r.Descuento;
-		f.Bodega=r.Bodega;
-		f.F_Posible_Entrega=r.F_Posible_Entrega;
-		f.Producto_Ficticio=r.Producto_Ficticio;
+		filaET = Generar_Cotizaciones.Productos_EMATERRA();
+		filaET.Productos=linET.Productos;
+		filaET.Reemplazar=linET.Reemplazar;
+		filaET.Descripci_n=linET.Descripci_n;
+		filaET.Cantidad=linET.Cantidad;
+		filaET.Descuento=linET.Descuento;
+		filaET.Bodega=linET.Bodega;
+		filaET.F_Posible_Entrega=linET.F_Posible_Entrega;
+		filaET.Producto_Ficticio=linET.Producto_Ficticio;
 		// montos en cero (quedan para volver a cargar)
-		f.Precio_Lista=0;
-		f.Importe=0;
-		f.Subtotal=0;
-		f.IVA=0;
-		f.Total=0;
-		filas.add(f);
+		filaET.Precio_Lista=0;
+		filaET.Importe=0;
+		filaET.Subtotal=0;
+		filaET.IVA=0;
+		filaET.Total=0;
+		filasET.add(filaET);
 	}
-	if(filas.size() > 0)
+	if(filasET.size() > 0)
 	{
 		hayLineas = true;
 		clear Productos_EMATERRA;
-		for each  f in filas
+		for each  nuevaET in filasET
 		{
-			input.Productos_EMATERRA.insert(f);
+			input.Productos_EMATERRA.insert(nuevaET);
 		}
 	}
 }
