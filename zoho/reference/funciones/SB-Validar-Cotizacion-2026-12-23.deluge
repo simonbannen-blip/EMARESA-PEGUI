@@ -1,0 +1,312 @@
+void automation.SBvalidarCotizacion(Int id,String codVendedor,Int propietario)
+{
+cotizacion = invokeurl
+[
+	url :"https://www.zohoapis.com/crm/v8/Quotes/" + id
+	type :GET
+	connection:"zoho_crm"
+];
+cotizacion = cotizacion.get("data").get(0);
+detalleRevision = "";
+// response = invokeurl
+// [
+// 	url: "https://www.zohoapis.com/crm/v8/Quotes/6638768000046867657/actions/blueprint"
+// 	type: GET
+// 	connection:"zoho_crm"
+// ];
+// info response;
+// info cotizacion;
+//	Consultar linea de credito x cliente bloqueado
+if(cotizacion.get("UN").get("name") == "Rental")
+{
+	sucursalUsuario = zoho.crm.searchRecords("Usuarios_por_Sucursales","(Usuario:equals:" + propietario + ")and(Sucursal:equals:" + cotizacion.get("Sucursal").get("id") + ")");
+	if(sucursalUsuario.size() > 0)
+	{
+		codVendedor = sucursalUsuario.getJson("C_digo_de_Vendedor");
+		info zoho.crm.updateRecord("Quotes",id,{"C_digo_de_Vendedor":codVendedor,"C_digo_del_Vendedor":codVendedor});
+	}
+	else
+	{
+		codVendedor = "";
+	}
+}
+if(codVendedor == "" || codVendedor == null)
+{
+	detalleRevision = detalleRevision + "El propietario de la cotización no tiene Codigo de Vendedor asociado!";
+}
+unidadNegocio = zoho.crm.getRecordById("Unidades_de_Negocio",cotizacion.get("UN").get("id"));
+if(unidadNegocio.get("Pertenece_a_Emaresa"))
+{
+	//unidadNegocioId = 5404724000042781072;
+	unidadNegocioId = 5404724000042781072;
+}
+else
+{
+	unidadNegocioId = unidadNegocio.get("id");
+}
+info "(Cuenta:equals:" + cotizacion.get("Account_Name").get("id") + ")AND(UN:equals:" + unidadNegocioId + ")";
+lineaCreadito = zoho.crm.searchRecords("Lineas_de_Credito_Cliente","(Cuenta:equals:" + cotizacion.get("Account_Name").get("id") + ")AND(UN:equals:" + unidadNegocioId + ")");
+info "lineaCreadito";
+info lineaCreadito;
+if(lineaCreadito.size() == 0 && cotizacion.get("Condicion_de_Pago").contains("EFECTIVO") == false)
+{
+	detalleRevision = detalleRevision + "El Cliente no tiene Linea de Credito asociado!";
+	info detalleRevision;
+	info zoho.crm.updateRecord("Quotes",id,{"Detalle_Revisi_n":detalleRevision + " Recuerda refrescar la pagina para visualizar las modificaciones!"});
+	return;
+}
+// info lineaCreadito.get(0).get("LC_Ventas") < cotizacion.get("Grand_Total");
+info cotizacion.get("Grand_Total");
+info cotizacion.get("Condicion_de_Pago") != "EFECTIVO";
+if(cotizacion.get("UN").get("name") == "Rental" && cotizacion.get("Condicion_de_Pago").contains("EFECTIVO") == false)
+{
+	if(cotizacion.get("L_nea").get("name") == "Venta" && lineaCreadito.get(0).get("LC_Ventas") < cotizacion.get("Grand_Total"))
+	{
+		detalleRevision = detalleRevision + "El monto de la COT supera el Línea Crédito definida.";
+	}
+	else if(cotizacion.get("L_nea").get("name") == "Arriendo" && lineaCreadito.get(0).get("LC_Rental") < cotizacion.get("Grand_Total"))
+	{
+		detalleRevision = detalleRevision + "El monto de la COT supera el Línea Crédito definida.";
+	}
+	if(lineaCreadito.getJSON("Estado_del_Cliente") != "VI")
+	{
+		detalleRevision = detalleRevision + "El cliente " + cotizacion.get("Account_Name").get("name") + " no esta Vigente por lo que la cotización no se puede convertir en una orden de venta.";
+	}
+	info detalleRevision;
+}
+// if(lineaCreadito.size() > 0 && cotizacion.get("UN").get("name") == "Rental" && lineaCreadito.get(0).get("LC_Rental") < cotizacion.get("Grand_Total") && cotizacion.get("Condicion_de_Pago").contains("EFECTIVO") == false)
+// {
+// 	detalleRevision = detalleRevision + "El cliente " + cotizacion.get("Account_Name").get("name") + " se encuentra sobregirado.";
+// }
+if(lineaCreadito.size() > 0 && cotizacion.get("UN").get("name") != "Rental" && lineaCreadito.get(0).get("LC_Ventas") < cotizacion.get("Grand_Total") && cotizacion.get("Condicion_de_Pago").contains("EFECTIVO") == false)
+{
+	detalleRevision = detalleRevision + "El cliente " + cotizacion.get("Account_Name").get("name") + " se encuentra sobregirado.";
+	info detalleRevision;
+}
+if(lineaCreadito.size() > 0 && lineaCreadito.getJSON("Estado_del_Cliente") == "BL" && cotizacion.get("Condicion_de_Pago").contains("EFECTIVO") == false)
+{
+	detalleRevision = detalleRevision + "El cliente " + cotizacion.get("Account_Name").get("name") + " se encuentra bloqueado por lo que la cotización no se puede convertir en una orden de venta.";
+}
+if(detalleRevision != "")
+{
+	info zoho.crm.updateRecord("Quotes",id,{"Detalle_Revisi_n":detalleRevision + " Recuerda refrescar la pagina para visualizar las modificaciones!"});
+	return;
+}
+productosList = List();
+productoFicticio = false;
+listaSku = "";
+productoSinStock = false;
+sinStock = false;
+listaSinStock = "";
+if(cotizacion.get("UN").get("name") == "Inamar Izaje")
+{
+	for each  productos in cotizacion.get("Quoted_Items")
+	{
+		producto = zoho.crm.getRecordById("Products",productos.get("Product_Name").get("id"));
+		info producto;
+		//	Consulta producto ficticio
+		if(producto.get("Producto_Ficticio") && !producto.get("L_nea_de_Negocio").get("name").contains("SSTT"))
+		{
+			productoFicticio = true;
+			if(listaSku == "")
+			{
+				listaSku = "SKU: " + producto.get("Product_Code");
+			}
+			else
+			{
+				listaSku = listaSku + ", " + producto.get("Product_Code");
+			}
+		}
+	}
+}
+if(cotizacion.get("UN").get("name") == "Construcción" || cotizacion.get("UN").get("name") == "Industria y Ferretería" || cotizacion.get("UN").get("name") == "Agroforestal y Jardines")
+{
+	for each  productos in cotizacion.get("Quoted_Items")
+	{
+		producto = zoho.crm.getRecordById("Products",productos.get("Product_Name").get("id"));
+		info producto;
+		//	Consulta producto ficticio
+		if(producto.get("Producto_Ficticio") && !producto.get("L_nea_de_Negocio").get("name").contains("SSTT"))
+		{
+			productoFicticio = true;
+			if(listaSku == "")
+			{
+				listaSku = "SKU: " + producto.get("Product_Code");
+			}
+			else
+			{
+				listaSku = listaSku + ", " + producto.get("Product_Code");
+			}
+		}
+		//	Revisa stock del producto
+		queryMap = Map();
+		if(cotizacion.get("Tipo_de_Cotizaci_n") == "1° Selección")
+		{
+			queryMap.put("select_query","select Stock_Disponible from Stock where (Bodega.Es_Bodega_Principal = true and Bodega.Es_2_selecci_n = false)and(Producto = '" + productos.get("Product_Name").get("id") + "' and UN = '" + cotizacion.get("UN").get("id") + "') limit 100");
+		}
+		else
+		{
+			queryMap.put("select_query","select Stock_Disponible from Stock where (Bodega.Es_Bodega_Principal = true and Bodega.Es_2_selecci_n = true)and(Producto = '" + productos.get("Product_Name").get("id") + "' and UN = '" + cotizacion.get("UN").get("id") + "') limit 100");
+		}
+		info queryMap;
+		response = invokeurl
+		[
+			url :"https://www.zohoapis.com/crm/v8/coql"
+			type :POST
+			parameters:queryMap.toString()
+			connection:"zoho_crm"
+		];
+		info response;
+		// 	stock = zoho.crm.searchRecords("Stock","(Producto:equals:" + productos.get("Product_Name").get("id") + ")AND(UN:equals:" + cotizacion.get("UN").get("id") + ")");
+		stocks = response.get("data");
+		if(stocks != null)
+		{
+			stockDisponible = 0;
+			for each  stock in stocks
+			{
+				stockDisponible = stockDisponible + stock.get("Stock_Disponible");
+			}
+			if(stockDisponible < productos.get("Quantity"))
+			{
+				productoSinStock = true;
+				realUnit = stockDisponible;
+				if(listaSinStock == "")
+				{
+					listaSinStock = "SKU: " + producto.get("Product_Code") + " - (" + stock.get("Stock_Disponible") + ")";
+				}
+				else
+				{
+					listaSinStock = listaSinStock + ", " + producto.get("Product_Code") + " - (" + stock.get("Stock_Disponible") + ")";
+				}
+			}
+			else
+			{
+				realUnit = productos.get("Quantity");
+			}
+			sinStock = if(realUnit == 0,true,sinStock);
+			productos.put("Real_Unit",realUnit);
+		}
+	}
+}
+paramsMap = {"data":{{"Quoted_Items":cotizacion.get("Quoted_Items")}}};
+info paramsMap;
+actualizarProductos = invokeurl
+[
+	url :"https://www.zohoapis.com/crm/v8/Quotes/" + id
+	type :PUT
+	parameters:paramsMap.toString()
+	connection:"zoho_crm"
+];
+info actualizarProductos;
+if(productoFicticio)
+{
+	detalleRevision = detalleRevision + "La cotización contiene productos ficticios y no se puede convertir en una orden de venta. - " + listaSku + ". ";
+}
+if(productoSinStock)
+{
+	detalleRevision = detalleRevision + "La cotización contiene productos sin stock disponible. - " + listaSinStock + ", Recuerda refrescar la pagina para visualizar las modificaciones!";
+}
+info detalleRevision;
+if(productoSinStock)
+{
+	blueprint = invokeurl
+	[
+		url :"https://www.zohoapis.com/crm/v8/Quotes/" + id + "/actions/blueprint"
+		type :GET
+		connection:"zoho_crm"
+	];
+	info blueprint;
+	blueprint = blueprint.get("blueprint");
+	for each  transicion in blueprint.get("transitions")
+	{
+		if(transicion.get("name") == "Marcar Sin Stock")
+		{
+			idTransicion = transicion.get("id");
+		}
+	}
+	dataMap = Map();
+	dataMap.put("Notes","Updated via blueprint");
+	blueprint1 = Map();
+	blueprint1.put("transition_id",idTransicion);
+	blueprint1.put("data",dataMap);
+	blueprintList = List();
+	blueprintList.add(blueprint1);
+	param = Map();
+	param.put("blueprint",blueprintList);
+	info param;
+	response = invokeurl
+	[
+		url :"https://www.zohoapis.com/crm/v8/Quotes/" + id + "/actions/blueprint"
+		type :PUT
+		parameters:param.toString()
+		connection:"zoho_crm"
+	];
+	info response;
+}
+if(detalleRevision != "")
+{
+	// 	sendmail
+	// 	[
+	// 		from :zoho.adminuserid
+	// 		to :"luis.desouza@smartbricks.cl","soledad.ramirez@smartbricks.cl"
+	// 		subject :"Cliente bloqueado en Cotización: " + cotizacion.get("Subject")
+	// 		message :"El cliente " + cotizacion.get("Account_Name").get("name") + " se encuentra bloqueado por lo que la cotización no se puede convertir en una orden de venta."
+	// 	]
+	info detalleRevision;
+	if(productoSinStock)
+	{
+		info {"Revisi_n_Realizada":true,"Detalle_Revisi_n":detalleRevision,"Sin_Stock_suficiente":sinStock};
+		info zoho.crm.updateRecord("Quotes",id,{"Revisi_n_Realizada":true,"Detalle_Revisi_n":detalleRevision,"Sin_Stock_suficiente":sinStock});
+	}
+	else
+	{
+		info zoho.crm.updateRecord("Quotes",id,{"Detalle_Revisi_n":detalleRevision});
+	}
+}
+else
+{
+	blueprint = invokeurl
+	[
+		url :"https://www.zohoapis.com/crm/v8/Quotes/" + id + "/actions/blueprint"
+		type :GET
+		connection:"zoho_crm"
+	];
+	info blueprint;
+	blueprint = blueprint.get("blueprint");
+	for each  transicion in blueprint.get("transitions")
+	{
+		info transicion.get("next_field_value");
+		if(transicion.get("next_field_value") == "Lista para Confirmar")
+		{
+			idTransicion = transicion.get("id");
+		}
+	}
+	dataMap = Map();
+	dataMap.put("Notes","Updated via blueprint");
+	blueprint1 = Map();
+	blueprint1.put("transition_id",idTransicion);
+	blueprint1.put("data",dataMap);
+	blueprintList = List();
+	blueprintList.add(blueprint1);
+	param = Map();
+	param.put("blueprint",blueprintList);
+	info param;
+	response = invokeurl
+	[
+		url :"https://www.zohoapis.com/crm/v8/Quotes/" + id + "/actions/blueprint"
+		type :PUT
+		parameters:param.toString()
+		connection:"zoho_crm"
+	];
+	info response;
+	if(cotizacion.get("UN").get("name") == "Rental")
+	{
+		info zoho.crm.updateRecord("Quotes",id,{"Revisi_n_Realizada":true,"Detalle_Revisi_n":"Valida Direcciones de Facturación y Despacho."},{"trigger":{"blueprint"}});
+	}
+	else
+	{
+		info zoho.crm.updateRecord("Quotes",id,{"Revisi_n_Realizada":true,"Detalle_Revisi_n":"Cotización Validada para convertir a Orden de Venta."},{"trigger":{"blueprint"}});
+	}
+	// 	openUrl( "https://crm.zoho.com/crm/org784807563/tab/Quotes/6638768000062656001", <window_type>);
+}
+}

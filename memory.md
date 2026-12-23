@@ -2990,3 +2990,7 @@ ver regla de sincronización en `CLAUDE.md`.
   autorización; por eso no corre la numeración y probablemente tampoco la validación (error genérico
   `{0}`). Pendiente: Simón la reautoriza, luego "Revisar" en las 2 cotizaciones y "Volver a ejecutar"
   la numeración en las 4 oportunidades. Nada tocado en el CRM.
+- 23-12 (cont.): Simón pegó el código de SB Validar Cotizacion (guardado en
+  `zoho/reference/funciones/`). Corrige lo anterior: usa la conexión `zoho_crm`, no `zcreator`, y
+  falla en su primera consulta. Hay que revisar/reautorizar **ambas** conexiones; sospecha: la cuenta
+  que las autorizó. A las 11:42 seguía fallando (5 oportunidades sin número). Nada tocado en el CRM.
