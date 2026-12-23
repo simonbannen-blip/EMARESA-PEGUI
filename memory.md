@@ -3065,3 +3065,5 @@ ver regla de sincronización en `CLAUDE.md`.
   editando y guardando la cuenta (vuelve a correr "Enviar Cliente a ERP Edición"). A Creator llegaron bien.
 - 23-12 (cont.): las 5 oportunidades sin número (11:08-11:42) ya están numeradas (006871, 003270-003273). Pendiente cerrado.
 - 23-12 (cont.): el ERP recibe clientes y cotizaciones Rental; solo fallan las órdenes de venta. 5629 modificada otra vez a las 15:34.
+- 23-12 (cont.): FERNORTE reenviado OK al ERP 15:44:28 (Simón editó sitio web, código postal y celular a las 15:44:16; la respuesta
+  tardó 12 s, por eso la pantalla aún mostraba el error viejo). Queda pendiente solo CONSORCIO RABINFINITE SPA.
