@@ -69,3 +69,8 @@ quedar en silencio. Requiere probarse antes de publicar.
 - Pendiente: numerar las 5 oportunidades de 11:08 a 11:42.
 - Al cambiar la clave de infraestructura: reautorizar `zoho_crm` y `zcreator` (CRM) y `zoho_crm` (Creator).
 - **Sigue abierto:** con Manuel Ortiz la validación no corre (COT-CONST-466-5631, 12:38:32 y 12:38:40).
+
+## Propuesta: reparar la oportunidad usada en la prueba (espera OK)
+1. Simón o Manuel: "Perder Cotización" en COT-CONST-466-5631.
+2. Oportunidad 261223-OP-CONST-466-006541 (5404724000650210742): Fase = Cerrada Ganada, cierre 23-12-2026,
+   como estaba con COT-CONST-466-5626 a las 10:34. Revisar antes cómo la dejó el paso 1.
