@@ -31,13 +31,17 @@ Siete oportunidades anteriores sin número desde mayo (nombres buscados: REN, II
 Las del 26-10 y 23-11 fueron aisladas: la siguiente se numeró bien a los pocos minutos.
 Hoy van 4 seguidas, así que es más grave. Las antiguas siguen sin número: no se reparan solas.
 
-## Causa de fondo: no determinada
-Hipótesis: límite de uso de funciones, demora de Zoho, o error/cambio en las funciones o su conexión.
-Se ve en Configuración > Funciones (fallas y uso), que el MCP no lee.
+## Causa: conexión `zcreator` sin autorización
+Captura de fallas enviada por Simón (23-12, hasta las 11:31):
+- SB Completar Nro Oportunidad (11:26) y SB Reprocesar Actua... (11:31):
+  `UnAuthenticated Connection: zcreator`. Es la conexión del CRM con Creator.
+- SB Validar Cotizacion y SB Validar cierre de c... (línea 5), SB Verificar Empresa (línea 13): error
+  genérico `{0}`. Probablemente la misma conexión (mismo inicio), sin confirmar: falta ver el código.
+- No se sabe por qué perdió la autorización (posibles: cambio de clave, acceso revocado, usuario desactivado).
 
 ## Solución propuesta
-1. Revisar fallas y uso de SB Completar Nro Oportunidad y SB Validar Cotizacion; corregir la causa.
+1. Reautorizar la conexión `zcreator` en Configuración > Conexiones, con la misma cuenta que la autorizó antes.
 2. Con las funciones andando, pulsar "Revisar Cotización" una vez en cada cotización.
-3. Volver a ejecutar la numeración en las 4 oportunidades. No inventar correlativos (riesgo de duplicar).
+3. En la lista de fallas, "Volver a ejecutar" solo SB Completar Nro Oportunidad, una vez por oportunidad; probar primero con una. No inventar correlativos (riesgo de duplicar).
 4. No usar "Transición 1" ni "Ganar sin ERP" como atajo.
 Todo cambio en el CRM requiere el OK de Simón.

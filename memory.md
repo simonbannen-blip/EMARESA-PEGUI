@@ -2986,3 +2986,7 @@ ver regla de sincronización en `CLAUDE.md`.
   las 11:03-11:08 varias funciones automáticas no figuran ejecutadas; 4 oportunidades seguidas sin
   número. Causa de fondo pendiente: Simón debe revisar fallas/uso de funciones en Configuración.
   Caso en `zoho/pipeline/caso-funciones-no-corren-2026-12-23.md`. Nada tocado en el CRM.
+- 23-12 (cont.): captura de fallas de Simón: la conexión `zcreator` (CRM con Creator) perdió la
+  autorización; por eso no corre la numeración y probablemente tampoco la validación (error genérico
+  `{0}`). Pendiente: Simón la reautoriza, luego "Revisar" en las 2 cotizaciones y "Volver a ejecutar"
+  la numeración en las 4 oportunidades. Nada tocado en el CRM.
