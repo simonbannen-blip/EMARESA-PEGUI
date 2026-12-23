@@ -32,3 +32,17 @@ Aún no se puede confirmar en el CRM porque la actualización está detenida.
   en el ERP, revisar que no esté repetida.
 - El ERP sí responde: Rental envió bien 4 cotizaciones después de la caída (COT-REN-7891, 7888, 7897 y 7901, última 15:22).
   Las órdenes de venta CRM → ERP desde las 11:01 son solo 2 (5629 y 3335), ambas con error.
+
+## Actualización 15:35: el error de hoy es distinto al habitual
+- Simón puso Sucursal del Cliente = JAIME REPULLO 2233 (15:30:40) y se reenvió (15:30:47): mismo error. Van 5 envíos
+  (14:15, 15:22 x2, 15:28, 15:30). Sucursal descartada.
+- Comparada con OV-COT-CONST-130-3438 (mismo cliente, producto, plazo, transportista, vendedor; entró bien): solo difieren
+  tipo de negocio (Fuerza) y total con decimales. Ambas cosas aparecen en órdenes que entraron bien → descartadas.
+- Tiempo de respuesta del ERP (desde el paso previo del historial):
+  - Errores anteriores revisados (5626, 5579, 5562, 5524, 5436, Inamar 3440): ~21-24 s. Las 5 de Construcción
+    recibieron número de pedido en ~8-17 min.
+  - Errores de hoy después de la caída: 5629 ~2 s, 3335 ~4 s. El rechazo es casi inmediato.
+- Lectura: el texto es igual, pero el comportamiento no. Es probable que hoy el pedido NO haya quedado creado
+  (corrige la expectativa inicial de que "casi siempre entra igual"). Falta confirmarlo en el ERP.
+- Hipótesis para el proveedor: el servicio del ERP usa una conexión a Zoho con infraestructura@emaresa.cl que quedó
+  sin autorización; explicaría también ERP → CRM detenido. Rental funciona, así que no es una caída total.

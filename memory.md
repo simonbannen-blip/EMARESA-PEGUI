@@ -3057,3 +3057,5 @@ ver regla de sincronización en `CLAUDE.md`.
   `zoho/pipeline/caso-erp-no-actualiza-crm-2026-12-23.md`.
 - 23-12 (cont.): 5629 reenviada 2 veces (15:22) con el mismo error; revisar duplicados en el ERP. Rental sí llega al ERP
   (4 OK después de la caída); órdenes de venta: 2 enviadas, 2 con error.
+- 23-12 (cont.): 5629 con sucursal corregida sigue fallando (5 envíos). Dato clave: los errores de hoy vuelven en 2-4 s; los
+  anteriores, que sí terminaban con pedido, en ~21-24 s → hoy probablemente NO se crea el pedido. Escalar al proveedor del ERP.
