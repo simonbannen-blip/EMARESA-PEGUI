@@ -3059,3 +3059,9 @@ ver regla de sincronización en `CLAUDE.md`.
   (4 OK después de la caída); órdenes de venta: 2 enviadas, 2 con error.
 - 23-12 (cont.): 5629 con sucursal corregida sigue fallando (5 envíos). Dato clave: los errores de hoy vuelven en 2-4 s; los
   anteriores, que sí terminaban con pedido, en ~21-24 s → hoy probablemente NO se crea el pedido. Escalar al proveedor del ERP.
+- 23-12 (cont.): Error "unauthenticated connection zoho_crm" en Detalle de Log ERP de clientes: solo 2 quedaron así, FERNORTE
+  (5404724000044607287, 12:17) y CONSORCIO RABINFINITE SPA (5404724000650290073, cliente nuevo, 12:40; pudo no crearse en el ERP).
+  Son de la ventana previa a la reparación; desde las 12:53 hay 9 clientes enviados OK al ERP (último 15:22). Se corrigen
+  editando y guardando la cuenta (vuelve a correr "Enviar Cliente a ERP Edición"). A Creator llegaron bien.
+- 23-12 (cont.): las 5 oportunidades sin número (11:08-11:42) ya están numeradas (006871, 003270-003273). Pendiente cerrado.
+- 23-12 (cont.): el ERP recibe clientes y cotizaciones Rental; solo fallan las órdenes de venta. 5629 modificada otra vez a las 15:34.
