@@ -3020,3 +3020,8 @@ ver regla de sincronización en `CLAUDE.md`.
   Cód Vendedor, justo lo que el Cotizador trae del CRM con **su propia** conexión `zoho_crm` (según el .ds
   del 22-12). Causa probable: también quedó sin autorización; es distinta de la `zoho_crm` del CRM.
   Pendiente: reautorizarla en Creator con infraestructura (`zoho_oauth_connection` es para Sandbox).
+- 23-12 (cont.): reautorizada la conexión `zoho_crm` de Creator, **el Cotizador volvió**: 12:34 COT-REN-7890,
+  12:35 COT-CONST-376-5630, 12:37 COT-CONST-466-5631 (Manuel Ortiz), las 3 con vendedor y oportunidad.
+  `zoho_crm` del CRM confirmada para vendedores: "SB Verificar Empresa" corrió con Cristian Nuñez (12:27:31).
+  Pendiente: numerar OP-REN 11:08 y OP-II 11:13, 11:17, 11:26, 11:42; Sandbox (`zoho_oauth_connection`)
+  solo si falla. Lección: al cambiar la clave de infraestructura, reautorizar CRM **y** Creator.

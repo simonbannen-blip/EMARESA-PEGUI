@@ -1,6 +1,7 @@
 # Caso 23-12-2026: oportunidades sin número y cotizaciones pegadas en "Pendiente de revisión"
 
-Estado: **abierto**. Solo lectura; nada cambiado en el CRM. Horas de Chile, revisado hasta las 11:30.
+Estado: **servicio recuperado (12:38)**; faltan numerar 5 oportunidades. Las conexiones las reautorizó Simón;
+Claude no cambió nada en el CRM. Horas de Chile. El detalle de abajo es de las 11:30 y el seguimiento está al final.
 
 ## Qué pasa
 Son dos síntomas de una misma falla: varias funciones automáticas del CRM no figuran ejecutadas
@@ -61,3 +62,9 @@ quedar en silencio. Requiere probarse antes de publicar.
 - Cotizador (Creator): falla al abrir "Generar Cotizaciones" desde una oportunidad. Probable: la conexión
   `zoho_crm` propia de Creator también perdió la autorización. Reautorizarla con la cuenta de infraestructura.
 - Pendiente: numerar las 5 oportunidades de 11:08 a 11:42 y confirmar la validación con Manuel Ortiz.
+
+## Cierre parcial 12:38
+- Cotizador recuperado: COT-REN-7890, COT-CONST-376-5630 y COT-CONST-466-5631 creadas con vendedor y oportunidad.
+- `zoho_crm` del CRM corre con vendedores (Cristian Nuñez, 12:27:31).
+- Pendiente: numerar las 5 oportunidades de 11:08 a 11:42.
+- Al cambiar la clave de infraestructura: reautorizar `zoho_crm` y `zcreator` (CRM) y `zoho_crm` (Creator).
