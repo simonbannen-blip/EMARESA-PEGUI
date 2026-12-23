@@ -3030,3 +3030,9 @@ ver regla de sincronización en `CLAUDE.md`.
   ni "SB Validar cierre..." (ambas usan `zoho_crm`) hasta las 12:39:22. Con Simón, Uribe y Nuñez sí corrieron
   funciones de `zoho_crm`. 5631 es de prueba y duplica a COT-CONST-466-5626 (Hacomaq, $59.590, ya ganada, misma
   oportunidad 006541): no confirmarla. Pendiente: ver el error de las 12:38 en la lista de fallas.
+- 23-12 (cont.): lista de fallas (captura de Simón): desde las 12:12 el error ya es explícito,
+  `UnAuthenticated Connection: zoho_crm`, en registros de Manuel Ortiz (12:12-12:38) y una oportunidad de
+  Sebastián Villarroel (12:12). Con Simón, Uribe (12:13) y Nuñez (12:27) sí corrió. Hipótesis sin verificar:
+  Zoho guarda el estado "desconectado" para quienes usaron la conexión mientras estaba revocada (Manuel apretó
+  Revisar 12:09). Plan: Manuel cierra sesión y prueba; si sigue, reautorizar una vez sin nadie validando; si
+  sigue, soporte de Zoho.
