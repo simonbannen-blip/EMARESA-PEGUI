@@ -2977,3 +2977,7 @@ ver regla de sincronización en `CLAUDE.md`.
   Rental se convierten al valor del día. Rearma las líneas (clear + insert, patrón de la app).
   Script v2 en `zoho/config/creator/cotizador-moneda-on-user-input.deluge`; pruebas en el caso.
   Para publicar a Producción hace falta permiso de Publish en Creator. Pendiente: prueba en Development.
+- 14-12 (cont.): Simón preguntó si el clonar puede dejar "Unit" en blanco o recalcularlo. Sí,
+  ambas son posibles en el Cotizador (lo hace el proveedor). Dato: las cotizaciones COT-FRT y
+  MAK ya tienen Unit vacío, así que en blanco es viable. Recomendado recalcular = Cantidad;
+  hay que preguntar al proveedor si el ERP usa Unit/Real_Unit. Propuesta actualizada.

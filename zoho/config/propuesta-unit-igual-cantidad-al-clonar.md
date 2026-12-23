@@ -19,8 +19,16 @@ en cualquier cotización normal.
 ## Dos caminos (se pueden hacer los dos)
 
 ### A) Arreglo de fondo — proveedor del Cotizador
-Pedir que, al clonar/recotizar, el Cotizador envíe `Unit = Quantity` (y `Real_Unit = Quantity`)
-en cada línea, o que no copie esos campos de la cotización original.
+Al clonar/recotizar, el Cotizador puede hacer una de estas dos cosas en cada línea:
+
+1. **Recalcular (recomendado):** enviar `Unit = Quantity` y `Real_Unit = Quantity` con la
+   cantidad nueva. Queda igual que cualquier cotización de Construcción/Rental.
+2. **Dejar en blanco:** no copiar `Unit` ni `Real_Unit` de la cotización original. Es viable:
+   las cotizaciones de Ferretek (COT-FRT) y MAK ya llegan con `Unit` vacío y funcionan. Pero
+   antes hay que confirmar con el proveedor que el ERP / la OV no lean `Unit`.
+
+Pregunta clave para el proveedor: **¿para qué usa el Cotizador o la integración con el ERP los
+campos `Unit` y `Real_Unit`?** Si no los usa, cualquiera de las dos opciones sirve.
 
 ### B) Red de seguridad en el CRM — función + regla de flujo
 No depende del proveedor. Corrige cualquier línea donde "Unit" no coincida con la Cantidad.
