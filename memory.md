@@ -3067,3 +3067,6 @@ ver regla de sincronización en `CLAUDE.md`.
 - 23-12 (cont.): el ERP recibe clientes y cotizaciones Rental; solo fallan las órdenes de venta. 5629 modificada otra vez a las 15:34.
 - 23-12 (cont.): FERNORTE reenviado OK al ERP 15:44:28 (Simón editó sitio web, código postal y celular a las 15:44:16; la respuesta
   tardó 12 s, por eso la pantalla aún mostraba el error viejo). Queda pendiente solo CONSORCIO RABINFINITE SPA.
+- 23-12 (cont.): CONSORCIO RABINFINITE SPA enviado OK al ERP 15:47:21. Ya no quedan clientes con el error de conexión. La ficha
+  está sin dirección, comuna, giro ni teléfono; sitio web cargado trabajosenminera.com (dudoso, por confirmar).
+  Al revisar, sin novedades en 5629/3335 ni en ERP → CRM (detenido desde 11:01).
