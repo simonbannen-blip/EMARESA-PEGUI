@@ -3051,3 +3051,7 @@ ver regla de sincronización en `CLAUDE.md`.
   parte de la falla de conexiones: "SB Crear Orden de Venta" solo corre en "Confirmar la Cotización", y hoy después
   de la caída se crearon OV-COT-CONST-130-5629 (14:15) y OV-20261211-COT-II10015-3335 (15:00).
   Pendiente: Walter confirma si el pedido 986198 existe; si fue botón equivocado, definir cómo rehacerla.
+- 23-12 (cont.): **ERP → CRM detenido desde las 11:01:34** (sin pedidos nuevos ni estados; antes cada ~10 min). Coincide con el
+  cambio de clave; TI/proveedor debe revisarlo. OV-COT-CONST-130-5629 y OV-20261211-COT-II10015-3335 con error 500 del ERP:
+  buscar en el ERP antes de reenviar. El 986198 de la 5627 calza con numeración ERP. Detalle:
+  `zoho/pipeline/caso-erp-no-actualiza-crm-2026-12-23.md`.
