@@ -31,17 +31,26 @@ Siete oportunidades anteriores sin número desde mayo (nombres buscados: REN, II
 Las del 26-10 y 23-11 fueron aisladas: la siguiente se numeró bien a los pocos minutos.
 Hoy van 4 seguidas, así que es más grave. Las antiguas siguen sin número: no se reparan solas.
 
-## Causa: conexión `zcreator` sin autorización
+## Causa: conexiones sin autorización (`zcreator` confirmada, `zoho_crm` probable)
 Captura de fallas enviada por Simón (23-12, hasta las 11:31):
 - SB Completar Nro Oportunidad (11:26) y SB Reprocesar Actua... (11:31):
   `UnAuthenticated Connection: zcreator`. Es la conexión del CRM con Creator.
-- SB Validar Cotizacion y SB Validar cierre de c... (línea 5), SB Verificar Empresa (línea 13): error
-  genérico `{0}`. Probablemente la misma conexión (mismo inicio), sin confirmar: falta ver el código.
+- **Corrección con el código a la vista** (`zoho/reference/funciones/SB-Validar-Cotizacion-2026-12-23.deluge`):
+  SB Validar Cotizacion no usa `zcreator`, usa solo la conexión `zoho_crm`. La línea 5 es su primera
+  consulta con ella (leer la cotización), antes de revisar cliente, crédito o stock.
+- Lo más probable es que `zoho_crm` también esté sin autorización (el error `{0}` no lo dice explícito).
+  Si cayeron dos conexiones juntas, sospechar de la cuenta que las autorizó.
+- SB Validar cierre de c... también usa `zoho_crm`; SB Verificar Empresa: código no visto.
+- 11:42: otra OP-II sin número (5404724000650290001), van 5. COT-CONST-465-5627 sigue sin motivo tras 11:39.
 - No se sabe por qué perdió la autorización (posibles: cambio de clave, acceso revocado, usuario desactivado).
 
 ## Solución propuesta
-1. Reautorizar la conexión `zcreator` en Configuración > Conexiones, con la misma cuenta que la autorizó antes.
+1. Reautorizar las conexiones `zcreator` y `zoho_crm` en Configuración > Conexiones, con la misma cuenta que la autorizó antes.
 2. Con las funciones andando, pulsar "Revisar Cotización" una vez en cada cotización.
 3. En la lista de fallas, "Volver a ejecutar" solo SB Completar Nro Oportunidad, una vez por oportunidad; probar primero con una. No inventar correlativos (riesgo de duplicar).
 4. No usar "Transición 1" ni "Ganar sin ERP" como atajo.
 Todo cambio en el CRM requiere el OK de Simón.
+
+## Mejora opcional (no aplicada)
+Que SB Validar Cotizacion, si falla esa primera consulta, escriba un aviso en Detalle Revisión en vez de
+quedar en silencio. Requiere probarse antes de publicar.
