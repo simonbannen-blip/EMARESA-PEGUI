@@ -3003,3 +3003,9 @@ ver regla de sincronización en `CLAUDE.md`.
   aunque la conexión aparecía en verde (~11:50): COT-CONST-465-5627 sigue pegada tras "Revisar" de las
   12:03:56, y "SB Validar cierre de cotizacion SSTT" no corre en COT-REN-7881. Pendiente: reautorizar
   `zoho_crm` con la cuenta de infraestructura; volver a ejecutar la numeración en las 5 anteriores.
+- 23-12 (cont.): tras reautorizar `zoho_crm`, "SB Validar Cotizacion" corrió: COT-CONST-465-5627 a
+  "Lista para Confirmar" (12:11:58) y COT-CONST-466-5571 a "Sin Stock suficiente" (12:13:32, SKU
+  9070000002904 en 0; rechazo real). **Ojo**: en 5571 no corrió cuando "Revisar" lo apretó Manuel Ortiz
+  (12:12:16, 12:12:41, 12:13:03) y sí cuando lo apretó Simón (12:13:23). Sospecha: `zoho_crm` quedó
+  usando las credenciales de cada usuario ("Use credentials of login user") en vez de una compartida.
+  Pendiente: revisar esa opción y probar con un vendedor; numerar las 5 oportunidades (11:08-11:42).
