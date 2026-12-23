@@ -2981,3 +2981,8 @@ ver regla de sincronización en `CLAUDE.md`.
   ambas son posibles en el Cotizador (lo hace el proveedor). Dato: las cotizaciones COT-FRT y
   MAK ya tienen Unit vacío, así que en blanco es viable. Recomendado recalcular = Cantidad;
   hay que preguntar al proveedor si el ERP usa Unit/Real_Unit. Propuesta actualizada.
+- 23-12: Simón reportó 2 oportunidades sin nombre (OP-REN, OP-II) y 2 cotizaciones pegadas en
+  "Pendiente de revisión" sin motivo (COT-CONST-465-5627, COT-CONST-466-5571). Falla común: desde
+  las 11:03-11:08 varias funciones automáticas no figuran ejecutadas; 4 oportunidades seguidas sin
+  número. Causa de fondo pendiente: Simón debe revisar fallas/uso de funciones en Configuración.
+  Caso en `zoho/pipeline/caso-funciones-no-corren-2026-12-23.md`. Nada tocado en el CRM.
