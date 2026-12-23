@@ -3079,3 +3079,7 @@ ver regla de sincronización en `CLAUDE.md`.
   desde las 12:37 no hay ninguna cotización creada desde una oportunidad (sí directas, hasta 16:09); Muñoz (006562, 15:56) tampoco
   tiene. Falta saber si es Manuel o Construcción: que Simón abra la misma oportunidad sin enviar.
 - 23-12 (cont.): Rental ganadas desde las 11:01: 7891, 7888, 7897, 7901 y 7770 (16:01), las 5 recibidas por el ERP.
+- 23-12 (cont.): **causa muy probable del error de la 006565** (también le falla a Simón): la sucursal del cliente tiene ID_Creator
+  vacío; se borró el 10-12 en un doble envío a Creator. Hay 157 sucursales igual. No es de la caída de hoy ni de Construcción (Muñoz
+  cotizó 16:32). Corrige la sospecha de la conexión `zoho_crm`. Propuesta sin aplicar, espera OK:
+  `zoho/config/propuesta-sucursales-clientes-sin-id-creator.md`.
