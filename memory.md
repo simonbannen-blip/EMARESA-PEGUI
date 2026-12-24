@@ -3137,3 +3137,7 @@ ver regla de sincronización en `CLAUDE.md`.
   Development (antes de probar la moneda). Le pasé el cambio para proteger la línea 16 del
   flujo "Obtener Oportunidades Cliente y Contacto" (solo Development por ahora) y la
   alternativa de revisar que su usuario exista con el mismo correo en el CRM Sandbox.
+- 24-12 (cont.): Simón recuerda que el mismo error salió cuando se cambió la contraseña de la
+  cuenta principal → causa probable: conexión `zoho_oauth_connection` (la que usa Development
+  hacia el CRM Sandbox) quedó sin autorización. Producción (`zoho_crm`) OK: hoy siguen entrando
+  cotizaciones. Arreglo: reconectar la conexión en Creator (Settings → Connections).

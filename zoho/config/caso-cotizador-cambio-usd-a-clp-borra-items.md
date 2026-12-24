@@ -83,6 +83,15 @@ if(vendedor != {} && vendedor.getJSON("users") != null && vendedor.getJSON("user
 }
 ```
 
+**Causa más probable (24-12, dato de Simón):** el mismo error apareció antes cuando se cambió la
+contraseña de la cuenta principal. Cambiar la contraseña invalida la autorización de las
+conexiones de Creator con el CRM. En Development se usa la conexión `zoho_oauth_connection`
+(CRM Sandbox) → responde error → no viene "users" → falla la línea 16. Producción (`zoho_crm`)
+funciona: el 24-12 siguen entrando cotizaciones del Cotizador al CRM (COT-REN-7925 10:11).
+Arreglo real: Creator → Edit this application → Settings → Connections →
+`zoho_oauth_connection` → volver a conectar/autorizar con la cuenta principal. El parche de
+3 líneas sigue siendo útil para que no se caiga si vuelve a pasar.
+
 Pruebas en Development: cotización USD con 2-3 ítems → pasar a CLP → ítems quedan con
 precios en 0 y datos intactos → recargar precio (escribir 0 o re-elegir producto) → totales
 correctos → guardar y revisar en el CRM. Probar una UN con Sobreprecio y otra sin.
