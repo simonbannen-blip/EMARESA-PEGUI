@@ -3083,3 +3083,9 @@ ver regla de sincronización en `CLAUDE.md`.
   vacío; se borró el 10-12 en un doble envío a Creator. Hay 157 sucursales igual. No es de la caída de hoy ni de Construcción (Muñoz
   cotizó 16:32). Corrige la sospecha de la conexión `zoho_crm`. Propuesta sin aplicar, espera OK:
   `zoho/config/propuesta-sucursales-clientes-sin-id-creator.md`.
+
+## 2026-12-24 — Sucursal de Optimiza: ID de Creator repuesto
+- Con OK de Simón, 09:32: `ID_Creator` de la sucursal 5404724000645676189 pasó de vacío a 4389062000013942192. Se hizo sin
+  disparar flujos, para que el envío a Creator no lo borre. La oportunidad 006565 ya lo ve. Falta probar el Cotizador.
+- Ojo: si alguien edita esa sucursal, corre el envío a Creator; no se sabe si volvería a borrarlo. Pendientes: las otras 156
+  y corregir la función.
