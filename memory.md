@@ -3128,3 +3128,8 @@ ver regla de sincronización en `CLAUDE.md`.
 - 24-12 (cont.): Simón armó la actualización de campo (Revisión Realizada, Estático, sin marcar) para "Volver a Creada" y cerró el
   tema ("ya estamos bien"). No se verificó que esté publicada ni en qué transición quedó. La moneda de la oportunidad 006551
   **no se cambió** (sin OK): sigue en USD con importe en pesos.
+- 24-12: Script de moneda ya guarda en Creator. Al probar salió error al elegir Cliente
+  ("Given index 0 is greater than the list size", línea 16): es otro flujo ("Obtener
+  Oportunidades Cliente y Contacto"), que en Development busca al usuario logueado en el CRM
+  Sandbox y no lo encuentra. No relacionado; se puede seguir con OK. Arreglo opcional
+  (validar que la lista no venga vacía) anotado en el caso.
