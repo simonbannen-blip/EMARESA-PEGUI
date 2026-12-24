@@ -3119,3 +3119,6 @@ ver regla de sincronización en `CLAUDE.md`.
   Asistente de Ventas AyJ, Asistente Comercial ZC + grupos IyF y Const - Asistentes de Ventas. Solange tiene rol "Asistente de
   Ventas" (no está en la lista): depende del grupo Const. Criterios aún sin ver.
 - Simón está agregando la actualización de campo "Limpiar Revisión Realizada" en "Volver a Creada"; sin confirmar que esté publicada.
+- 24-12 (cont.): **causa confirmada**: al desmarcar `Revisi_n_Realizada`, a Solange le apareció "Validar Cotización" en la 5632.
+  Pendiente: publicar "Limpiar Revisión Realizada" en "Volver a Creada"; la 5631 sigue con la marca (es de prueba, no destrabar);
+  moneda de la oportunidad 006551 (USD → CLP), espera OK.
