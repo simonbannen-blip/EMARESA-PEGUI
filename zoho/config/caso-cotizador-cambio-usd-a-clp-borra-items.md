@@ -67,6 +67,22 @@ campo Código Cliente (el .ds exportado sí lo trae → Development y Producció
 Se quitó esa línea. También se pasó a variables propias por tabla (filaAJ, linCC, nuevaRT…).
 Ojo: si en Producción sí existe Código Cliente, se perdería al cambiar moneda; se puede volver a agregar al publicar.
 
+Prueba 24-12: el script de moneda ya guarda. Al probar, al elegir Cliente salió
+"Error in executing On User Input script of Cliente. Given index 0 is greater than the list
+size Line:(16)". **No es el script de moneda**: es el flujo "Obtener Oportunidades Cliente y
+Contacto" (línea ~14975 del .ds), línea 16
+`idVendedor = vendedor.getJSON("users").get(0).get("id");`. En Development (Sandbox = true)
+busca al usuario logueado por email en el CRM Sandbox (conexión zoho_oauth_connection) y no
+lo encuentra (usuario no existe en el Sandbox del CRM con ese email, o la conexión responde
+error). Sin ese dato no carga oportunidades/contacto, pero se puede seguir probando.
+Arreglo opcional (solo protege, no cambia nada si encuentra al usuario):
+```
+if(vendedor != {} && vendedor.getJSON("users") != null && vendedor.getJSON("users").size() > 0)
+{
+	idVendedor = vendedor.getJSON("users").get(0).get("id");
+}
+```
+
 Pruebas en Development: cotización USD con 2-3 ítems → pasar a CLP → ítems quedan con
 precios en 0 y datos intactos → recargar precio (escribir 0 o re-elegir producto) → totales
 correctos → guardar y revisar en el CRM. Probar una UN con Sobreprecio y otra sin.
