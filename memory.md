@@ -3141,3 +3141,8 @@ ver regla de sincronización en `CLAUDE.md`.
   cuenta principal → causa probable: conexión `zoho_oauth_connection` (la que usa Development
   hacia el CRM Sandbox) quedó sin autorización. Producción (`zoho_crm`) OK: hoy siguen entrando
   cotizaciones. Arreglo: reconectar la conexión en Creator (Settings → Connections).
+- 24-12 (cont.): Captura del inicio de Creator de Simón: el menú solo muestra Solutions y
+  Environments (no Microservices) y el botón **Publish está deshabilitado** → su usuario no
+  administra conexiones ni puede publicar. Reconectar `zoho_oauth_connection` y publicar a
+  Producción lo tiene que hacer quien administra la cuenta principal de Creator. Para seguir
+  probando: parche de 3 líneas en "Obtener Oportunidades Cliente y Contacto".
