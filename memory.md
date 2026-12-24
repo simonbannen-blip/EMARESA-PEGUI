@@ -3133,3 +3133,7 @@ ver regla de sincronización en `CLAUDE.md`.
   Oportunidades Cliente y Contacto"), que en Development busca al usuario logueado en el CRM
   Sandbox y no lo encuentra. No relacionado; se puede seguir con OK. Arreglo opcional
   (validar que la lista no venga vacía) anotado en el caso.
+- 24-12 (cont.): Simón aclara que el error de Cliente sale apenas abre el Cotizador en
+  Development (antes de probar la moneda). Le pasé el cambio para proteger la línea 16 del
+  flujo "Obtener Oportunidades Cliente y Contacto" (solo Development por ahora) y la
+  alternativa de revisar que su usuario exista con el mismo correo en el CRM Sandbox.
