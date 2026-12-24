@@ -3122,3 +3122,6 @@ ver regla de sincronización en `CLAUDE.md`.
 - 24-12 (cont.): **causa confirmada**: al desmarcar `Revisi_n_Realizada`, a Solange le apareció "Validar Cotización" en la 5632.
   Pendiente: publicar "Limpiar Revisión Realizada" en "Volver a Creada"; la 5631 sigue con la marca (es de prueba, no destrabar);
   moneda de la oportunidad 006551 (USD → CLP), espera OK.
+- 24-12 (cont.): Simón armó la actualización de campo (Revisión Realizada, Estático, sin marcar) para "Volver a Creada" y cerró el
+  tema ("ya estamos bien"). No se verificó que esté publicada ni en qué transición quedó. La moneda de la oportunidad 006551
+  **no se cambió** (sin OK): sigue en USD con importe en pesos.
