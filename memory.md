@@ -3106,3 +3106,10 @@ ver regla de sincronización en `CLAUDE.md`.
   disparar flujos, para que el envío a Creator no lo borre. La oportunidad 006565 ya lo ve. Falta probar el Cotizador.
 - Ojo: si alguien edita esa sucursal, corre el envío a Creator; no se sabe si volvería a borrarlo. Pendientes: las otras 156
   y corregir la función.
+
+## 2026-12-24 — COT-CONST-null-5632: en Enviada solo sale "Perder Cotización"
+- Simón la volvió a Creada (09:31), se editó y se envió (09:43). Quedó con Revisión Realizada = sí de la validación anterior
+  (09:23); muy probable que eso oculte "Validar Cotización" (igual que la 5631). Sin cambios en Zoho: espera OK para
+  desmarcarla. Arreglo definitivo: que "Volver a Creada" la desmarque. Ver `zoho/pipeline/propuesta-volver-a-creada-limpiar-revision.md`.
+- Aparte: la oportunidad 006551 está en USD con Importe 56.830.352,81, que son pesos (la cotización pasó de USD a CLP el 24-12).
+  Infla el pipeline a CLP 57.448 millones. Pendiente corregir (con OK).
