@@ -3106,6 +3106,9 @@ ver regla de sincronización en `CLAUDE.md`.
   disparar flujos, para que el envío a Creator no lo borre. La oportunidad 006565 ya lo ve. Falta probar el Cotizador.
 - Ojo: si alguien edita esa sucursal, corre el envío a Creator; no se sabe si volvería a borrarlo. Pendientes: las otras 156
   y corregir la función.
+- 24-12 (cont.): Simón confirma que el Cotizador ya abre desde la 006565: **causa confirmada** (sucursal sin ID_Creator).
+  Quedan 156. Siguiente paso: pedir a Simón la exportación del reporte "Sucursales de Clientes Reporte" del Cotizador (con ID y
+  ID CRM) para cruzarla, y el código de "Enviar Sucursales de Cliente a Creator".
 
 ## 2026-12-24 — COT-CONST-null-5632: en Enviada solo sale "Perder Cotización"
 - Simón la volvió a Creada (09:31), se editó y se envió (09:43). Quedó con Revisión Realizada = sí de la validación anterior
