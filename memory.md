@@ -3084,6 +3084,23 @@ ver regla de sincronización en `CLAUDE.md`.
   cotizó 16:32). Corrige la sospecha de la conexión `zoho_crm`. Propuesta sin aplicar, espera OK:
   `zoho/config/propuesta-sucursales-clientes-sin-id-creator.md`.
 
+## 2026-12-23 — Cotizador moneda: versión corta (solo precios en cero)
+
+- Simón preguntó por qué la v2 tenía 614 líneas vs 68 del original y pidió que solo **borre
+  los precios y mantenga todo lo demás**. Script v3 (~245 líneas): rearma las líneas
+  copiando producto/cantidad/descripción/bodega/fechas/% descuentos y deja Precio Lista,
+  Importe, Subtotal, IVA y Total en 0 (en 0 para no romper `calcular`); aviso al vendedor.
+  Limitación vista en el .ds: Precio Lista solo es editable si la UN tiene Sobreprecio
+  (escribir 0 carga la lista); sin eso hay que re-elegir el producto (reinicia cantidad y
+  descuento). Mismo archivo `zoho/config/creator/cotizador-moneda-on-user-input.deluge`.
+  Pendiente: prueba en Development.
+- 23-12 (cont.): Simón pegó la v3 en Creator y marcó error en la línea 65. Causa probable:
+  variables `f`/`r` reusadas para filas de distintas tablas (Deluge no permite cambiar el
+  tipo). Corregido con variables propias por tabla. Pendiente: volver a pegar y probar.
+- 23-12 (cont.): Captura del error real: "Variable C_digo_Cliente does not exist in
+  ZC_SUBFORM_60" → en Development la tabla de Construcción no tiene Código Cliente
+  (Development ≠ export). Quitada esa línea del script.
+
 ## 2026-12-24 — Sucursal de Optimiza: ID de Creator repuesto
 - Con OK de Simón, 09:32: `ID_Creator` de la sucursal 5404724000645676189 pasó de vacío a 4389062000013942192. Se hizo sin
   disparar flujos, para que el envío a Creator no lo borre. La oportunidad 006565 ya lo ve. Falta probar el Cotizador.

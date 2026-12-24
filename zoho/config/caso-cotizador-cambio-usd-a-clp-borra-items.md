@@ -39,7 +39,39 @@ clon que queda en la misma moneda de la cotización original. Es intencional (la
 que lo armó prefirió que se volvieran a elegir los productos para tomar el precio
 en la moneda nueva), no es un error de Zoho.
 
-## Arreglo listo para probar (v2, 22-12 — recarga precio de lista)
+## Arreglo elegido (v3, 23-12) — mantener productos, precios en cero
+Simón prefirió un script más corto: **mantener los productos y dejar solo los precios en
+cero** (la v2 que recargaba el precio de lista tenía ~614 líneas; queda en el historial de git).
+
+Script: `zoho/config/creator/cotizador-moneda-on-user-input.deluge` (~245 líneas, reemplaza
+todo el flujo "Mostrar Valor Moneda != CLP").
+- Mantiene producto, cantidad, descripción, bodega, fecha posible entrega, código cliente,
+  % Descuento y % Desc. Adicional, plazo/unidad (Inamar), días/HH/motivos (Rental).
+- Precio Lista, Importe, Subtotal, IVA y Total quedan en **0** (Rental: Precio Base y seguro vacíos).
+  En 0 y no vacío para que el cálculo de totales (`calcular`) no falle.
+- Misma excepción que antes: un clon que queda en la moneda del original no se toca.
+- Muestra aviso: "los precios quedaron en cero: vuelve a cargar el precio de cada ítem antes de guardar".
+
+**Cómo recarga el precio el vendedor** (verificado en el .ds):
+- Si la UN tiene la funcionalidad **Sobreprecio** activa, Precio Lista es editable: al escribir
+  un precio se recalcula la línea, y si escribe **0** el Cotizador carga solo el precio de lista
+  en la moneda nueva.
+- Si **no** tiene Sobreprecio, Precio Lista está bloqueado: hay que volver a elegir el producto
+  en la línea, y eso además reinicia cantidad (1 o múltiplo) y descuento (0).
+- Ojo: mientras estén en 0 se marca "Aprobación monto mínimo" (subtotal 0 < mínimo); se
+  corrige sola al recargar los precios. No hay bloqueo al guardar con precios en 0.
+
+Corrección 23-12: Creator marcó error al guardar en la línea 65: "Variable C_digo_Cliente does
+not exist in ZC_SUBFORM_60". En **Development** la tabla Productos Construcción no tiene el
+campo Código Cliente (el .ds exportado sí lo trae → Development y Producción difieren).
+Se quitó esa línea. También se pasó a variables propias por tabla (filaAJ, linCC, nuevaRT…).
+Ojo: si en Producción sí existe Código Cliente, se perdería al cambiar moneda; se puede volver a agregar al publicar.
+
+Pruebas en Development: cotización USD con 2-3 ítems → pasar a CLP → ítems quedan con
+precios en 0 y datos intactos → recargar precio (escribir 0 o re-elegir producto) → totales
+correctos → guardar y revisar en el CRM. Probar una UN con Sobreprecio y otra sin.
+
+## Versión descartada v2 (22-12 — recargaba precio de lista)
 Simón eligió la versión que **mantiene los productos y recarga el precio de lista** en
 la moneda nueva (la v1 solo convertía al dólar del día: USD 10 con lista $10.000 y dólar
 $1.050 quedaba en $10.500, no en $10.000).
