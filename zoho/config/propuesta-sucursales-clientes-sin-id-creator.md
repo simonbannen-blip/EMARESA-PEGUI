@@ -1,6 +1,6 @@
 # Propuesta: sucursales de clientes sin conexión con el Cotizador (ID_Creator vacío)
 
-Estado: **propuesta, sin aplicar** (23-12-2026). Requiere OK de Simón.
+Estado: **paso 1 aplicado el 24-12-2026 09:32 con OK de Simón** (falta que prueben el Cotizador). Pasos 2 y 3 sin aplicar, requieren OK.
 
 ## Problema
 Al abrir el Cotizador desde la oportunidad 261223-OP-CONST-466-006565 (5404724000650376053) sale "Error occurred please contact

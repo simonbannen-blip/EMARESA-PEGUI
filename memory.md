@@ -3100,3 +3100,9 @@ ver regla de sincronización en `CLAUDE.md`.
 - 23-12 (cont.): Captura del error real: "Variable C_digo_Cliente does not exist in
   ZC_SUBFORM_60" → en Development la tabla de Construcción no tiene Código Cliente
   (Development ≠ export). Quitada esa línea del script.
+
+## 2026-12-24 — Sucursal de Optimiza: ID de Creator repuesto
+- Con OK de Simón, 09:32: `ID_Creator` de la sucursal 5404724000645676189 pasó de vacío a 4389062000013942192. Se hizo sin
+  disparar flujos, para que el envío a Creator no lo borre. La oportunidad 006565 ya lo ve. Falta probar el Cotizador.
+- Ojo: si alguien edita esa sucursal, corre el envío a Creator; no se sabe si volvería a borrarlo. Pendientes: las otras 156
+  y corregir la función.
