@@ -14,7 +14,7 @@ COT-CONST-null-5632 (5404724000650385001), 24-12:
 Mismo cuadro en COT-CONST-466-5631 (23-12). El MCP no lee el Blueprint: falta confirmar el criterio de la transición.
 
 ## Arreglo puntual (5632)
-`Revisi_n_Realizada` = no y `Detalle_Revisi_n` vacío, sin disparar flujos.
+`Revisi_n_Realizada` = no y `Detalle_Revisi_n` vacío, sin disparar flujos. **Aplicado 24-12 09:58 con OK de Simón**; falta confirmar que aparezca el botón.
 
 ## Arreglo definitivo (a mano en Zoho)
 Blueprint "SB Gestión de Cotizaciones" → transición "Volver a Creada" → DESPUÉS → Actualización de campo:

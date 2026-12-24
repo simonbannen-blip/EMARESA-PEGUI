@@ -3113,3 +3113,9 @@ ver regla de sincronización en `CLAUDE.md`.
   desmarcarla. Arreglo definitivo: que "Volver a Creada" la desmarque. Ver `zoho/pipeline/propuesta-volver-a-creada-limpiar-revision.md`.
 - Aparte: la oportunidad 006551 está en USD con Importe 56.830.352,81, que son pesos (la cotización pasó de USD a CLP el 24-12).
   Infla el pipeline a CLP 57.448 millones. Pendiente corregir (con OK).
+- 24-12 (cont.): con OK de Simón, 09:58:45: en la 5632 `Revisi_n_Realizada` = no y `Detalle_Revisi_n` vacío, sin disparar flujos.
+  Falta que Solange Jorquera confirme si ya le aparece "Validar Cotización" (eso confirmaría la causa).
+- Propietarios vistos en captura (transición no visible en ella, se asume "Validar Cotización"): Propietario del registro, KAM,
+  Asistente de Ventas AyJ, Asistente Comercial ZC + grupos IyF y Const - Asistentes de Ventas. Solange tiene rol "Asistente de
+  Ventas" (no está en la lista): depende del grupo Const. Criterios aún sin ver.
+- Simón está agregando la actualización de campo "Limpiar Revisión Realizada" en "Volver a Creada"; sin confirmar que esté publicada.
