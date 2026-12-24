@@ -3109,3 +3109,22 @@ ver regla de sincronización en `CLAUDE.md`.
 - 24-12 (cont.): Simón confirma que el Cotizador ya abre desde la 006565: **causa confirmada** (sucursal sin ID_Creator).
   Quedan 156. Siguiente paso: pedir a Simón la exportación del reporte "Sucursales de Clientes Reporte" del Cotizador (con ID y
   ID CRM) para cruzarla, y el código de "Enviar Sucursales de Cliente a Creator".
+
+## 2026-12-24 — COT-CONST-null-5632: en Enviada solo sale "Perder Cotización"
+- Simón la volvió a Creada (09:31), se editó y se envió (09:43). Quedó con Revisión Realizada = sí de la validación anterior
+  (09:23); muy probable que eso oculte "Validar Cotización" (igual que la 5631). Sin cambios en Zoho: espera OK para
+  desmarcarla. Arreglo definitivo: que "Volver a Creada" la desmarque. Ver `zoho/pipeline/propuesta-volver-a-creada-limpiar-revision.md`.
+- Aparte: la oportunidad 006551 está en USD con Importe 56.830.352,81, que son pesos (la cotización pasó de USD a CLP el 24-12).
+  Infla el pipeline a CLP 57.448 millones. Pendiente corregir (con OK).
+- 24-12 (cont.): con OK de Simón, 09:58:45: en la 5632 `Revisi_n_Realizada` = no y `Detalle_Revisi_n` vacío, sin disparar flujos.
+  Falta que Solange Jorquera confirme si ya le aparece "Validar Cotización" (eso confirmaría la causa).
+- Propietarios vistos en captura (transición no visible en ella, se asume "Validar Cotización"): Propietario del registro, KAM,
+  Asistente de Ventas AyJ, Asistente Comercial ZC + grupos IyF y Const - Asistentes de Ventas. Solange tiene rol "Asistente de
+  Ventas" (no está en la lista): depende del grupo Const. Criterios aún sin ver.
+- Simón está agregando la actualización de campo "Limpiar Revisión Realizada" en "Volver a Creada"; sin confirmar que esté publicada.
+- 24-12 (cont.): **causa confirmada**: al desmarcar `Revisi_n_Realizada`, a Solange le apareció "Validar Cotización" en la 5632.
+  Pendiente: publicar "Limpiar Revisión Realizada" en "Volver a Creada"; la 5631 sigue con la marca (es de prueba, no destrabar);
+  moneda de la oportunidad 006551 (USD → CLP), espera OK.
+- 24-12 (cont.): Simón armó la actualización de campo (Revisión Realizada, Estático, sin marcar) para "Volver a Creada" y cerró el
+  tema ("ya estamos bien"). No se verificó que esté publicada ni en qué transición quedó. La moneda de la oportunidad 006551
+  **no se cambió** (sin OK): sigue en USD con importe en pesos.
