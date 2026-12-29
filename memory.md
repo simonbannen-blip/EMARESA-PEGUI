@@ -3151,3 +3151,6 @@ ver regla de sincronización en `CLAUDE.md`.
 - La sucursal 5404724000645651121 perdió su ID de Creator el 10-12 por el doble envío. Valor recuperado del historial:
   4389062000013931200. Propuesta sin aplicar, espera OK de Simón. Quedan 156 así (incluida esta); se propone recuperarlas todas.
   Detalle: `zoho/config/propuesta-sucursales-clientes-sin-id-creator.md`. Nada tocado en el CRM.
+- 29-12 (cont.): 08:34, Simón editó y guardó la sucursal de REIZ: llegó bien al ERP, pero Creator volvió a responder "ya existe"
+  y el ID sigue vacío. Editar y guardar **no** arregla este caso (sí servía para clientes con error de conexión): hay que
+  escribir el ID directo, sin disparar flujos. Sigue pendiente el OK de Simón.
