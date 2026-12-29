@@ -3159,3 +3159,9 @@ ver regla de sincronización en `CLAUDE.md`.
 - 29-12 (cont.): Simón pidió el mismo arreglo para las otras 155. 08:57-08:58: `ID_Creator` repuesto en las 155 desde su historial, sin
   disparar flujos. Verificado: 0 sucursales sin ID y valores iguales al listado (entregado a Simón en el chat, no está en el repo).
   Falta: probar el Cotizador y corregir la función que borra el ID (Simón debe pasar el código). No editar esas sucursales hasta entonces.
+
+## 2026-12-29 — Simón obtiene permisos de administrador en Creator (Producción)
+- Simón informó que ya tiene el acceso (no verificado desde aquí: el MCP no llega a Creator). Antes, su usuario era administrador en Zoho One
+  y en el CRM, pero Creator lo mostraba sin el menú Manage. Se guio el cambio desde la cuenta de infraestructura (Creator → Manage → Users).
+- La app EMARESA usa ambientes: se edita en Development y se publica a Production. Reemplaza la nota anterior "Simón no tiene permisos de edición en Creator".
+- Siguiente paso sugerido: corregir la función que borra el ID de Creator de las sucursales (falta que Simón pase el código).
