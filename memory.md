@@ -3169,3 +3169,17 @@ ver regla de sincronización en `CLAUDE.md`.
   (USD → CLP), por confirmar. Se le dieron los pasos (Development → Stage → Production, sin vuelta atrás). Falta antes: terminar la prueba
   en Development y revisar que Código Cliente (Construcción) no salga como Deleted. Nada publicado. Detalle en
   `zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md`.
+
+## 2026-12-29 — Aprobación de descuento Rental Arriendo: proceso nuevo activo en Producción (entra Mauricio Correa)
+- Simón activó "UN Rental Arriendo v2" y desactivó "UN Rental - Arriendo" (no borrar aún: es la vuelta atrás). Cambia el diseño del 17-12
+  (cada tramo solo): por decisión de Simón es **secuencial** y cada aprobación avisa por correo al siguiente.
+  Más de 5 a 10%: jefe zonal. Más de 10 a 15%: jefe zonal → Mauricio Correa. Más de 15%: jefe zonal → Mauricio → Gerente Rental.
+- Sub Fase tras cada paso: "Aprobado por jefe zonal" (valor nuevo) → "Aprobado parcialmente subgerente" → "Aprobado por Descuento de Item - 1"
+  (este último lo pone siempre el último aprobador y es el que deja la cotización aprobada).
+- Correos: regla nueva "Notificar Subgerente Rental" (Sub Fase = Aprobado por jefe zonal, a Mauricio); "Notificar Gerente Rental" suma la
+  condición "Aprobado parcialmente subgerente". Las tres de jefes zonales no cambian.
+- Pruebas OK revisadas en el historial: COT-REN-8002 (12%) y COT-REN-8003 (18%), ambas Zona Centro. Cada correo salió una vez y en su turno.
+  Las aprobaciones las hizo Simón como administrador; falta ver a Mauricio aprobar con su usuario. No se probaron Norte, Sur ni el tramo 5 a 10%.
+- Vuelta atrás: desactivar v2 y "Notificar Subgerente Rental", y reactivar el proceso antiguo.
+- Pendiente: 143 cotizaciones de Arriendo que ya estaban en Pendiente de Aprobación desde el proceso antiguo; decidir si Carlos Moraga sigue
+  en Gerente Rental; COT-REN-7943 sin zona ni aprobador; cerrar las cotizaciones de prueba.
