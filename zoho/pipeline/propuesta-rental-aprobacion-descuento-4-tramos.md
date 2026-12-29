@@ -1,5 +1,9 @@
 # Propuesta: aprobación de descuento Rental en 4 tramos
 
+> **Actualización 29-12-2026: ACTIVO EN PRODUCCIÓN** como "UN Rental Arriendo v2", en versión **secuencial**
+> (jefe zonal → Mauricio Correa → Gerente Rental, según el tramo). Lo que sigue es el diseño original; el detalle
+> vigente está en `memory.md`, entrada del 29-12.
+
 ## Estado: PROPUESTA — Simón confirmó tramos (6-10 Jefe Zonal, 11-15
 Subgerente, 16+ Gerente Unidad) y prefiere hacer el corte en el Cotizador
 (opción B). Falta el código del Cotizador y los nombres de aprobadores.
