@@ -1,6 +1,7 @@
 # Propuesta: sucursales de clientes sin conexión con el Cotizador (ID_Creator vacío)
 
-Estado: **paso 1 aplicado el 24-12-2026 09:32 con OK de Simón** y confirmado: el Cotizador abre bien. Pasos 2 y 3 sin aplicar, requieren OK.
+Estado: **paso 1 aplicado el 24-12-2026 09:32 con OK de Simón** y confirmado: el Cotizador abre bien. **Paso 2 aplicado el 29-12-2026 08:57-08:58**
+(las 155 restantes, a pedido de Simón). Paso 3 (corregir la función) pendiente: falta su código.
 
 ## Problema
 Al abrir el Cotizador desde la oportunidad 261223-OP-CONST-466-006565 (5404724000650376053) sale "Error occurred please contact
@@ -35,3 +36,10 @@ Ojo: la que viene del ERP es la 784834484[1]; revisar antes de cerrar la venta.
   creada el 28-12 16:14 desde el ERP), con ID.
 - Alcance al 29-12: 156 sucursales sin ID, incluida esta. Es la única oportunidad creada desde el 01-11 que usa una de ellas.
   Se repetirá con las otras 155 hasta recuperarlas (paso 2) y corregir la función (paso 3).
+
+## Paso 2, 29-12-2026: las 155 restantes (**aplicado 08:57-08:58**, Simón pidió el mismo arreglo de REIZ para todas)
+- Cada ID se recuperó del historial de su sucursal. El listado con clientes se entregó a Simón en el chat; no está en el repo.
+- Antes de escribir: 155 ID distintos y ninguno en uso por otra sucursal. Solo se escribió `ID_Creator`, sin disparar flujos.
+- Verificado después: 0 sucursales sin ID y los 155 valores del CRM iguales al listado. Historial revisado en 4: solo ese cambio.
+- No probado: abrir el Cotizador con estas sucursales (no se confirmó en Creator que cada registro siga existiendo).
+- Mientras no se corrija la función (paso 3): no editar estas sucursales, el ID podría borrarse, y otra carga masiva puede repetir el problema.
