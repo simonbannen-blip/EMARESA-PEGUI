@@ -3146,3 +3146,8 @@ ver regla de sincronización en `CLAUDE.md`.
   administra conexiones ni puede publicar. Reconectar `zoho_oauth_connection` y publicar a
   Producción lo tiene que hacer quien administra la cuenta principal de Creator. Para seguir
   probando: parche de 3 líneas en "Obtener Oportunidades Cliente y Contacto".
+
+## 2026-12-29 — Cotizador falla desde la oportunidad 006640 (SERVICIOS REIZ): misma causa que Optimiza
+- La sucursal 5404724000645651121 perdió su ID de Creator el 10-12 por el doble envío. Valor recuperado del historial:
+  4389062000013931200. Propuesta sin aplicar, espera OK de Simón. Quedan 156 así (incluida esta); se propone recuperarlas todas.
+  Detalle: `zoho/config/propuesta-sucursales-clientes-sin-id-creator.md`. Nada tocado en el CRM.
