@@ -3156,3 +3156,6 @@ ver regla de sincronización en `CLAUDE.md`.
   escribir el ID directo, sin disparar flujos. Sigue pendiente el OK de Simón.
 - 29-12 (cont.): con OK de Simón, 08:37:21: `ID_Creator` de la sucursal 5404724000645651121 (REIZ) = 4389062000013931200, sin disparar
   flujos. Falta que Simón o Manuel Ortiz prueben el Cotizador desde la 006640. Quedan 155 sucursales sin ID. No editar esa sucursal.
+- 29-12 (cont.): Simón pidió el mismo arreglo para las otras 155. 08:57-08:58: `ID_Creator` repuesto en las 155 desde su historial, sin
+  disparar flujos. Verificado: 0 sucursales sin ID y valores iguales al listado (entregado a Simón en el chat, no está en el repo).
+  Falta: probar el Cotizador y corregir la función que borra el ID (Simón debe pasar el código). No editar esas sucursales hasta entonces.
