@@ -3165,3 +3165,7 @@ ver regla de sincronización en `CLAUDE.md`.
   y en el CRM, pero Creator lo mostraba sin el menú Manage. Se guio el cambio desde la cuenta de infraestructura (Creator → Manage → Users).
 - La app EMARESA usa ambientes: se edita en Development y se publica a Production. Reemplaza la nota anterior "Simón no tiene permisos de edición en Creator".
 - Siguiente paso sugerido: corregir la función que borra el ID de Creator de las sucursales (falta que Simón pase el código).
+- 29-12 (cont.): Simón preguntó cómo pasar a Producción "un cambio que habíamos hecho" en Creator; se asume el de moneda del Cotizador
+  (USD → CLP), por confirmar. Se le dieron los pasos (Development → Stage → Production, sin vuelta atrás). Falta antes: terminar la prueba
+  en Development y revisar que Código Cliente (Construcción) no salga como Deleted. Nada publicado. Detalle en
+  `zoho/config/caso-cotizador-cambio-usd-a-clp-borra-items.md`.
