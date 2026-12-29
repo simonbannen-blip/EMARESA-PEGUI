@@ -3154,3 +3154,5 @@ ver regla de sincronización en `CLAUDE.md`.
 - 29-12 (cont.): 08:34, Simón editó y guardó la sucursal de REIZ: llegó bien al ERP, pero Creator volvió a responder "ya existe"
   y el ID sigue vacío. Editar y guardar **no** arregla este caso (sí servía para clientes con error de conexión): hay que
   escribir el ID directo, sin disparar flujos. Sigue pendiente el OK de Simón.
+- 29-12 (cont.): con OK de Simón, 08:37:21: `ID_Creator` de la sucursal 5404724000645651121 (REIZ) = 4389062000013931200, sin disparar
+  flujos. Falta que Simón o Manuel Ortiz prueben el Cotizador desde la 006640. Quedan 155 sucursales sin ID. No editar esa sucursal.

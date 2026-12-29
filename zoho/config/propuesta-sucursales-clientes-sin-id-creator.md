@@ -26,7 +26,7 @@ Desde el 01-11, la única oportunidad que usa una de ellas es la 006565.
 Alternativa inmediata: usar en la oportunidad la otra sucursal del cliente (5404724000636499509, código QUINTA NORMAL, con ID).
 Ojo: la que viene del ERP es la 784834484[1]; revisar antes de cerrar la venta.
 
-## Segundo caso, 28-12-2026: SERVICIOS REIZ LIMITADA (sin aplicar, espera OK)
+## Segundo caso, 28-12-2026: SERVICIOS REIZ LIMITADA (**aplicado el 29-12 08:37 con OK de Simón**; falta probar el Cotizador)
 - Oportunidad 261228-OP-CONST-466-006640 (5404724000650376754, Manuel Ortiz), mismo error al abrir el Cotizador.
 - Sucursal 5404724000645651121 ("SANTIAGO- - UN: (610)", código 78401147K[1]): `ID_Creator` vacío. Historial 10-12: 09:31:09
   se creó en Creator con ID 4389062000013931200; 09:31:46 el segundo envío lo borró. Ningún otro registro usa ese ID.
