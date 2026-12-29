@@ -3183,3 +3183,5 @@ ver regla de sincronización en `CLAUDE.md`.
 - Vuelta atrás: desactivar v2 y "Notificar Subgerente Rental", y reactivar el proceso antiguo.
 - Pendiente: 143 cotizaciones de Arriendo que ya estaban en Pendiente de Aprobación desde el proceso antiguo; decidir si Carlos Moraga sigue
   en Gerente Rental; COT-REN-7943 sin zona ni aprobador; cerrar las cotizaciones de prueba.
+- 29-12 (cont.): Simón sacó a Carlos Moraga de Gerente Rental (13:26); ahora tiene el rol Subgerente de Operaciones. Verificado: en Gerente
+  Rental queda solo Andrés Salah. Por confirmar: que el correo "Aprobacion Rental Gerente" no lo tenga puesto por nombre.
