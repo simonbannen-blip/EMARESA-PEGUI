@@ -149,3 +149,20 @@ En vez de borrar las líneas, **convertirlas** con el dólar de la cotización:
 
 Es un cambio en el Cotizador; se prueba primero en el Sandbox de Creator.
 Nada tocado.
+
+## Paso a Producción (29-12) — pendiente, nada publicado
+Según la ayuda oficial de Creator: se publica Development → Stage → Production; **no se puede volver a una versión anterior**.
+No pasan los datos, solo la configuración. En Stage se eligen los componentes (muestra Added / Modified / Deleted).
+
+Antes de publicar:
+1. Confirmar la prueba en Development (cambio USD → CLP completo). No hay registro de que se haya terminado: el 24-12 quedó en que
+   el script guardaba, pero el error al elegir Cliente interrumpió la prueba.
+2. Código Cliente (Productos Construcción): Development no lo tiene y el export del 22-12 sí. La ayuda no aclara qué pasa en Producción
+   con un campo que falta en Development: no publicar si aparece como Deleted. Además, el script no lo copia, así que donde exista
+   se vaciaría al cambiar la moneda.
+
+Pasos: inicio de Creator → Environments → Publish → Publish to Stage → EMARESA → elegir solo "Mostrar Valor Moneda != CLP"
+(Creator agrega solo los componentes relacionados) → revisar la lista → versión Minor → Publish. Probar en Stage.
+Después: Publish → Production → elegir esa versión → Publish Now.
+
+Para deshacer: volver a pegar el script original (export .ds del 22-12, línea ~16069) y publicar de nuevo.
