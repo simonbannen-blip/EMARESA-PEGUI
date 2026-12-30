@@ -3185,3 +3185,11 @@ ver regla de sincronización en `CLAUDE.md`.
   en Gerente Rental; COT-REN-7943 sin zona ni aprobador; cerrar las cotizaciones de prueba.
 - 29-12 (cont.): Simón sacó a Carlos Moraga de Gerente Rental (13:26); ahora tiene el rol Subgerente de Operaciones. Verificado: en Gerente
   Rental queda solo Andrés Salah. Por confirmar: que el correo "Aprobacion Rental Gerente" no lo tenga puesto por nombre.
+
+## 2026-12-30 — Sandbox: sigue el error al elegir Cliente en el Cotizador (línea 16)
+- Simón confirma que falla desde el cambio de contraseña. Revisado en el .ds del 22-12: es "Obtener Oportunidades Cliente y Contacto";
+  en Sandbox usa la conexión `zoho_oauth_connection` (Producción usa `zoho_crm` ahí). Causa muy probable: conexión sin autorización; sin
+  confirmar, porque el MCP no llega a Creator ni al CRM Sandbox.
+- Arreglo indicado: reautorizar `zoho_oauth_connection` con la cuenta de infraestructura, eligiendo el CRM **Sandbox** (no Producción).
+  Simón ya es administrador en Creator (29-12), así que debería poder hacerlo. Si sigue, revisar que su usuario esté activo en el CRM Sandbox.
+- El parche de la línea 16 no basta: el envío de la cotización al CRM lee el vendedor igual (línea ~8018 del .ds) y usa la misma conexión.
